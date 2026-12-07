@@ -1,24 +1,26 @@
 import Foundation
 
-/// Registers / removes Benek as an MCP server for Claude Code, Codex and Antigravity.
-/// Claude Code and Codex connect through their own `mcp add` commands; Antigravity by writing to its settings file.
+/// Registers / removes Benek as an MCP server for Claude Code, Codex, OpenCode and Antigravity.
+/// Claude Code and Codex connect through their own `mcp add` commands; OpenCode and Antigravity by writing to their settings file.
 enum AgentConnector {
     enum Tool: String, CaseIterable, Identifiable {
-        case claude, codex, antigravity
+        case claude, codex, opencode, antigravity
         var id: String { rawValue }
 
         var name: String {
             switch self {
             case .claude: "Claude Code"
             case .codex: "Codex"
+            case .opencode: "OpenCode"
             case .antigravity: "Antigravity"
             }
         }
 
-        var provider: AIProvider {
+        var provider: AIProvider? {
             switch self {
             case .claude: .claude
             case .codex: .codex
+            case .opencode: nil
             case .antigravity: .antigravity
             }
         }
@@ -34,6 +36,7 @@ enum AgentConnector {
         switch tool {
         case .claude: PetCreator.Agent.claude.executable != nil
         case .codex: PetCreator.Agent.codex.executable != nil
+        case .opencode: AgentHookInstaller.isAgentPresent(.opencode)
         case .antigravity: FileManager.default.fileExists(atPath: "/Applications/Antigravity.app")
             || FileManager.default.fileExists(atPath: antigravityConfigs[0].deletingLastPathComponent().path)
         }
@@ -55,6 +58,8 @@ enum AgentConnector {
                 _ = await run(codex, ["mcp", "remove", legacy])
             case .antigravity:
                 removeAntigravityServer(named: legacy)
+            case .opencode:
+                continue
             }
             _ = await set(tool, connected: true)
         }
@@ -83,6 +88,9 @@ enum AgentConnector {
         case .codex:
             let text = (try? String(contentsOf: home.appendingPathComponent(".codex/config.toml"), encoding: .utf8)) ?? ""
             return text.contains("[mcp_servers.\(serverName)]") || text.contains("[mcp_servers.\"\(serverName)\"]")
+        case .opencode:
+            guard let json = readOpenCode(), let mcp = json["mcp"] as? [String: Any] else { return false }
+            return (mcp["servers"] as? [String: Any])?[serverName] != nil || mcp[serverName] != nil
         case .antigravity:
             return antigravityConfigs.contains { url in
                 guard let data = try? Data(contentsOf: url),
@@ -110,8 +118,60 @@ enum AgentConnector {
                 return await run(codex, ["mcp", "add", serverName, "--", executable, "--mcp"])
             }
             return await run(codex, ["mcp", "remove", serverName])
+        case .opencode:
+            return writeOpenCode(connected: connected)
         case .antigravity:
             return writeAntigravity(connected: connected)
+        }
+    }
+
+    // MARK: - OpenCode
+
+    /// OpenCode's own settings file: opencode.jsonc if the user has one, otherwise opencode.json.
+    static var openCodeConfig: URL {
+        let folder = home.appendingPathComponent(".config/opencode")
+        let jsonc = folder.appendingPathComponent("opencode.jsonc")
+        return FileManager.default.fileExists(atPath: jsonc.path) ? jsonc : folder.appendingPathComponent("opencode.json")
+    }
+
+    private static func readOpenCode() -> [String: Any]? {
+        guard let data = try? Data(contentsOf: openCodeConfig) else { return nil }
+        return (try? JSONSerialization.jsonObject(with: data, options: [.json5Allowed])) as? [String: Any]
+    }
+
+    /// OpenCode 2 keeps MCP servers under mcp.servers (what its own `opencode mcp add` writes); an entry under the old
+    /// place (directly under mcp) is removed too. Comments in a .jsonc file are not kept, so a backup is made first.
+    private static func writeOpenCode(connected: Bool) -> String? {
+        let fileManager = FileManager.default
+        let url = openCodeConfig
+        var json: [String: Any] = ["$schema": "https://opencode.ai/config.json"]
+        if fileManager.fileExists(atPath: url.path) {
+            guard let data = try? Data(contentsOf: url) else { return String(localized: "Couldn’t read the settings file; nothing was changed") }
+            if !data.isEmpty {
+                guard let parsed = (try? JSONSerialization.jsonObject(with: data, options: [.json5Allowed])) as? [String: Any] else {
+                    return String(localized: "Couldn’t read the settings file; nothing was changed")
+                }
+                json = parsed
+            }
+            try? fileManager.removeItem(at: url.appendingPathExtension("benek.backup"))
+            try? fileManager.copyItem(at: url, to: url.appendingPathExtension("benek.backup"))
+        } else if !connected {
+            return nil
+        }
+        var mcp = json["mcp"] as? [String: Any] ?? [:]
+        var servers = mcp["servers"] as? [String: Any] ?? [:]
+        mcp[serverName] = nil
+        // A long timeout, since ask_user waits for the user's answer.
+        servers[serverName] = connected ? ["type": "local", "command": [executable, "--mcp"], "timeout": 150_000] : nil
+        mcp["servers"] = servers.isEmpty ? nil : servers
+        json["mcp"] = mcp.isEmpty ? nil : mcp
+        do {
+            try fileManager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            let data = try JSONSerialization.data(withJSONObject: json, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
+            try data.write(to: url, options: .atomic)
+            return nil
+        } catch {
+            return error.localizedDescription
         }
     }
 

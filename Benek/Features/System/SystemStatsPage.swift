@@ -141,7 +141,8 @@ private struct SectionRow: View {
         case .memory: Format.percent(stats.memoryFraction)
         case .network: "↓ " + Format.rate(stats.download)
         case .disk: Format.file(stats.diskFree)
-        case .apps: stats.apps.first.map { stats.appSort == .cpu ? $0.name : $0.name } ?? ""
+        case .apps: AppUsageHistory.shared.ranking(since: .now.addingTimeInterval(-3600), limit: 1).first?.name
+            ?? stats.apps.first?.name ?? ""
         case .sound: AppAudioMixer.shared.playingCount > 0 ? String(localized: "\(AppAudioMixer.shared.playingCount) playing") : ""
         case .display: ExternalBrightness.shared.displayUnderMouse.map { Format.percent($0.level) } ?? ""
         }
@@ -420,31 +421,165 @@ private struct VolumeRow: View {
 
 private struct AppsDetail: View {
     @State private var stats = SystemStats.shared
+    @State private var history = AppUsageHistory.shared
+    /// nil: right now; otherwise the period the ranking covers.
+    @AppStorage("systemAppsPeriod") private var period: UsagePeriod = .hour
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 4) {
-                SortChip(title: String(localized: "CPU"), selected: stats.appSort == .cpu) { stats.appSort = .cpu }
-                SortChip(title: String(localized: "Memory"), selected: stats.appSort == .memory) { stats.appSort = .memory }
-                Spacer()
-                Text("Hover over an app to quit it")
-                    .font(.system(size: 9.5, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.35))
+                ForEach(UsagePeriod.allCases) { item in
+                    SortChip(title: item.title, selected: period == item) { period = item }
+                }
+                Spacer(minLength: 6)
+                if period == .now {
+                    SortChip(title: String(localized: "CPU"), selected: stats.appSort == .cpu) { stats.appSort = .cpu }
+                    SortChip(title: String(localized: "Memory"), selected: stats.appSort == .memory) { stats.appSort = .memory }
+                } else {
+                    Text("Share of energy · CPU time")
+                        .font(.system(size: 9.5, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.35))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
             }
-            if stats.apps.isEmpty {
-                Text("Measuring…")
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.4))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if period == .now {
+                if stats.apps.isEmpty {
+                    placeholder(String(localized: "Measuring…"))
+                } else {
+                    VerticalScroll {
+                        LazyVStack(spacing: 2) {
+                            ForEach(stats.apps) { usage in
+                                AppRow(usage: usage, sort: stats.appSort)
+                            }
+                        }
+                        .animation(.spring(response: 0.35, dampingFraction: 0.86), value: stats.apps.map(\.id))
+                    }
+                }
             } else {
-                VerticalScroll {
-                    LazyVStack(spacing: 2) {
-                        ForEach(stats.apps) { usage in
-                            AppRow(usage: usage, sort: stats.appSort)
+                let start = period.start
+                let ranking = history.ranking(since: start)
+                if ranking.isEmpty {
+                    placeholder(String(localized: "Apps are measured once a minute. Check back in a few minutes."))
+                } else {
+                    UsageChart(values: history.timeline(since: start, slots: 48), start: start)
+                    VerticalScroll {
+                        LazyVStack(spacing: 2) {
+                            let top = ranking.first.map { max($0.energyShare, 0.001) } ?? 1
+                            ForEach(ranking) { total in
+                                UsageRow(total: total, relative: total.energyShare / top)
+                            }
                         }
                     }
-                    .animation(.spring(response: 0.35, dampingFraction: 0.86), value: stats.apps.map(\.id))
                 }
+            }
+        }
+    }
+
+    private func placeholder(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 11, weight: .medium))
+            .foregroundStyle(.white.opacity(0.4))
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+enum UsagePeriod: String, CaseIterable, Identifiable {
+    case now, hour, today
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .now: String(localized: "Now")
+        case .hour: String(localized: "Last hour")
+        case .today: String(localized: "Today")
+        }
+    }
+
+    var start: Date {
+        switch self {
+        case .now, .hour: .now.addingTimeInterval(-3600)
+        case .today: Calendar.current.startOfDay(for: .now)
+        }
+    }
+}
+
+/// Total CPU use of all apps over the period, as thin columns; empty slots (Mac asleep, not measured yet) stay blank.
+private struct UsageChart: View {
+    let values: [Double]
+    let start: Date
+
+    var body: some View {
+        // Scaled to the busiest slot, so quiet periods still show their shape.
+        let peak = max(10, (values.max() ?? 0) * 1.08)
+        VStack(spacing: 2) {
+            HStack(alignment: .bottom, spacing: 1.5) {
+                ForEach(Array(values.enumerated()), id: \.offset) { _, value in
+                    RoundedRectangle(cornerRadius: 1.2)
+                        .fill(value < 0 ? .white.opacity(0.05) : Color.pink.opacity(0.35 + 0.55 * min(1, value / peak)))
+                        .frame(height: value < 0 ? 2 : max(2, 22 * value / peak))
+                        .frame(maxWidth: .infinity)
+                }
+            }
+            .frame(height: 22, alignment: .bottom)
+            HStack {
+                Text(start, format: .dateTime.hour().minute())
+                Spacer()
+                Text("Now")
+            }
+            .font(.system(size: 8.5, weight: .medium))
+            .foregroundStyle(.white.opacity(0.3))
+        }
+        .help(String(localized: "CPU use of all apps over time"))
+    }
+}
+
+/// An app's use over the period: share of all apps' energy as a bar, and CPU time.
+private struct UsageRow: View {
+    let total: AppUsageHistory.Total
+    let relative: Double
+
+    private var cpuTime: String {
+        let units: Set<Duration.UnitsFormatStyle.Unit> = total.cpuSeconds >= 60 ? [.hours, .minutes] : [.seconds]
+        return Duration.seconds(total.cpuSeconds).formatted(.units(allowed: units, width: .abbreviated, maximumUnitCount: 2))
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(nsImage: NSWorkspace.shared.icon(forFile: total.id))
+                .resizable()
+                .frame(width: 18, height: 18)
+            Text(total.name)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.88))
+                .lineLimit(1)
+                .frame(width: 110, alignment: .leading)
+            GeometryReader { proxy in
+                Capsule().fill(.white.opacity(0.07))
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(Color.pink.opacity(0.75)).frame(width: max(3, proxy.size.width * min(1, relative)))
+                    }
+            }
+            .frame(height: 5)
+            Text(total.energy > 0 ? String(format: String(localized: "%lld%%"), Int((total.energyShare * 100).rounded())) : "")
+                .foregroundStyle(.white.opacity(0.85))
+                .frame(width: 34, alignment: .trailing)
+            Text(cpuTime)
+                .foregroundStyle(.white.opacity(0.45))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .frame(width: 66, alignment: .trailing)
+        }
+        .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+        .monospacedDigit()
+        .padding(.horizontal, 7)
+        .frame(height: 24)
+        .background(RoundedRectangle(cornerRadius: 7).fill(.white.opacity(0.04)))
+        .help(String(localized: "\(total.name): \(Int((total.energyShare * 100).rounded()))% of the energy apps used, average CPU \(Int(total.averageCPU.rounded()))% of one core"))
+        .contextMenu {
+            Button("Show in Finder") {
+                NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: total.id)])
             }
         }
     }

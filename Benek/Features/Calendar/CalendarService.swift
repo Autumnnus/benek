@@ -160,6 +160,23 @@ final class CalendarService {
         if event != nil && wasNil { Haptics.tap(.levelChange) }
     }
 
+    /// Adds a one-hour event to the default calendar (from a notification's date). False without calendar access.
+    func addEvent(title: String, start: Date, notes: String?) -> Bool {
+        guard hasAccess, let calendar = store.defaultCalendarForNewEvents else { return false }
+        let event = EKEvent(eventStore: store)
+        event.calendar = calendar
+        event.title = title
+        event.startDate = start
+        event.endDate = start.addingTimeInterval(3600)
+        event.notes = notes
+        do {
+            try store.save(event, span: .thisEvent)
+            return true
+        } catch {
+            return false
+        }
+    }
+
     /// Opens the Calendar app.
     static func openCalendarApp() {
         if let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.iCal") {

@@ -174,6 +174,8 @@ final class LiveActivityCenter {
     var screenShareActive = false
     /// True while the AI is drawing a pet; managed by PetCreator.
     var petCreatingActive = false
+    /// An AI tool is showing its progress over MCP (show_progress); details in AgentControl.progress.
+    var agentProgressActive = false
     /// Increments when the song changes; the compact view does a short "bounce".
     private(set) var mediaPulse = 0
     /// The user cycling through activities (middle click / click on the bubble).
@@ -200,6 +202,7 @@ final class LiveActivityCenter {
         if downloadActive { list.append(.download) }
         if agentWorkingActive { list.append(.agentWorking) }
         if petCreatingActive { list.append(.petCreating) }
+        if agentProgressActive { list.append(.agentControl) }
         if eventActive { list.append(.event) }
         if mediaActive && AppSettings.shared.mediaLiveActivity { list.append(.media) }
         if aiUsageActive { list.append(.aiUsage) }

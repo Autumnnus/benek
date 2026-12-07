@@ -256,6 +256,8 @@ final class AppSettings {
     var agentDoneAlert: Bool { didSet { save(agentDoneAlert, "agentDoneAlert") } }
     /// Whether Claude Code / Codex / Antigravity may manage the app (settings, pet) via MCP.
     var agentControlEnabled: Bool { didSet { save(agentControlEnabled, "agentControlEnabled") } }
+    /// Whether AI tools connected over MCP may also read personal data: calendar, clipboard history, notifications.
+    var agentPersonalData: Bool { didSet { save(agentPersonalData, "agentPersonalData") } }
     var claudeKeychainGranted: Bool { didSet { save(claudeKeychainGranted, "claudeKeychainGranted") } }
     var downloadActivity: Bool {
         didSet {
@@ -359,6 +361,7 @@ final class AppSettings {
             "agentActivity": true,
             "agentDoneAlert": true,
             "agentControlEnabled": false,
+            "agentPersonalData": false,
             "petEnabled": false,
             "petID": "builtin.cat",
             "petSize": 1.0,
@@ -483,6 +486,7 @@ final class AppSettings {
         agentActivity = d.bool(forKey: "agentActivity")
         agentDoneAlert = d.bool(forKey: "agentDoneAlert")
         agentControlEnabled = d.bool(forKey: "agentControlEnabled")
+        agentPersonalData = d.bool(forKey: "agentPersonalData")
         petEnabled = d.bool(forKey: "petEnabled")
         petID = d.string(forKey: "petID") ?? "builtin.cat"
         petSize = d.double(forKey: "petSize")

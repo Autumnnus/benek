@@ -18,6 +18,8 @@ final class AgentSessions {
         var steps = 0
         /// The latest thing it did, like "Running a command".
         var action = String(localized: "Thinking")
+        /// Background work (e.g. background subagents) the main conversation is waiting for after its turn ended.
+        var waitingOn = 0
     }
 
     struct Finished: Equatable, Identifiable {
@@ -40,6 +42,12 @@ final class AgentSessions {
     static let minimumDuration: TimeInterval = 20
     /// Interrupted (esc) jobs do not send Stop; if there is no sound for this long, it no longer counts as working.
     static let staleAfter: TimeInterval = 10 * 60
+    /// A job waiting for background agents can be quiet for longer.
+    static let staleWaitingAfter: TimeInterval = 60 * 60
+
+    /// Background subagents a Claude Code session launched and that have not finished yet (session → agent IDs).
+    /// Only used when the agent's Stop event does not list its background tasks itself.
+    @ObservationIgnored private var launched: [String: Set<String>] = [:]
 
     @ObservationIgnored private var sweep: Timer?
     private let logger = Logger(subsystem: AppIdentity.subsystem, category: "approvals")
@@ -60,8 +68,16 @@ final class AgentSessions {
             } else {
                 working.append(session)
             }
+        case "SubagentStop":
+            if let agentID = json["agent_id"] as? String { launched[id]?.remove(agentID) }
+            if let index = working.firstIndex(where: { $0.id == id }) { working[index].lastEvent = now }
         case "PostToolUse", "PermissionRequest":
             let tool = json["tool_name"] as? String ?? ""
+            if event == "PostToolUse", tool == "Agent" || tool == "Task",
+               let response = json["tool_response"] as? [String: Any], response["status"] as? String == "async_launched",
+               let agentID = response["agentId"] as? String {
+                launched[id, default: []].insert(agentID)
+            }
             if let index = working.firstIndex(where: { $0.id == id }) {
                 working[index].lastEvent = now
                 working[index].steps += event == "PostToolUse" ? 1 : 0
@@ -73,6 +89,21 @@ final class AgentSessions {
                                        steps: 1, action: Self.label(tool: tool, input: json["tool_input"])))
             }
         case "Stop":
+            // Claude Code wakes the main conversation each time a background agent reports back, and every such
+            // turn ends with Stop. The job is only done when nothing is left running in the background.
+            let pending = Self.pendingBackground(json) ?? launched[id]?.count ?? 0
+            if pending > 0 {
+                if let index = working.firstIndex(where: { $0.id == id }) {
+                    working[index].lastEvent = now
+                    working[index].waitingOn = pending
+                    working[index].action = String(localized: "Waiting for background tasks")
+                } else {
+                    working.append(Session(id: id, agent: agent, project: project, started: now, lastEvent: now,
+                                           action: String(localized: "Waiting for background tasks"), waitingOn: pending))
+                }
+                break
+            }
+            launched[id] = nil
             guard let index = working.firstIndex(where: { $0.id == id }) else { return }
             let session = working.remove(at: index)
             let duration = now.timeIntervalSince(session.started)
@@ -112,8 +143,25 @@ final class AgentSessions {
 
     private func dropStale() {
         let before = working.count
-        working.removeAll { Date.now.timeIntervalSince($0.lastEvent) > Self.staleAfter }
+        working.removeAll { session in
+            Date.now.timeIntervalSince(session.lastEvent) > (session.waitingOn > 0 ? Self.staleWaitingAfter : Self.staleAfter)
+        }
+        let ids = Set(working.map(\.id))
+        launched = launched.filter { ids.contains($0.key) }
         if working.count != before { update() }
+    }
+
+    /// Unfinished agents in the `background_tasks` list Claude Code sends with Stop; nil if the list is not there.
+    /// Background commands (a dev server, a watcher) can run for hours and do not hold the done alert back.
+    nonisolated static func pendingBackground(_ json: [String: Any]) -> Int? {
+        guard let tasks = json["background_tasks"] as? [[String: Any]] else { return nil }
+        let finished: Set<String> = ["completed", "failed", "killed", "cancelled", "canceled", "stopped", "done", "error"]
+        let commands = ["bash", "shell", "monitor", "cron", "command"]
+        return tasks.filter { task in
+            let type = (task["type"] as? String ?? "").lowercased()
+            return !finished.contains((task["status"] as? String ?? "").lowercased())
+                && !commands.contains { type.contains($0) }
+        }.count
     }
 
     /// When the setting changes.
@@ -193,7 +241,7 @@ struct AgentWorkingLeading: View {
     var body: some View {
         if let session = sessions.current {
             ZStack(alignment: .bottomTrailing) {
-                ProviderBadge(provider: session.agent.provider, size: iconSize - 4)
+                AgentBadge(agent: session.agent, size: iconSize - 4)
                 LayerPulse(pulse: .symbol) {
                     Image(systemName: "circle.fill")
                         .font(.system(size: 6.5, weight: .bold))
@@ -241,7 +289,7 @@ struct AgentDoneLeading: View {
     var body: some View {
         if let finished = sessions.finished {
             ZStack(alignment: .bottomTrailing) {
-                ProviderBadge(provider: finished.agent.provider, size: iconSize - 4)
+                AgentBadge(agent: finished.agent, size: iconSize - 4)
                 Image(systemName: "checkmark.circle.fill")
                     .font(.system(size: 9, weight: .bold))
                     .foregroundStyle(.white, .green)
@@ -372,7 +420,7 @@ struct HomeAgentsWidget: View {
                       @ViewBuilder trailing: () -> some View) -> some View {
         HStack(spacing: 6) {
             ZStack(alignment: .bottomTrailing) {
-                ProviderBadge(provider: agent.provider, size: 15)
+                AgentBadge(agent: agent, size: 15)
                 status()
                     .background(Circle().fill(.black).padding(-1.5))
                     .offset(x: 2.5, y: 2.5)

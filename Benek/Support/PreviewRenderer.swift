@@ -446,6 +446,14 @@ enum PreviewRenderer {
                 NotificationMirror.shared.loadPreview(code: true)
                 vm.open(tab: .notifications)
             },
+            Scenario(name: "23c-open-notifications-actions") { vm in
+                NotificationMirror.shared.loadPreview(actions: true)
+                vm.open(tab: .notifications)
+            },
+            Scenario(name: "21c-notification-action") { _ in
+                NotificationMirror.shared.loadPreview(actions: true)
+                center.show(.notification, for: 60)
+            },
             Scenario(name: "23-open-notifications") { vm in
                 NotificationMirror.shared.loadPreview()
                 vm.open(tab: .notifications)
@@ -665,6 +673,21 @@ enum PreviewRenderer {
             },
             Scenario(name: "31e-system-apps") { vm in
                 SystemStats.shared.loadPreview()
+                UserDefaults.standard.set(UsagePeriod.now.rawValue, forKey: "systemAppsPeriod")
+                SystemStats.shared.section = .apps
+                vm.open(tab: .system)
+            },
+            Scenario(name: "31f-system-usage-hour") { vm in
+                SystemStats.shared.loadPreview()
+                AppUsageHistory.shared.loadPreview()
+                UserDefaults.standard.set(UsagePeriod.hour.rawValue, forKey: "systemAppsPeriod")
+                SystemStats.shared.section = .apps
+                vm.open(tab: .system)
+            },
+            Scenario(name: "31g-system-usage-today") { vm in
+                SystemStats.shared.loadPreview()
+                AppUsageHistory.shared.loadPreview()
+                UserDefaults.standard.set(UsagePeriod.today.rawValue, forKey: "systemAppsPeriod")
                 SystemStats.shared.section = .apps
                 vm.open(tab: .system)
             },
@@ -726,6 +749,17 @@ enum PreviewRenderer {
                 AgentControl.shared.loadPreview()
                 center.show(.agentControl, for: 60)
             },
+            Scenario(name: "66-agent-progress", media: false) { _ in
+                AgentControl.shared.loadPreview(.progress)
+                center.agentProgressActive = true
+            },
+            Scenario(name: "67-agent-message", media: false) { _ in
+                AgentControl.shared.loadPreview(.message)
+                center.show(.agentControl, for: 60)
+            },
+            Scenario(name: "68-opencode-approval") { _ in
+                AgentApprovals.shared.loadPreview(openCode: true)
+            },
             Scenario(name: "63-petcreator-done-open", media: false) { vm in
                 PetCreator.shared.loadPreview(.done(name: "Ember"))
                 vm.open(tab: .home)
@@ -739,6 +773,8 @@ enum PreviewRenderer {
             center.eventActive = false
             center.approvalActive = false
             center.agentWorkingActive = false
+            center.agentProgressActive = false
+            AgentControl.shared.progress = nil
             AgentSessions.shared.clearPreview()
             center.pomodoroActive = false
             center.stopwatchActive = false

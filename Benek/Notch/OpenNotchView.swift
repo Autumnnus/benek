@@ -68,7 +68,6 @@ struct OpenNotchView: View {
 
 private struct OpenHeader: View {
     let vm: NotchViewModel
-    @State private var battery = BatteryMonitor.shared
     @State private var shelf = ShelfStore.shared
     @State private var focus = FocusMonitor.shared
     @State private var notifications = NotificationMirror.shared
@@ -147,10 +146,6 @@ private struct OpenHeader: View {
             if cleaner.isActive {
                 KeyboardCleanPill()
             } else {
-                if let state = battery.state {
-                    BatteryLabel(level: state.level, isCharging: state.isCharging)
-                        .padding(.trailing, 4)
-                }
                 if let active = focus.active {
                     Image(systemName: active.symbol)
                         .font(.system(size: 11, weight: .semibold))

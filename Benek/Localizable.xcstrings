@@ -1336,6 +1336,53 @@
         }
       }
     },
+    "%@: %lld%% of the energy apps used, average CPU %lld%% of one core": {
+      "comment": "Open notch, System tab › Apps, periods “Last hour” and “Today”: tooltip on an app’s row. %1$@ = app name; %2$lld = this app’s share of the energy all apps used in the period (percent); %3$lld = its average CPU use, where 100 means one full core (can exceed 100). %% is a literal percent sign; follow your language’s percent style. Reorder with the positional specifiers if needed.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld %% der Energie, die Apps genutzt haben, CPU im Schnitt %3$lld %% eines Kerns"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@: %2$lld%% of the energy apps used, average CPU %3$lld%% of one core"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld %% de la energía usada por las apps; CPU media: %3$lld %% de un núcleo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ : %2$lld %% de l’énergie utilisée par les apps, processeur en moyenne à %3$lld %% d’un cœur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: アプリが使用したエネルギーの%2$lld%%、平均CPU使用率は1コアの%3$lld%%"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: Tüm uygulamaların kullandığı enerjide payı %%%2$lld, ortalama işlemci kullanımı %%%3$lld (tek çekirdek = %%100)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：占所有App能耗的%2$lld%%，平均CPU占用为单核的%3$lld%%"
+          }
+        }
+      }
+    },
     "%@: frame size is 0": {
       "comment": "Fragment listed inside “No usable animations (%@).” — up to 3 are joined with “; ”. Starts lowercase. %@ = animation key from pet.json (e.g. “walk”).",
       "localizations": {
@@ -4379,6 +4426,47 @@
         }
       }
     },
+    "A progress bar while a long task runs, and a note when it’s done or something needs you.": {
+      "comment": "Settings › AI Agents › “What agents can do”: caption under “Notch messages and progress” (gray, small, wraps). Describes what a connected AI agent can show in the notch.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fortschrittsbalken, während eine lange Aufgabe läuft, und eine Meldung, wenn sie fertig ist oder du gefragt bist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una barra de progreso mientras se ejecuta una tarea larga y un aviso cuando termina o cuando algo requiere tu atención."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une barre de progression pendant une longue tâche, et une note quand elle est terminée ou que quelque chose requiert votre attention."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間のかかるタスクの実行中は進行状況バーを、完了したときや対応が必要なときはメッセージを表示します。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzun bir iş sürerken ilerleme çubuğu, iş bitince ya da senden bir şey gerektiğinde kısa bir not."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长任务运行时显示进度条，完成或需要你处理时显示提示。"
+          }
+        }
+      }
+    },
     "A raid asks in the notch before it starts. The shorter events just begin, and you can end any of them from the notch.": {
       "comment": "Settings > Pet > Events section (optional short scenes around the desktop pet; off by default): caption under the ‘How often’ picker.",
       "localizations": {
@@ -4748,6 +4836,47 @@
         }
       }
     },
+    "AI Agents": {
+      "comment": "Settings window: sidebar item and page title of the AI Agents page (approvals from coding agents such as Claude Code and Codex, and Benek’s MCP server). Also used in search result breadcrumbs and in paths like “Settings › AI Agents”. Short, ~20 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Agenten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agentes de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agents IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIエージェント"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay Zekâ Ajanları"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI智能体"
+          }
+        }
+      }
+    },
     "AI accounts and API keys": {
       "comment": "Settings window, search results (shown while typing in the settings search field): title of the result for a setting on the “Tools” page › “AI usage limits”. Should match that setting’s label on the page (toggle/button/label text there). Highlighted where it matches the query. One line in result rows, up to two in the best-match card; keep it about the same length.",
       "localizations": {
@@ -4826,47 +4955,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "AI标签页"
-          }
-        }
-      }
-    },
-    "AI tools": {
-      "comment": "Settings › Widgets: section header for connecting Claude Code, Codex, and Antigravity so they can control the app (MCP).",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "KI-Tools"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Herramientas de IA"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outils IA"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AIツール"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yapay zekâ araçları"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI工具"
           }
         }
       }
@@ -5814,6 +5902,129 @@
         }
       }
     },
+    "Add to Calendar": {
+      "comment": "Notification in the notch: tooltip of the small action chip that shows a date/time found in the notification; clicking it adds an event to Calendar.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Kalender hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir al calendario"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à Calendrier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“カレンダー”に追加"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim’e ekle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加到日历"
+          }
+        }
+      }
+    },
+    "Added": {
+      "comment": "Notification in the notch: the date chip’s label for a moment after the event was added to Calendar (with a checkmark). Tiny pill, ~10 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追加済み"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklendi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加"
+          }
+        }
+      }
+    },
+    "Added to Shelf": {
+      "comment": "Closed notch, right side: an AI tool (connected over MCP) put files on the Shelf; an Undo button sits next to it. Short, ~16 characters. Shelf = the app’s temporary file area (glossary).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Dateiablage"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadido al estante"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouté à l’Étagère"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シェルフに追加"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rafa eklendi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已添加到中转站"
+          }
+        }
+      }
+    },
     "Added to Shelf — drag it anywhere": {
       "comment": "Banner under the closed notch after a screenshot was taken and added to the Shelf. Single line, ~40 characters.",
       "localizations": {
@@ -6343,6 +6554,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "允许“%@”控制Benek？"
+          }
+        }
+      }
+    },
+    "Allow %@ to read your calendar, clipboard history, and notifications?": {
+      "comment": "Dialog title in the middle of the screen, shown the first time a connected AI tool asks for personal data while that permission is off. %@ = the tool’s name (e.g. Claude Code). Buttons: Allow / Don’t Allow.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darf %@ deinen Kalender, Zwischenablageverlauf und deine Mitteilungen lesen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Permitir que %@ lea tu calendario, el historial del portapapeles y tus notificaciones?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser %@ à lire votre calendrier, l’historique du presse-papiers et vos notifications ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@にカレンダー、クリップボード履歴、通知の読み取りを許可しますか?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ takvimini, pano geçmişini ve bildirimlerini okuyabilsin mi?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许“%@”读取你的日历、剪贴板历史记录和通知？"
           }
         }
       }
@@ -7460,6 +7712,47 @@
         }
       }
     },
+    "Approve commands, follow long tasks, and answer an agent’s questions right from the notch. Connected over MCP, agents can also show progress, hand you files, start timers, and set up Benek for you.": {
+      "comment": "Settings › AI Agents: intro text under the page headline “Benek works with your AI agents” (gray, wraps). MCP = Model Context Protocol, keep it. Benek = this app’s name.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube Befehle, verfolge lange Aufgaben und beantworte die Fragen eines Agenten direkt in der Notch. Über MCP verbunden, können Agenten außerdem den Fortschritt anzeigen, dir Dateien übergeben, Timer starten und Benek für dich einrichten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprueba comandos, sigue tareas largas y responde a las preguntas de un agente desde la muesca. Conectados por MCP, los agentes también pueden mostrar el progreso, pasarte archivos, iniciar temporizadores y configurar Benek por ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approuvez des commandes, suivez les longues tâches et répondez aux questions d’un agent directement depuis l’encoche. Connectés via MCP, les agents peuvent aussi afficher leur progression, vous transmettre des fichiers, lancer des minuteurs et configurer Benek pour vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コマンドの承認、時間のかかるタスクの確認、エージェントからの質問への回答をノッチから直接行えます。MCPで接続すると、エージェントは進行状況の表示、ファイルの受け渡し、タイマーの開始、Benekの設定も行えます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutları onayla, uzun işleri takip et ve ajanın sorularını doğrudan çentikten cevapla. MCP ile bağlanan ajanlar ilerlemeyi de gösterebilir, sana dosya verebilir, zamanlayıcı başlatabilir ve Benek'i senin için ayarlayabilir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直接在刘海中批准命令、跟进长任务、回答智能体的问题。通过MCP连接后，智能体还能显示进度、把文件交给你、启动计时器，并替你设置Benek。"
+          }
+        }
+      }
+    },
     "Approve?": {
       "comment": "Closed notch, right side next to a countdown ring: a coding agent is waiting for the user to allow or deny something. Tight, ~18 characters.",
       "localizations": {
@@ -7538,6 +7831,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "App"
+          }
+        }
+      }
+    },
+    "Apps are measured once a minute. Check back in a few minutes.": {
+      "comment": "Open notch, System tab › Apps, periods “Last hour” and “Today”: placeholder while there is no usage history yet. 11 pt, centered, up to 2 lines.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps werden einmal pro Minute gemessen. Schau in ein paar Minuten wieder vorbei."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las apps se miden una vez por minuto. Vuelve dentro de unos minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps sont mesurées une fois par minute. Revenez dans quelques minutes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリは1分ごとに測定されます。数分後にもう一度確認してください。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamalar dakikada bir ölçülür. Birkaç dakika sonra tekrar bak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每分钟测量一次App。请过几分钟再来查看。"
           }
         }
       }
@@ -8526,6 +8860,47 @@
         }
       }
     },
+    "Benek keeps a backup of each settings file it changes. You can disconnect anytime in Settings › AI Agents.": {
+      "comment": "Onboarding (welcome tour), step ‘Coding agents’: tip under the list of agents, 11 pt, up to 2 lines. Benek = this app’s name. ‘Settings › AI Agents’ is a page of this app’s Settings window; use the same page name as the “AI Agents” key.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek legt von jeder Einstellungsdatei, die es ändert, eine Sicherungskopie an. Trennen kannst du jederzeit unter „Einstellungen“ › „KI-Agenten“."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek guarda una copia de seguridad de cada archivo de ajustes que modifica. Puedes desconectarlo cuando quieras en Ajustes › Agentes de IA."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek conserve une copie de sauvegarde de chaque fichier de réglages modifié. La déconnexion est possible à tout moment dans Réglages › Agents IA."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benekは変更する設定ファイルごとにバックアップを保存します。接続は“設定”＞“AIエージェント”でいつでも解除できます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek değiştirdiği her ayar dosyasının yedeğini alır. Bağlantıyı istediğin zaman Ayarlar › Yapay Zekâ Ajanları'ndan kesebilirsin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek会为它更改的每个设置文件保留备份。可以随时前往“设置”>“AI智能体”断开连接。"
+          }
+        }
+      }
+    },
     "Benek quit unexpectedly": {
       "comment": "Alert title after the app crashed and was reopened automatically (one crash).",
       "localizations": {
@@ -8670,6 +9045,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benek意外退出了%lld次"
+          }
+        }
+      }
+    },
+    "Benek works with your AI agents": {
+      "comment": "Settings › AI Agents: headline at the top of the page, next to a sparkles icon. Benek = this app’s name. One line.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek arbeitet mit deinen KI-Agenten zusammen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek funciona con tus agentes de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek fonctionne avec vos agents IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BenekはAIエージェントと連携します"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek yapay zekâ ajanlarınla birlikte çalışır"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek可与你的AI智能体协同工作"
           }
         }
       }
@@ -9904,6 +10320,88 @@
         }
       }
     },
+    "CPU use of all apps over time": {
+      "comment": "Open notch, System tab › Apps, periods “Last hour” and “Today”: tooltip on the small column chart of total CPU use.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU-Last aller Apps im Zeitverlauf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uso de CPU de todas las apps a lo largo del tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisation du processeur par toutes les apps au fil du temps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのアプリのCPU使用率の推移"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm uygulamaların zaman içindeki işlemci kullanımı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有App的CPU占用随时间的变化"
+          }
+        }
+      }
+    },
+    "CPU, memory, battery, and which apps used the most over the last hour.": {
+      "comment": "Settings › AI Agents › “What agents can do”: caption under “Mac status” (gray, small, wraps). What a connected agent can read about the Mac.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU, Speicher, Batterie und welche Apps in der letzten Stunde am meisten verbraucht haben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU, memoria, batería y qué apps han consumido más en la última hora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processeur, mémoire, batterie, et les apps qui ont le plus consommé au cours de la dernière heure."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU、メモリ、バッテリーの状態と、過去1時間に最もリソースを使ったアプリ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşlemci, bellek, pil ve son bir saatte en çok kaynak kullanan uygulamalar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU、内存、电池，以及过去一小时内占用最多的App。"
+          }
+        }
+      }
+    },
     "CPU, memory, network, sound, and display": {
       "comment": "Module summary (one line under the module name) in Settings > Modules, onboarding and the open notch control panel. Keep short, ~40 characters. Module: System.",
       "localizations": {
@@ -10064,6 +10562,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "日历权限"
+          }
+        }
+      }
+    },
+    "Calendar, clipboard, and notifications": {
+      "comment": "Settings › AI Agents › “What agents can do”: row title (one line). Personal data an agent can read only with a separate permission.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender, Zwischenablage und Mitteilungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendario, portapapeles y notificaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendrier, presse-papiers et notifications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダー、クリップボード、通知"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim, pano ve bildirimler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日历、剪贴板和通知"
           }
         }
       }
@@ -10802,6 +11341,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "更改此游戏用到的东西"
+          }
+        }
+      }
+    },
+    "Changes Benek’s settings for you, and designs, edits, and installs desktop pets.": {
+      "comment": "Settings › AI Agents › “What agents can do”: caption under “Settings and pets” (gray, small, wraps). Benek = this app’s name; pets = the desktop pet feature (glossary).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändert die Einstellungen von Benek für dich und entwirft, bearbeitet und installiert Haustiere für den Schreibtisch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia los ajustes de Benek por ti y diseña, edita e instala mascotas para el escritorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifie les réglages de Benek pour vous, et crée, retouche et installe des animaux de bureau."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benekの設定を代わりに変更したり、デスクトップペットをデザイン・編集・インストールしたりします。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek'in ayarlarını senin yerine değiştirir; masaüstü hayvanları tasarlar, düzenler ve yükler."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替你更改Benek设置，并设计、编辑和安装桌面宠物。"
           }
         }
       }
@@ -12979,47 +13559,6 @@
         }
       }
     },
-    "Connect Claude Code, Codex, or Antigravity, then just ask them, for example “show lyrics in the notch” or “make me a purple octopus pet”. They can read and change settings and create, edit, and choose pets; privacy settings stay off-limits. Every change shows up in the notch with an Undo button. Connecting adds Benek to the tool’s list of MCP servers; it applies to new sessions.": {
-      "comment": "Settings › AI tools: footer explaining what connecting an AI tool allows. MCP is a technical term, keep it.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbinde Claude Code, Codex oder Antigravity und bitte sie dann einfach um etwas, z. B. „Zeig den Liedtext in der Notch“ oder „Mach mir einen lila Oktopus als Haustier“. Sie können Einstellungen lesen und ändern sowie Haustiere erstellen, bearbeiten und auswählen; Datenschutzeinstellungen bleiben tabu. Jede Änderung erscheint in der Notch mit der Taste „Widerrufen“. Beim Verbinden wird Benek zur Liste der MCP-Server des Tools hinzugefügt; das gilt für neue Sitzungen."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conecta Claude Code, Codex o Antigravity y pídeselo sin más, por ejemplo “muestra la letra en la muesca” o “hazme una mascota que sea un pulpo morado”. Pueden leer y cambiar los ajustes, y crear, editar y elegir mascotas; los ajustes de privacidad quedan fuera de su alcance. Cada cambio aparece en la muesca con un botón “Deshacer”. Al conectar, Benek se añade a la lista de servidores MCP de la herramienta; se aplica a las sesiones nuevas."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connectez Claude Code, Codex ou Antigravity, puis demandez-leur simplement, par exemple « affiche les paroles dans l’encoche » ou « crée-moi une pieuvre violette comme animal ». Ils peuvent lire et modifier les réglages, et créer, modifier et choisir des animaux ; les réglages de confidentialité restent hors de leur portée. Chaque modification s’affiche dans l’encoche avec un bouton Annuler. La connexion ajoute Benek à la liste des serveurs MCP de l’outil et s’applique aux nouvelles sessions."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Code、Codex、Antigravityを接続したら、「歌詞をノッチに表示して」「紫色のタコのペットを作って」のように頼むだけです。設定の読み取りと変更、ペットの作成・編集・選択ができます。プライバシー設定は変更できません。変更はすべて、“取り消す”ボタンとともにノッチに表示されます。接続すると、BenekがツールのMCPサーバのリストに追加され、新しいセッションから有効になります。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Code, Codex ya da Antigravity'yi bağla, sonra ondan iste: örneğin “şarkı sözlerini çentikte göster” ya da “bana mor bir ahtapot hayvanı yap”. Ayarları okuyup değiştirebilir, hayvan oluşturabilir, düzenleyebilir ve seçebilir; gizlilik ayarlarına dokunamaz. Her değişiklik çentikte Geri Al düğmesiyle görünür. Bağlamak, Benek'i aracın MCP sunucuları listesine ekler; yeni oturumlarda geçerli olur."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接Claude Code、Codex或Antigravity后，直接向它们提出要求即可，例如“在刘海中显示歌词”或“给我做一只紫色章鱼宠物”。它们可以读取和更改设置，以及创建、编辑和选择宠物，但无权更改隐私设置。每项更改都会显示在刘海中，并附有“撤销”按钮。连接会将Benek添加到该工具的MCP服务器列表中，对新会话生效。"
-          }
-        }
-      }
-    },
     "Connected": {
       "comment": "Closed notch, small text beside the notch (live activity wing). Extremely little room, ~10 characters. A Bluetooth device just connected.\nOnboarding (welcome tour), step ‘Coding agents’: green label shown instead of the Connect button once an agent is connected.",
       "localizations": {
@@ -13102,43 +13641,84 @@
         }
       }
     },
-    "Connecting adds a hook to the tool’s settings file and keeps a backup. You can disconnect anytime in Settings › Tools.": {
-      "comment": "Onboarding (welcome tour), step ‘Coding agents’: tip under the list of agents, 11 pt, up to 2 lines. Hook = a small command the agent runs when it needs permission. ‘Settings › Tools’ is a page of this app’s Settings window.",
+    "Connecting adds Benek to the tool’s list of MCP servers; it applies to new sessions. If “Let AI tools control Benek” is off, Benek asks the first time a tool wants to use it. Reading your calendar, clipboard history, and notifications needs its own permission, and privacy settings are always off-limits. Every change an agent makes shows up in the notch with an Undo button.": {
+      "comment": "Settings › AI Agents › “MCP server”: section footer. MCP is a technical term, keep it. “Let AI tools control Benek” must match that toggle’s text; “Undo” must match the notch button.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beim Verbinden wird ein Hook in die Einstellungsdatei des Tools eingetragen und eine Sicherungskopie angelegt. Trennen kannst du jederzeit unter „Einstellungen“ › „Werkzeuge“."
+            "value": "Beim Verbinden wird Benek zur Liste der MCP-Server des Tools hinzugefügt; das gilt für neue Sitzungen. Ist „KI-Tools Benek steuern lassen“ deaktiviert, fragt Benek, wenn ein Tool es zum ersten Mal nutzen möchte. Für das Lesen von Kalender, Zwischenablageverlauf und Mitteilungen ist eine eigene Erlaubnis nötig, und Datenschutzeinstellungen bleiben immer tabu. Jede Änderung eines Agenten erscheint in der Notch mit der Taste „Widerrufen“."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Al conectar, se añade un hook al archivo de ajustes de la herramienta y se guarda una copia de seguridad. Puedes desconectarla cuando quieras en Ajustes › Herramientas."
+            "value": "Al conectar, Benek se añade a la lista de servidores MCP de la herramienta; se aplica a las sesiones nuevas. Si “Permitir que las herramientas de IA controlen Benek” está desactivado, Benek pregunta la primera vez que una herramienta quiere usarlo. Leer tu calendario, el historial del portapapeles y tus notificaciones requiere un permiso aparte, y los ajustes de privacidad siempre quedan fuera de su alcance. Cada cambio que hace un agente aparece en la muesca con un botón “Deshacer”."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La connexion ajoute un hook au fichier de réglages de l’outil et en conserve une copie de sauvegarde. Vous pouvez le déconnecter à tout moment dans Réglages › Outils."
+            "value": "La connexion ajoute Benek à la liste des serveurs MCP de l’outil et s’applique aux nouvelles sessions. Si « Autoriser les outils IA à contrôler Benek » est désactivé, Benek demande la permission la première fois qu’un outil veut l’utiliser. La lecture de votre calendrier, de l’historique du presse-papiers et de vos notifications nécessite une autorisation distincte, et les réglages de confidentialité restent toujours hors de portée. Chaque modification faite par un agent s’affiche dans l’encoche avec un bouton Annuler."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "接続すると、ツールの設定ファイルにフックが追加され、バックアップも保存されます。接続は“設定”＞“ツール”でいつでも解除できます。"
+            "value": "接続すると、BenekがツールのMCPサーバのリストに追加され、新しいセッションから有効になります。“AIツールにBenekの操作を許可”がオフの場合は、ツールが初めて使用しようとしたときにBenekが確認します。カレンダー、クリップボード履歴、通知の読み取りには別の許可が必要で、プライバシー設定は常に変更できません。エージェントによる変更はすべて、“取り消す”ボタンとともにノッチに表示されます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bağlamak, aracın ayar dosyasına bir kanca ekler ve dosyanın yedeğini alır. Bağlantıyı istediğin zaman Ayarlar › Araçlar'dan kesebilirsin."
+            "value": "Bağlamak, Benek'i aracın MCP sunucuları listesine ekler; yeni oturumlarda geçerli olur. “Yapay zekâ araçları Benek'i yönetebilsin” kapalıysa, bir araç Benek'i ilk kez kullanmak istediğinde Benek sana sorar. Takvimini, pano geçmişini ve bildirimlerini okumak ayrı bir izin gerektirir; gizlilik ayarlarına ise hiçbir zaman dokunulamaz. Ajanın yaptığı her değişiklik çentikte Geri Al düğmesiyle görünür."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接时会在该工具的设置文件中添加一个钩子，并保留备份。可以随时前往“设置”>“工具”断开连接。"
+            "value": "连接会将Benek添加到该工具的MCP服务器列表中，对新会话生效。如果“允许AI工具控制Benek”已关闭，工具首次要使用Benek时会先询问你。读取日历、剪贴板历史记录和通知需要单独的权限，隐私设置始终不可更改。智能体所做的每项更改都会显示在刘海中，并附有“撤销”按钮。"
+          }
+        }
+      }
+    },
+    "Connecting also adds Benek as an MCP server: agents can show their progress, ask you quick questions, and hand you files in the notch, and set up Benek when you ask. Try “Run the tests and show the progress in the notch.”": {
+      "comment": "Onboarding (welcome tour), step ‘Coding agents’: tip under the list of agents, 11 pt, up to 3 lines. MCP is a technical term, keep it. The quoted example is something the user can type to the agent; translate it the same way as the first sentence of the example “Run the tests and show the progress in the notch. Ask me in the notch before you push.”",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Verbinden wird Benek außerdem als MCP-Server hinzugefügt: Agenten können in der Notch ihren Fortschritt zeigen, dir kurze Fragen stellen und Dateien übergeben und Benek auf Wunsch einrichten. Probier „Führ die Tests aus und zeig den Fortschritt in der Notch.“"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al conectar, Benek también se añade como servidor MCP: los agentes pueden mostrar su progreso, hacerte preguntas rápidas y pasarte archivos en la muesca, y configurar Benek cuando se lo pidas. Prueba con “Ejecuta las pruebas y muestra el progreso en la muesca.”"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connexion ajoute aussi Benek comme serveur MCP : les agents peuvent afficher leur progression, vous poser des questions rapides et vous transmettre des fichiers dans l’encoche, et configurer Benek à votre demande. Essayez « Lance les tests et affiche la progression dans l’encoche. »"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接続すると、BenekがMCPサーバとしても追加されます。エージェントはノッチで進行状況の表示、簡単な質問、ファイルの受け渡しができ、頼めばBenekの設定も行えます。「テストを実行して、進行状況をノッチに表示して」と頼んでみてください。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlamak Benek'i bir MCP sunucusu olarak da ekler: ajanlar çentikte ilerlemelerini gösterebilir, sana kısa sorular sorabilir ve dosya verebilir, istediğinde Benek'i ayarlayabilir. Şunu dene: “Testleri çalıştır ve ilerlemeyi çentikte göster.”"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接还会将Benek添加为MCP服务器：智能体可以在刘海中显示进度、向你快速提问、把文件交给你，还能按你的要求设置Benek。试试“运行测试，并在刘海中显示进度。”"
           }
         }
       }
@@ -13619,6 +14199,47 @@
         }
       }
     },
+    "Copy %@": {
+      "comment": "Notification in the notch: tooltip of the “Tracking Number” action chip; clicking copies the number. %@ = the parcel tracking number.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@をコピー"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ numarasını kopyala"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝%@"
+          }
+        }
+      }
+    },
     "Copy Code": {
       "comment": "Tooltip on the verification code button (notification in the notch and Notifications tab).",
       "localizations": {
@@ -13779,6 +14400,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷贝路径"
+          }
+        }
+      }
+    },
+    "Copy Setup": {
+      "comment": "Settings › AI Agents › “MCP server”, row “Other apps”: button that copies the JSON setup snippet other MCP apps (Cursor, Zed…) need to add Benek. Changes to “Copied” for a moment. Short, ~16 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konfiguration kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier la configuration"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定をコピー"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulumu Kopyala"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝配置"
           }
         }
       }
@@ -15009,6 +15671,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "压力极高"
+          }
+        }
+      }
+    },
+    "Cursor, Zed, Claude Desktop, or any app that supports MCP": {
+      "comment": "Settings › AI Agents › “MCP server”: caption under the row title “Other apps”. Product names and MCP stay in English. One line.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Zed, Claude Desktop oder jede App, die MCP unterstützt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Zed, Claude Desktop o cualquier app compatible con MCP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Zed, Claude Desktop ou toute app compatible MCP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor、Zed、Claude Desktop、またはMCPに対応したアプリ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Zed, Claude Desktop ya da MCP destekleyen herhangi bir uygulama"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor、Zed、Claude Desktop或任何支持MCP的App"
           }
         }
       }
@@ -19163,6 +19866,47 @@
         }
       }
     },
+    "Files, timers, and music": {
+      "comment": "Settings › AI Agents › “What agents can do”: row title (one line).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien, Timer und Musik"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos, temporizadores y música"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers, minuteurs et musique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル、タイマー、音楽"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyalar, zamanlayıcılar ve müzik"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件、计时器和音乐"
+          }
+        }
+      }
+    },
     "Fill": {
       "comment": "Settings > Appearance: label of a segmented picker choosing the notch’s fill (black, glass…).\nSettings window, search results (shown while typing in the settings search field): title of the result for a setting on the “Appearance” page › “Material”. Should match that setting’s label on the page (toggle/button/label text there). Highlighted where it matches the query. One line in result rows, up to two in the best-match card; keep it about the same length.",
       "localizations": {
@@ -22156,47 +22900,6 @@
         }
       }
     },
-    "Hover over an app to quit it": {
-      "comment": "Open notch, System tab › Apps: small hint to the right of the sort buttons. Single line, ~180 pt.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zum Beenden auf eine App zeigen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pasa el puntero por una app para cerrarla"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Survolez une app pour la quitter"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ポインタを重ねると終了できます"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Üzerine gelip kapatabilirsin"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将指针移到App上可将其退出"
-          }
-        }
-      }
-    },
     "Hover over it to pet it, click to make it jump, or drag it wherever you like. It startles when a notification arrives and dances while music plays.": {
       "comment": "Settings > Pet: footer under the pet grid for walking pets.",
       "localizations": {
@@ -23263,6 +23966,47 @@
         }
       }
     },
+    "It asked for personal information that Benek shows in the notch. Only allow this if you trust it with that information. You can turn this off anytime in Settings › AI Agents.": {
+      "comment": "Dialog text under “Allow %@ to read your calendar, clipboard history, and notifications?”. ‘It’ = the AI tool. ‘Settings › AI Agents’ is the path in this app’s Settings window; use the same page name as the “AI Agents” key.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Tool möchte persönliche Informationen lesen, die Benek in der Notch anzeigt. Erlaube das nur, wenn du ihm diese Informationen anvertraust. Du kannst das jederzeit unter „Einstellungen“ › „KI-Agenten“ deaktivieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha pedido información personal que Benek muestra en la muesca. Permítelo solo si le confías esa información. Puedes desactivarlo cuando quieras en Ajustes › Agentes de IA."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’outil a demandé des informations personnelles que Benek affiche dans l’encoche. N’autorisez cet accès que si vous lui faites confiance pour ces informations. Vous pouvez désactiver cette option à tout moment dans Réglages › Agents IA."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benekがノッチに表示する個人情報へのアクセスが求められました。この情報を任せられる場合にのみ許可してください。この機能は“設定”＞“AIエージェント”でいつでもオフにできます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek'in çentikte gösterdiği kişisel bilgileri istedi. Yalnızca bu bilgiler konusunda ona güveniyorsan izin ver. Bunu istediğin zaman Ayarlar › Yapay Zekâ Ajanları'ndan kapatabilirsin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它请求读取Benek在刘海中显示的个人信息。仅在你放心将这些信息交给它时才允许。你可以随时在“设置”>“AI智能体”中关闭此功能。"
+          }
+        }
+      }
+    },
     "It drops in front of your pet, which brings it to your pointer. Grab it and throw it again.": {
       "comment": "Settings > Pet > Games section (games the user starts with the desktop pet; each lists its name, a one-line description and the object it uses): description of the ‘Fetch’ game. ‘It’ is the game’s object (ball by default), unnamed on purpose because the user can change it.",
       "localizations": {
@@ -23591,43 +24335,43 @@
         }
       }
     },
-    "It will be able to change settings and create and choose pets. Every change shows up in the notch with an Undo button. You can turn this off anytime in Settings › Tools › AI tools.": {
-      "comment": "Dialog text under 'Allow %@ to control Benek?'. 'Settings › Tools › AI tools' is the path in this app's Settings window: page 'Tools', section 'AI tools'.",
+    "It will be able to show messages and questions in the notch, start timers, control music, and change settings and pets. Every change shows up in the notch with an Undo button. You can turn this off anytime in Settings › AI Agents.": {
+      "comment": "Dialog text under “Allow %@ to control Benek?”. ‘It’ = the AI tool. “Undo” must match the notch button. ‘Settings › AI Agents’ is the path in this app’s Settings window; use the same page name as the “AI Agents” key.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Tool kann dann Einstellungen ändern sowie Haustiere erstellen und auswählen. Jede Änderung erscheint in der Notch mit der Taste „Widerrufen“. Du kannst das jederzeit unter „Einstellungen“ › „Werkzeuge“ › „KI-Tools“ deaktivieren."
+            "value": "Das Tool kann dann Meldungen und Fragen in der Notch anzeigen, Timer starten, Musik steuern sowie Einstellungen und Haustiere ändern. Jede Änderung erscheint in der Notch mit der Taste „Widerrufen“. Du kannst das jederzeit unter „Einstellungen“ › „KI-Agenten“ deaktivieren."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podrá cambiar ajustes y crear y elegir mascotas. Cada cambio aparece en la muesca con un botón “Deshacer”. Puedes desactivarlo cuando quieras en Ajustes › Herramientas › Herramientas de IA."
+            "value": "Podrá mostrar mensajes y preguntas en la muesca, iniciar temporizadores, controlar la música y cambiar ajustes y mascotas. Cada cambio aparece en la muesca con un botón “Deshacer”. Puedes desactivarlo cuando quieras en Ajustes › Agentes de IA."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’outil pourra modifier les réglages, ainsi que créer et choisir des animaux. Chaque modification s’affiche dans l’encoche avec un bouton Annuler. Vous pouvez désactiver cette option à tout moment dans Réglages › Outils › Outils IA."
+            "value": "L’outil pourra afficher des messages et des questions dans l’encoche, lancer des minuteurs, contrôler la musique, et modifier les réglages et les animaux. Chaque modification s’affiche dans l’encoche avec un bouton Annuler. Vous pouvez désactiver cette option à tout moment dans Réglages › Agents IA."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定を変更したり、ペットを作成・選択したりできるようになります。変更はすべて、“取り消す”ボタンとともにノッチに表示されます。この機能は“設定”＞“ツール”＞“AIツール”でいつでもオフにできます。"
+            "value": "ノッチへのメッセージや質問の表示、タイマーの開始、音楽の操作、設定やペットの変更ができるようになります。変更はすべて、“取り消す”ボタンとともにノッチに表示されます。この機能は“設定”＞“AIエージェント”でいつでもオフにできます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ayarları değiştirebilir, evcil hayvan oluşturup seçebilir. Her değişiklik çentikte Geri Al düğmesiyle görünür. Bunu istediğin zaman Ayarlar › Araçlar › Yapay zekâ araçları'ndan kapatabilirsin."
+            "value": "Çentikte mesaj ve soru gösterebilir, zamanlayıcı başlatabilir, müziği yönetebilir, ayarları ve hayvanları değiştirebilir. Her değişiklik çentikte Geri Al düğmesiyle görünür. Bunu istediğin zaman Ayarlar › Yapay Zekâ Ajanları'ndan kapatabilirsin."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "它将可以更改设置，以及创建和选择宠物。每项更改都会显示在刘海中，并附有“撤销”按钮。你可以随时在“设置”>“工具”>“AI工具”中关闭此功能。"
+            "value": "它将可以在刘海中显示消息和问题、启动计时器、控制音乐，以及更改设置和宠物。每项更改都会显示在刘海中，并附有“撤销”按钮。你可以随时在“设置”>“AI智能体”中关闭此功能。"
           }
         }
       }
@@ -23833,6 +24577,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "加入会议"
+          }
+        }
+      }
+    },
+    "Join the video call": {
+      "comment": "Notification in the notch: tooltip of the “Join” action chip that opens the meeting link (Zoom, Meet, Teams…) found in the notification.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dem Videoanruf beitreten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unirse a la videollamada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejoindre l’appel vidéo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ビデオ通話に参加"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görüntülü görüşmeye katıl"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入视频通话"
           }
         }
       }
@@ -24739,6 +25524,47 @@
         }
       }
     },
+    "Last hour": {
+      "comment": "Open notch, System tab › Apps: period chip next to “Now” and “Today”; ranks apps by their use over the last 60 minutes. Tiny capsule, ~12 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Stunde"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última hora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière heure"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去1時間"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 1 saat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "过去一小时"
+          }
+        }
+      }
+    },
     "Last refresh failed: %@": {
       "comment": "AI tab in the open notch, provider detail: small orange line when old data is shown because the latest refresh failed. %@ = error message.",
       "localizations": {
@@ -25028,6 +25854,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "智能体完成时通知我"
+          }
+        }
+      }
+    },
+    "Let them read my calendar, clipboard history, and notifications": {
+      "comment": "Settings › AI Agents › “MCP server”: toggle under “Let AI tools control Benek” (‘them’ = the connected AI tools). Also the title of the settings-search result for that toggle. One line if possible.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender, Zwischenablageverlauf und Mitteilungen lesen lassen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que lean mi calendario, el historial del portapapeles y mis notificaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les autoriser à lire mon calendrier, l’historique du presse-papiers et mes notifications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダー、クリップボード履歴、通知の読み取りを許可"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvimimi, pano geçmişimi ve bildirimlerimi okuyabilsinler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许它们读取我的日历、剪贴板历史记录和通知"
           }
         }
       }
@@ -26287,6 +27154,47 @@
         }
       }
     },
+    "MCP server": {
+      "comment": "Settings › AI Agents: section header for connecting AI tools (Claude Code, Codex, OpenCode, Antigravity, other MCP apps) to Benek. Also a group name in settings-search breadcrumbs (“Page › Group”). MCP is a technical term, keep it. Short.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP-Server"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor MCP"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur MCP"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCPサーバ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP sunucusu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP服务器"
+          }
+        }
+      }
+    },
     "MODULES": {
       "comment": "Open notch control panel: small all-caps section header above the module chips.",
       "localizations": {
@@ -26324,6 +27232,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "模块"
+          }
+        }
+      }
+    },
+    "Mac status": {
+      "comment": "Settings › AI Agents › “What agents can do”: row title (one line). CPU, memory, battery and app usage an agent can read.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac-Status"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado del Mac"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État du Mac"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macの状態"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac durumu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac状态"
           }
         }
       }
@@ -26488,6 +27437,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "请确保二维码完整显示在屏幕上"
+          }
+        }
+      }
+    },
+    "Make the release build and put the .dmg on the Benek shelf.": {
+      "comment": "Settings › AI Agents › “Try asking”: an example request the user can copy and send to a connected coding agent, shown in quotes. Write it as a user would type it to the agent (informal, imperative). Benek = this app; shelf = the Shelf (glossary). Keep “.dmg”.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstell den Release-Build und leg die .dmg in die Dateiablage von Benek."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz la compilación de release y pon el .dmg en el estante de Benek."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fais le build de release et mets le .dmg sur l’Étagère de Benek."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リリースビルドを作成して、.dmgをBenekのシェルフに置いて。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm derlemesini yap ve .dmg dosyasını Benek'in rafına koy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "构建发布版本，并把.dmg放到Benek的中转站。"
+          }
+        }
+      }
+    },
+    "Maps": {
+      "comment": "Notification in the notch: label of the small action chip for an address found in the notification; opens it in the Maps app. Use the macOS name of the Maps app. Tiny pill, ~10 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マップ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harita"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地图"
           }
         }
       }
@@ -30885,6 +31916,47 @@
         }
       }
     },
+    "Notch messages and progress": {
+      "comment": "Settings › AI Agents › “What agents can do”: row title (one line).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen und Fortschritt in der Notch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mensajes y progreso en la muesca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages et progression dans l’encoche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノッチのメッセージと進行状況"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çentikte mesajlar ve ilerleme"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刘海消息和进度"
+          }
+        }
+      }
+    },
     "Notch style": {
       "comment": "Settings window, search results (shown while typing in the settings search field): title of the result for a setting on the “Appearance” page › “Style on displays without a notch”. Should match that setting’s label on the page (toggle/button/label text there). Highlighted where it matches the query. One line in result rows, up to two in the best-match card; keep it about the same length.",
       "localizations": {
@@ -32279,6 +33351,47 @@
         }
       }
     },
+    "Only with the separate permission above.": {
+      "comment": "Settings › AI Agents › “What agents can do”: caption under “Calendar, clipboard, and notifications”. ‘The separate permission above’ = the toggle “Let them read my calendar, clipboard history, and notifications” in the section above.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur mit der separaten Erlaubnis oben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo con el permiso aparte de arriba."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniquement avec l’autorisation distincte ci-dessus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上の個別の許可がある場合のみ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca yukarıdaki ayrı izinle."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在获得上方的单独权限后。"
+          }
+        }
+      }
+    },
     "Open": {
       "comment": "Button/menu item that opens the item (a Shelf file in its app, a mounted disk in Finder, or a link from a scanned QR code). Small pill button in the notch; keep short (~8 characters).\nSettings > About > Shortcuts: row label (action) for opening the notch.",
       "localizations": {
@@ -33222,6 +34335,47 @@
         }
       }
     },
+    "Open “%@” in Maps": {
+      "comment": "Notification in the notch: tooltip of the “Maps” action chip. %@ = the address found in the notification. Use the macOS name of the Maps app.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ in „Karten“ öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir “%@” en Mapas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir « %@ » dans Plans"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”を“マップ”で開く"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” adresini Harita’da aç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“地图”中打开“%@”"
+          }
+        }
+      }
+    },
     "Opening delay": {
       "comment": "Settings > General: label of a slider; how long to wait before the notch opens on hover.\nSettings window, search results (shown while typing in the settings search field): title of the result for a setting on the “General” page › “Interaction”. Should match that setting’s label on the page (toggle/button/label text there). Highlighted where it matches the query. One line in result rows, up to two in the best-match card; keep it about the same length.",
       "localizations": {
@@ -33587,6 +34741,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "音量过高时显示橙色警告"
+          }
+        }
+      }
+    },
+    "Other apps": {
+      "comment": "Settings › AI Agents › “MCP server”: row title below the list of AI tools; for MCP apps Benek can’t connect by itself (setup is copied instead).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Apps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他のアプリ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer uygulamalar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他App"
           }
         }
       }
@@ -36666,6 +37861,47 @@
         }
       }
     },
+    "Puts files it made on the Shelf, starts timers, and plays or pauses music.": {
+      "comment": "Settings › AI Agents › “What agents can do”: caption under “Files, timers, and music” (gray, small, wraps). ‘It’ = the connected agent. Shelf = the app’s temporary file area (glossary).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt erstellte Dateien in die Dateiablage, startet Timer und spielt Musik ab oder pausiert sie."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pone en el estante los archivos que ha creado, inicia temporizadores y reproduce o pausa la música."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépose les fichiers créés sur l’Étagère, lance des minuteurs et lit ou met en pause la musique."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作成したファイルをシェルフに置いたり、タイマーを開始したり、音楽を再生・一時停止したりします。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluşturduğu dosyaları Raf'a koyar, zamanlayıcı başlatır, müziği çalar ya da duraklatır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将它生成的文件放到中转站、启动计时器，以及播放或暂停音乐。"
+          }
+        }
+      }
+    },
     "Question %lld/%lld": {
       "comment": "Closed notch, right side: which of the agent’s questions is shown. First %lld = current question number, second %lld = total questions. Tight, ~12 characters.",
       "localizations": {
@@ -36709,6 +37945,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "问题%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "Questions in the notch": {
+      "comment": "Settings › AI Agents › “What agents can do”: row title (one line).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragen in der Notch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntas en la muesca"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questions dans l’encoche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノッチでの質問"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çentikte sorular"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刘海中的问题"
           }
         }
       }
@@ -36914,6 +38191,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "快捷操作和模块"
+          }
+        }
+      }
+    },
+    "Quick multiple-choice questions you can answer without switching to the agent.": {
+      "comment": "Settings › AI Agents › “What agents can do”: caption under “Questions in the notch” (gray, small, wraps).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Auswahlfragen, die du beantworten kannst, ohne zum Agenten zu wechseln."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preguntas rápidas de opción múltiple que puedes responder sin cambiar al agente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des questions rapides à choix multiples, auxquelles vous répondez sans passer à l’agent."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エージェントに切り替えずに答えられる、簡単な選択式の質問。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajana geçmeden cevaplayabileceğin kısa çoktan seçmeli sorular."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "简短的选择题，无需切换到智能体即可回答。"
           }
         }
       }
@@ -39214,6 +40532,47 @@
         }
       }
     },
+    "Run the tests and show the progress in the notch. Ask me in the notch before you push.": {
+      "comment": "Settings › AI Agents › “Try asking”: an example request the user can copy and send to a connected coding agent, shown in quotes. Write it as a user would type it to the agent (informal, imperative). ‘Push’ = git push. The first sentence is also quoted in the onboarding tip “Connecting also adds Benek as an MCP server…”; keep both the same.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Führ die Tests aus und zeig den Fortschritt in der Notch. Frag mich in der Notch, bevor du pushst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejecuta las pruebas y muestra el progreso en la muesca. Pregúntame en la muesca antes de hacer push."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance les tests et affiche la progression dans l’encoche. Demande-moi dans l’encoche avant de faire un push."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テストを実行して、進行状況をノッチに表示して。プッシュする前にノッチで確認して。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testleri çalıştır ve ilerlemeyi çentikte göster. Push etmeden önce çentikte bana sor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行测试，并在刘海中显示进度。推送前在刘海中问我。"
+          }
+        }
+      }
+    },
     "Run to my pointer": {
       "comment": "Settings > Pet > Reactions section (a list of rules ‘when X happens → the pet does Y’; each row has a trigger pop-up, an arrow, and a reaction pop-up): reaction option in the right pop-up; what the pet does. Imperative/infinitive style, short. ",
       "localizations": {
@@ -40772,6 +42131,47 @@
         }
       }
     },
+    "Set a 25-minute timer called Focus and pause my music.": {
+      "comment": "Settings › AI Agents › “Try asking”: an example request the user can copy and send to a connected coding agent, shown in quotes. Write it as a user would type it to the agent (informal, imperative). ‘Focus’ is just the timer’s name; translate it as a plain word.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stell einen 25-Minuten-Timer namens Fokus und pausiere meine Musik."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon un temporizador de 25 minutos llamado Concentración y pausa mi música."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lance un minuteur de 25 minutes appelé Concentration et mets ma musique en pause."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「集中」という名前で25分のタイマーをセットして、音楽を一時停止して。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odak adında 25 dakikalık bir zamanlayıcı kur ve müziğimi duraklat."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设一个名为“专注”的25分钟计时器，并暂停我的音乐。"
+          }
+        }
+      }
+    },
     "Settings": {
       "comment": "Open notch top bar: tooltip on the gear button that opens Settings.",
       "localizations": {
@@ -40809,6 +42209,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置"
+          }
+        }
+      }
+    },
+    "Settings and pets": {
+      "comment": "Settings › AI Agents › “What agents can do”: row title (one line).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen und Haustiere"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes y mascotas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages et animaux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定とペット"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar ve hayvanlar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置和宠物"
           }
         }
       }
@@ -40973,6 +42414,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "阴影"
+          }
+        }
+      }
+    },
+    "Share of energy · CPU time": {
+      "comment": "Open notch, System tab › Apps, periods “Last hour” and “Today”: tiny gray legend to the right of the period chips, naming the two values on each app row (percent of all apps’ energy, and CPU time). 9.5 pt, single line, ~28 characters. Keep the “ · ” separator.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energieanteil · CPU-Zeit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energía · Tiempo de CPU"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part d’énergie · Temps processeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エネルギーの割合 · CPU時間"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enerji payı · İşlemci süresi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "能耗占比 · CPU时间"
           }
         }
       }
@@ -41834,6 +43316,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "在收起的刘海下方显示歌词"
+          }
+        }
+      }
+    },
+    "Show lyrics in the notch and make the pet a bit bigger.": {
+      "comment": "Settings › AI Agents › “Try asking”: an example request the user can copy and send to a connected agent, shown in quotes. Write it as a user would type it to the agent (informal, imperative).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeig den Liedtext in der Notch und mach das Haustier etwas größer."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra la letra en la muesca y haz la mascota un poco más grande."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les paroles dans l’encoche et agrandis un peu l’animal."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞をノッチに表示して、ペットを少し大きくして。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı sözlerini çentikte göster ve hayvanı biraz büyüt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在刘海中显示歌词，并把宠物调大一点。"
           }
         }
       }
@@ -43064,6 +44587,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "快进15秒"
+          }
+        }
+      }
+    },
+    "Skip this question": {
+      "comment": "Tooltip of the “Hide” button on a question card in the notch, when the question came from an AI tool over MCP (the tool is told the user skipped it).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frage überspringen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omitir esta pregunta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer cette question"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この質問をスキップ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soruyu geç"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过此问题"
           }
         }
       }
@@ -47398,47 +48962,6 @@
         }
       }
     },
-    "These tools can also change Benek’s settings and create pets when you ask. That’s off until you turn it on in Settings › Tools › AI tools.": {
-      "comment": "Onboarding (welcome tour), step ‘Coding agents’: tip under the list of agents, 11 pt, up to 2 lines. Benek = this app’s name. ‘Settings › Tools › AI tools’ is the path in this app’s Settings window.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auf Wunsch können diese Tools auch die Einstellungen von Benek ändern und Haustiere erstellen. Das bleibt deaktiviert, bis du es unter „Einstellungen“ › „Werkzeuge“ › „KI-Tools“ aktivierst."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estas herramientas también pueden cambiar los ajustes de Benek y crear mascotas si se lo pides. Está desactivado hasta que lo actives en Ajustes › Herramientas › Herramientas de IA."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ces outils peuvent aussi modifier les réglages de Benek et créer des animaux à votre demande. Cette option reste désactivée tant que vous ne l’activez pas dans Réglages › Outils › Outils IA."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "これらのツールに頼めば、Benekの設定を変更したり、ペットを作成したりすることもできます。この機能は“設定”＞“ツール”＞“AIツール”でオンにするまでオフのままです。"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu araçlar sen isteyince Benek'in ayarlarını değiştirebilir ve evcil hayvan oluşturabilir. Sen Ayarlar › Araçlar › Yapay zekâ araçları'ndan açana kadar kapalıdır."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这些工具还能按你的要求更改Benek设置、创建宠物。此功能默认关闭，需在“设置”>“工具”>“AI工具”中打开。"
-          }
-        }
-      }
-    },
     "They got away this time": {
       "comment": "Closed-notch card of the desktop pet’s “raid” event (enemies walk in and the pet fights them; the user only watches): result text when most enemies escaped. Light-hearted, nothing bad happens. One line, ~24 characters.",
       "localizations": {
@@ -48009,6 +49532,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "计时器%lld"
+          }
+        }
+      }
+    },
+    "Timer started": {
+      "comment": "Closed notch, right side: an AI tool (connected over MCP) started a timer; the timer’s name and length follow below, with an Undo button. Short, ~16 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timer gestartet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporizador iniciado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuteur lancé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タイマー開始"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamanlayıcı başladı"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计时器已启动"
           }
         }
       }
@@ -48956,6 +50520,47 @@
         }
       }
     },
+    "Tracking Number": {
+      "comment": "Notification in the notch: label of the small action chip for a parcel tracking number found in the notification; clicking copies it. Tiny pill, ~18 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendungsnummer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número de seguimiento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro de suivi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追跡番号"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip numarası"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运单号"
+          }
+        }
+      }
+    },
     "Treasure": {
       "comment": "Name of a desktop pet event (a chest appears and the pet opens it). Menu item in the ‘Start an Event’ menus (Settings > Pet > Events and the pet’s right-click menu). Also a reaction option in Settings > Pet > Reactions (starts that event).",
       "localizations": {
@@ -49239,6 +50844,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "试一试"
+          }
+        }
+      }
+    },
+    "Try asking": {
+      "comment": "Settings › AI Agents: section header above a list of example requests to send to a connected agent. Short.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frag zum Beispiel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba a pedir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayez de demander"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依頼の例"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şunları dene"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "试着这样问"
           }
         }
       }
@@ -51621,6 +53267,47 @@
         }
       }
     },
+    "Waiting for background tasks": {
+      "comment": "Coding agent activity: shown in the notch (and its tooltip) while the agent’s turn has ended but subagents it started are still running in the background. Short present-participle phrase, ~30 characters; same style as “Running tests”.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf Hintergrundaufgaben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando tareas en segundo plano"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attente des tâches en arrière-plan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンドタスクを待機中"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plan işlerini bekliyor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待后台任务"
+          }
+        }
+      }
+    },
     "Walk": {
       "comment": "Pet animation name (walking). Menu item in the animation pickers of the “Add Pet” window (for adding a custom pet pack from the user’s own drawings); also shown in “X → Y” fallback lists. Short, ~20 characters.",
       "localizations": {
@@ -52945,6 +54632,47 @@
         }
       }
     },
+    "What agents can do": {
+      "comment": "Settings › AI Agents: section header above a list of what a connected AI agent can do. Short.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was Agenten können"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que pueden hacer los agentes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que les agents peuvent faire"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エージェントにできること"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajanların yapabildikleri"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "智能体能做什么"
+          }
+        }
+      }
+    },
     "What is it?": {
       "comment": "The “Create a Pet with AI” window (a three-step wizard: describe a pet, copy a ready-made prompt into ChatGPT or Gemini, then add the picture it draws), step 1: label of the text field where the user types what the pet is (an animal or any creature).",
       "localizations": {
@@ -53027,90 +54755,90 @@
         }
       }
     },
-    "When Claude Code (CLI, VS Code, desktop) or Codex asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup); your other settings aren’t touched. If you don’t answer within %lld seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than %lld seconds finishes, it says “Done”.": {
-      "comment": "Settings > Tools > Coding Agents: section footer. First %lld = seconds the app waits for your answer (45); second %lld = minimum task length in seconds for the “Done” alert (20). “Allow”, “Deny” and “Done” must match the buttons/labels shown in the notch.",
+    "When Claude Code (CLI, VS Code, desktop), Codex, or OpenCode asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup), or a small plugin file for OpenCode; your other settings aren’t touched. If you don’t answer within %lld seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than %lld seconds finishes, it says “Done” once, after any background agents it started have finished too.": {
+      "comment": "Settings › AI Agents › “Coding agents”: section footer. First %lld = seconds the app waits for your answer (45); second %lld = minimum task length in seconds for the “Done” alert (20). “Allow”, “Deny” and “Done” must match the buttons/labels shown in the notch. Background agents = subagents the coding agent started that keep running in the background.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn Claude Code (CLI, VS Code, Desktop-App) oder Codex um Erlaubnis bittet – etwa um einen Befehl auszuführen oder eine Datei zu bearbeiten –, erscheint „Erlauben / Ablehnen“ in der Notch. Stellt dir Claude Code eine Frage, werden die Optionen in der Notch aufgelistet; klicke auf eine, um deine Antwort zu senden (mehrere Fragen kommen nacheinander). Beim Aktivieren wird ein kleiner Hook in die Einstellungsdatei des Agenten eingetragen (nachdem eine Sicherungskopie angelegt wurde); deine übrigen Einstellungen bleiben unberührt. Antwortest du nicht innerhalb von %1$lld Sekunden oder läuft die App nicht, fragt der Agent wie gewohnt auf seine eigene Weise. Codex bittet dich eventuell einmal, dem neuen Hook zu vertrauen. Während ein Agent arbeitet, erscheinen sein Symbol und die verstrichene Zeit in der Notch; ist eine Aufgabe fertig, die länger als %2$lld Sekunden gedauert hat, steht dort „Fertig“."
+            "value": "Wenn Claude Code (CLI, VS Code, Desktop-App), Codex oder OpenCode um Erlaubnis bittet – etwa um einen Befehl auszuführen oder eine Datei zu bearbeiten –, erscheint „Erlauben / Ablehnen“ in der Notch. Stellt dir Claude Code eine Frage, werden die Optionen in der Notch aufgelistet; klicke auf eine, um deine Antwort zu senden (mehrere Fragen kommen nacheinander). Beim Aktivieren wird ein kleiner Hook in die Einstellungsdatei des Agenten eingetragen (nachdem eine Sicherungskopie angelegt wurde), bei OpenCode eine kleine Plug-in-Datei; deine übrigen Einstellungen bleiben unberührt. Antwortest du nicht innerhalb von %1$lld Sekunden oder läuft die App nicht, fragt der Agent wie gewohnt auf seine eigene Weise. Codex bittet dich eventuell einmal, dem neuen Hook zu vertrauen. Während ein Agent arbeitet, erscheinen sein Symbol und die verstrichene Zeit in der Notch; ist eine Aufgabe fertig, die länger als %2$lld Sekunden gedauert hat, steht dort einmal „Fertig“ – sobald auch alle Hintergrund-Agenten fertig sind, die der Agent gestartet hat."
           }
         },
         "en": {
           "stringUnit": {
             "state": "new",
-            "value": "When Claude Code (CLI, VS Code, desktop) or Codex asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup); your other settings aren’t touched. If you don’t answer within %1$lld seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than %2$lld seconds finishes, it says “Done”."
+            "value": "When Claude Code (CLI, VS Code, desktop), Codex, or OpenCode asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup), or a small plugin file for OpenCode; your other settings aren’t touched. If you don’t answer within %1$lld seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than %2$lld seconds finishes, it says “Done” once, after any background agents it started have finished too."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando Claude Code (CLI, VS Code, app de escritorio) o Codex piden permiso (por ejemplo, para ejecutar un comando o editar un archivo), aparece “Permitir / Denegar” en la muesca. Cuando Claude Code te hace una pregunta, las opciones aparecen en la muesca; haz clic en una para enviar tu respuesta (si hay varias preguntas, llegan de una en una). Al activar esta opción se añade un pequeño hook al archivo de ajustes del agente (tras hacer una copia de seguridad); el resto de tus ajustes no se modifica. Si no respondes en %1$lld segundos, o la app no está abierta, el agente te pregunta a su manera, como siempre. Puede que Codex te pida una vez que confíes en el nuevo hook. Mientras un agente trabaja, en la muesca aparecen su insignia y el tiempo transcurrido; cuando termina una tarea que ha durado más de %2$lld segundos, muestra “Listo”."
+            "value": "Cuando Claude Code (CLI, VS Code, app de escritorio), Codex u OpenCode piden permiso (por ejemplo, para ejecutar un comando o editar un archivo), aparece “Permitir / Denegar” en la muesca. Cuando Claude Code te hace una pregunta, las opciones aparecen en la muesca; haz clic en una para enviar tu respuesta (si hay varias preguntas, llegan de una en una). Al activar esta opción se añade un pequeño hook al archivo de ajustes del agente (tras hacer una copia de seguridad), o un pequeño archivo de plugin en el caso de OpenCode; el resto de tus ajustes no se modifica. Si no respondes en %1$lld segundos, o la app no está abierta, el agente te pregunta a su manera, como siempre. Puede que Codex te pida una vez que confíes en el nuevo hook. Mientras un agente trabaja, en la muesca aparecen su insignia y el tiempo transcurrido; cuando termina una tarea que ha durado más de %2$lld segundos, muestra “Listo” una sola vez, cuando también han terminado los agentes en segundo plano que haya iniciado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lorsque Claude Code (CLI, VS Code, app de bureau) ou Codex demande une autorisation, par exemple pour exécuter une commande ou modifier un fichier, « Autoriser / Refuser » apparaît dans l’encoche. Lorsque Claude Code vous pose une question, les options s’affichent dans l’encoche ; cliquez sur l’une d’elles pour envoyer votre réponse (s’il y a plusieurs questions, elles arrivent une par une). L’activation de cette option ajoute un petit hook au fichier de réglages de l’agent (après en avoir fait une copie de sauvegarde) ; vos autres réglages restent inchangés. Si vous ne répondez pas dans les %1$lld secondes, ou si l’app n’est pas ouverte, l’agent pose sa question comme d’habitude. Codex peut vous demander une fois d’approuver le nouveau hook. Pendant qu’un agent travaille, son badge et le temps écoulé apparaissent dans l’encoche ; quand une tâche de plus de %2$lld secondes se termine, l’encoche affiche « Terminé »."
+            "value": "Lorsque Claude Code (CLI, VS Code, app de bureau), Codex ou OpenCode demande une autorisation, par exemple pour exécuter une commande ou modifier un fichier, « Autoriser / Refuser » apparaît dans l’encoche. Lorsque Claude Code vous pose une question, les options s’affichent dans l’encoche ; cliquez sur l’une d’elles pour envoyer votre réponse (s’il y a plusieurs questions, elles arrivent une par une). L’activation de cette option ajoute un petit hook au fichier de réglages de l’agent (après en avoir fait une copie de sauvegarde), ou un petit fichier de plug-in pour OpenCode ; vos autres réglages restent inchangés. Si vous ne répondez pas dans les %1$lld secondes, ou si l’app n’est pas ouverte, l’agent pose sa question comme d’habitude. Codex peut vous demander une fois d’approuver le nouveau hook. Pendant qu’un agent travaille, son badge et le temps écoulé apparaissent dans l’encoche ; quand une tâche de plus de %2$lld secondes se termine, l’encoche affiche « Terminé » une seule fois, après la fin de tous les agents en arrière-plan qu’il a lancés."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code（CLI、VS Code、デスクトップ）やCodexがコマンドの実行やファイルの編集などの許可を求めると、ノッチに“許可”と“拒否”が表示されます。Claude Codeから質問されたときは、ノッチに選択肢が表示され、クリックすると回答が送信されます（複数の質問は1つずつ表示されます）。オンにすると、エージェントの設定ファイルに小さなフックが追加されます（事前にバックアップを作成します）。ほかの設定は変更されません。%1$lld秒以内に応答しなかった場合や、アプリが起動していない場合は、エージェントがいつもどおり独自に確認します。Codexでは、新しいフックを信頼するよう一度求められることがあります。エージェントの作業中は、ノッチにバッジと経過時間が表示されます。%2$lld秒以上かかったタスクが終わると、“完了”と表示されます。"
+            "value": "Claude Code（CLI、VS Code、デスクトップ）、Codex、OpenCodeがコマンドの実行やファイルの編集などの許可を求めると、ノッチに“許可”と“拒否”が表示されます。Claude Codeから質問されたときは、ノッチに選択肢が表示され、クリックすると回答が送信されます（複数の質問は1つずつ表示されます）。オンにすると、エージェントの設定ファイルに小さなフックが追加されます（事前にバックアップを作成します）。OpenCodeの場合は小さなプラグインファイルが追加されます。ほかの設定は変更されません。%1$lld秒以内に応答しなかった場合や、アプリが起動していない場合は、エージェントがいつもどおり独自に確認します。Codexでは、新しいフックを信頼するよう一度求められることがあります。エージェントの作業中は、ノッチにバッジと経過時間が表示されます。%2$lld秒以上かかったタスクが終わると、“完了”と1回表示されます。バックグラウンドのエージェントを起動していた場合は、それらもすべて終わってから表示されます。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code (CLI, VS Code, masaüstü) ya da Codex bir komut çalıştırmak, dosya düzenlemek gibi izin istediğinde çentikte \"İzin ver / Reddet\" çıkar. Claude Code sana soru sorduğunda seçenekler çentikte listelenir; birine tıklamak cevabı gönderir (birden çok soru adım adım gelir). Açınca ajanın ayar dosyasına küçük bir kanca eklenir (önce yedeği alınır); diğer ayarlarına dokunulmaz. %lld saniye içinde cevap vermezsen ya da uygulama kapalıysa ajan her zamanki gibi kendi sorusunu gösterir. Codex yeni kancaya bir kez güvenmeni isteyebilir. Ajan bir iş üzerindeyken çentikte rozeti ve geçen süre görünür; %lld saniyeden uzun süren iş bitince \"Bitti\" der."
+            "value": "Claude Code (CLI, VS Code, masaüstü), Codex ya da OpenCode bir komut çalıştırmak, dosya düzenlemek gibi izin istediğinde çentikte “İzin ver / Reddet” çıkar. Claude Code sana soru sorduğunda seçenekler çentikte listelenir; birine tıklamak cevabı gönderir (birden çok soru adım adım gelir). Açınca ajanın ayar dosyasına küçük bir kanca eklenir (önce yedeği alınır), OpenCode'a ise küçük bir eklenti dosyası; diğer ayarlarına dokunulmaz. %1$lld saniye içinde cevap vermezsen ya da uygulama kapalıysa ajan her zamanki gibi kendi sorusunu gösterir. Codex yeni kancaya bir kez güvenmeni isteyebilir. Ajan bir iş üzerindeyken çentikte rozeti ve geçen süre görünür; %2$lld saniyeden uzun süren iş bitince, başlattığı arka plan ajanları da bittikten sonra bir kez “Bitti” der."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当Claude Code（CLI、VS Code、桌面版）或Codex请求权限时（例如运行命令或编辑文件），刘海中会出现“允许/拒绝”。当Claude Code向你提问时，选项会列在刘海中，点按一个即可发送回答（多个问题会逐个出现）。打开此选项会在智能体的设置文件中添加一个小钩子（会先备份），不会改动你的其他设置。如果你在%1$lld秒内没有回答，或者Benek没有运行，智能体会照常用自己的方式询问。Codex可能会请你信任一次新钩子。智能体工作时，刘海中会显示它的标记和已用时间；耗时超过%2$lld秒的任务完成时，会显示“已完成”。"
+            "value": "当Claude Code（CLI、VS Code、桌面版）、Codex或OpenCode请求权限时（例如运行命令或编辑文件），刘海中会出现“允许/拒绝”。当Claude Code向你提问时，选项会列在刘海中，点按一个即可发送回答（多个问题会逐个出现）。打开此选项会在智能体的设置文件中添加一个小钩子（会先备份），对于OpenCode则添加一个小插件文件，不会改动你的其他设置。如果你在%1$lld秒内没有回答，或者Benek没有运行，智能体会照常用自己的方式询问。Codex可能会请你信任一次新钩子。智能体工作时，刘海中会显示它的标记和已用时间；耗时超过%2$lld秒的任务完成时，会显示一次“已完成”；如果它启动了后台智能体，会等这些智能体也完成后再显示。"
           }
         }
       }
     },
-    "When Claude Code or Codex asks to run a command or edit a file, Allow and Deny appear in the notch. No need to switch windows.": {
+    "When Claude Code, Codex, or OpenCode asks to run a command or edit a file, Allow and Deny appear in the notch. No need to switch windows.": {
       "comment": "Onboarding (welcome tour), step ‘Coding agents’: subtitle under the headline, 13 pt, up to 2 lines. ‘Allow’ and ‘Deny’ are the two buttons on the card; use the same words as those buttons.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wenn Claude Code oder Codex einen Befehl ausführen oder eine Datei bearbeiten möchte, erscheinen „Erlauben“ und „Ablehnen“ in der Notch. Du musst nicht das Fenster wechseln."
+            "value": "Wenn Claude Code, Codex oder OpenCode einen Befehl ausführen oder eine Datei bearbeiten möchte, erscheinen „Erlauben“ und „Ablehnen“ in der Notch. Du musst nicht das Fenster wechseln."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cuando Claude Code o Codex quieren ejecutar un comando o editar un archivo, aparecen “Permitir” y “Denegar” en la muesca. No hace falta cambiar de ventana."
+            "value": "Cuando Claude Code, Codex u OpenCode quieren ejecutar un comando o editar un archivo, aparecen “Permitir” y “Denegar” en la muesca. No hace falta cambiar de ventana."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quand Claude Code ou Codex demande à exécuter une commande ou à modifier un fichier, Autoriser et Refuser apparaissent dans l’encoche. Inutile de changer de fenêtre."
+            "value": "Quand Claude Code, Codex ou OpenCode demande à exécuter une commande ou à modifier un fichier, Autoriser et Refuser apparaissent dans l’encoche. Inutile de changer de fenêtre."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude CodeやCodexがコマンドの実行やファイルの編集を求めると、ノッチに“許可”と“拒否”が表示されます。ウインドウを切り替える必要はありません。"
+            "value": "Claude Code、Codex、OpenCodeがコマンドの実行やファイルの編集を求めると、ノッチに“許可”と“拒否”が表示されます。ウインドウを切り替える必要はありません。"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code ya da Codex bir komut çalıştırmak veya dosya düzenlemek istediğinde İzin ver ve Reddet çentikte belirir. Pencere değiştirmen gerekmez."
+            "value": "Claude Code, Codex ya da OpenCode bir komut çalıştırmak veya dosya düzenlemek istediğinde İzin ver ve Reddet çentikte belirir. Pencere değiştirmen gerekmez."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code或Codex请求运行命令或编辑文件时，刘海中会出现“允许”和“拒绝”，无需切换窗口。"
+            "value": "Claude Code、Codex或OpenCode请求运行命令或编辑文件时，刘海中会出现“允许”和“拒绝”，无需切换窗口。"
           }
         }
       }
@@ -53972,6 +55700,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "图片作者（可选）"
+          }
+        }
+      }
+    },
+    "Why is my Mac so slow? Check which apps used the most in the last hour.": {
+      "comment": "Settings › AI Agents › “Try asking”: an example request the user can copy and send to a connected agent, shown in quotes. Write it as a user would type it to the agent (informal).",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warum ist mein Mac so langsam? Sieh nach, welche Apps in der letzten Stunde am meisten verbraucht haben."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Por qué va tan lento mi Mac? Mira qué apps han consumido más en la última hora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourquoi mon Mac est-il si lent ? Regarde quelles apps ont le plus consommé au cours de la dernière heure."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macが遅いのはなぜ? 過去1時間に最もリソースを使ったアプリを調べて。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac'im neden bu kadar yavaş? Son bir saatte en çok kaynak kullanan uygulamalara bak."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的Mac为什么这么慢？查一下过去一小时内哪些App占用最多。"
           }
         }
       }
@@ -55821,84 +57590,84 @@
         }
       }
     },
-    "claude code codex agent agents approval permission approve allow deny hook": {
-      "comment": "Search keywords for the setting “Show agent approval requests in the notch”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms.",
+    "claude code codex opencode agent agents approval permission approve allow deny hook": {
+      "comment": "Search keywords for the setting “Show agent approval requests in the notch”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms; keep the product names (Claude Code, Codex, OpenCode…) in English.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex agent agenten freigabe berechtigung anfrage erlauben ablehnen hook"
+            "value": "claude code codex opencode agent agenten freigabe berechtigung anfrage erlauben ablehnen hook plugin"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex agente agentes aprobación permiso aprobar permitir denegar hook"
+            "value": "claude code codex opencode agente agentes aprobación permiso aprobar permitir denegar hook plugin"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex agent agents autorisation permission approuver autoriser refuser hook"
+            "value": "claude code codex opencode agent agents autorisation permission approuver autoriser refuser hook plug-in"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex エージェント 承認 許可 拒否 フック リクエスト"
+            "value": "claude code codex opencode エージェント 承認 許可 拒否 フック プラグイン リクエスト"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex agent ajan izin onay approve hook kanca"
+            "value": "claude code codex opencode agent ajan izin onay approve hook kanca eklenti"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "智能体 批准 权限 许可 允许 拒绝 钩子 claude code codex agent hook"
+            "value": "智能体 批准 权限 许可 允许 拒绝 钩子 插件 claude code codex opencode agent hook"
           }
         }
       }
     },
-    "claude code codex working running status time agent": {
-      "comment": "Search keywords for the setting “Show in the notch while an agent is working”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms.",
+    "claude code codex opencode working running status time agent": {
+      "comment": "Search keywords for the setting “Show in the notch while an agent is working”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms; keep the product names (Claude Code, Codex, OpenCode…) in English.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex arbeitet läuft status zeit agent agenten"
+            "value": "claude code codex opencode arbeitet läuft status zeit agent agenten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex trabajando ejecutando estado tiempo agente"
+            "value": "claude code codex opencode trabajando ejecutando estado tiempo agente"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex travail en cours exécution état durée agent"
+            "value": "claude code codex opencode travail en cours exécution état durée agent"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex 作業中 実行中 状況 時間 エージェント"
+            "value": "claude code codex opencode 作業中 実行中 状況 時間 エージェント"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "claude code codex çalışıyor durum süre agent ajan"
+            "value": "claude code codex opencode çalışıyor durum süre agent ajan"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "工作 运行 状态 时间 智能体 claude code codex agent"
+            "value": "工作 运行 状态 时间 智能体 claude code codex opencode agent"
           }
         }
       }
@@ -56566,43 +58335,43 @@
         }
       }
     },
-    "done finished complete notification claude code codex agent": {
-      "comment": "Search keywords for the setting “Let me know when an agent finishes”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms.",
+    "done finished complete notification claude code codex opencode agent subagent background": {
+      "comment": "Search keywords for the setting “Let me know when an agent finishes”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms; keep the product names (Claude Code, Codex, OpenCode…) in English.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "fertig beendet abgeschlossen mitteilung claude code codex agent agenten"
+            "value": "fertig beendet abgeschlossen mitteilung claude code codex opencode agent agenten subagent hintergrund"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "listo terminado terminar completado notificación aviso claude code codex agente"
+            "value": "listo terminado terminar completado notificación aviso claude code codex opencode agente subagente segundo plano"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "terminé fini achevé notification claude code codex agent"
+            "value": "terminé fini achevé notification claude code codex opencode agent sous-agent arrière-plan"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "完了 終了 通知 claude code codex エージェント"
+            "value": "完了 終了 通知 claude code codex opencode エージェント サブエージェント バックグラウンド"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bitti tamamlandı bildirim claude code codex agent ajan"
+            "value": "bitti tamamlandı bildirim claude code codex opencode agent ajan alt ajan arka plan"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "完成 结束 已完成 通知 智能体 claude code codex agent"
+            "value": "完成 结束 已完成 通知 智能体 子智能体 后台 claude code codex opencode agent"
           }
         }
       }
@@ -58884,43 +60653,84 @@
         }
       }
     },
-    "mcp claude code codex antigravity gemini ai agent control automate settings tools connect": {
-      "comment": "Settings search keywords for 'Let AI tools control Benek'. Space-separated; add the words people would type in your language, keep the English product names.",
+    "mcp claude code codex opencode antigravity gemini cursor ai agent control automate settings tools connect server": {
+      "comment": "Search keywords for the setting “Let AI tools control Benek”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms; keep the product names (Claude Code, Codex, OpenCode…) in English.",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "mcp claude code codex antigravity gemini ki ai agent agenten steuern steuerung automatisieren einstellungen tools werkzeuge verbinden"
+            "value": "mcp claude code codex opencode antigravity gemini cursor ki ai agent agenten steuern steuerung automatisieren einstellungen tools werkzeuge verbinden server"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "mcp claude code codex antigravity gemini ia inteligencia artificial agente controlar automatizar ajustes herramientas conectar ai agent control"
+            "value": "mcp claude code codex opencode antigravity gemini cursor ia inteligencia artificial agente controlar automatizar ajustes herramientas conectar servidor ai agent control"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "mcp claude code codex antigravity gemini ia ai agent contrôler contrôle automatiser réglages outils connecter"
+            "value": "mcp claude code codex opencode antigravity gemini cursor ia ai agent contrôler contrôle automatiser réglages outils connecter serveur"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "mcp claude code codex antigravity gemini ai エージェント 操作 自動化 設定 ツール 接続"
+            "value": "mcp claude code codex opencode antigravity gemini cursor ai エージェント 操作 自動化 設定 ツール 接続 サーバ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "mcp claude code codex antigravity gemini yapay zekâ zeka ajan kontrol yönet otomatik ayar araç bağla ai agent control"
+            "value": "mcp claude code codex opencode antigravity gemini cursor yapay zekâ zeka ajan kontrol yönet otomatik ayar araç bağla sunucu ai agent control server"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "智能体 控制 自动化 设置 工具 连接 mcp claude code codex antigravity gemini ai agent"
+            "value": "智能体 控制 自动化 设置 工具 连接 服务器 mcp claude code codex opencode antigravity gemini cursor ai agent"
+          }
+        }
+      }
+    },
+    "mcp personal data privacy calendar clipboard notifications read access": {
+      "comment": "Search keywords for the setting “Let them read my calendar, clipboard history, and notifications”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms; keep the product names (Claude Code, Codex, OpenCode…) in English.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mcp persönliche daten datenschutz privatsphäre kalender zwischenablage mitteilungen benachrichtigungen lesen zugriff"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mcp datos personales privacidad calendario portapapeles notificaciones leer lectura acceso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mcp données personnelles confidentialité vie privée calendrier presse-papiers notifications lire lecture accès"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mcp 個人情報 個人データ プライバシー カレンダー クリップボード 通知 読み取り アクセス"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mcp kişisel veri bilgi gizlilik takvim pano bildirim bildirimler okuma erişim"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "个人数据 个人信息 隐私 日历 剪贴板 通知 读取 访问 mcp"
           }
         }
       }

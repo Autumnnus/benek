@@ -552,7 +552,7 @@ private struct AgentsStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             StepHeader(title: String(localized: "Answer Your Agents from the Notch"),
-                       subtitle: String(localized: "When Claude Code or Codex asks to run a command or edit a file, Allow and Deny appear in the notch. No need to switch windows."))
+                       subtitle: String(localized: "When Claude Code, Codex, or OpenCode asks to run a command or edit a file, Allow and Deny appear in the notch. No need to switch windows."))
             OnbList {
                 ForEach(Array(CodingAgent.allCases.enumerated()), id: \.element) { index, agent in
                     if index > 0 { OnbDivider() }
@@ -561,8 +561,8 @@ private struct AgentsStep: View {
             }
             VStack(alignment: .leading, spacing: 7) {
                 TipRow(symbol: "arrow.triangle.2.circlepath", text: String(localized: "If you answer in the agent’s own window instead, the card in the notch goes away by itself."))
-                TipRow(symbol: "doc.badge.gearshape", text: String(localized: "Connecting adds a hook to the tool’s settings file and keeps a backup. You can disconnect anytime in Settings › Tools."))
-                TipRow(symbol: "wand.and.stars", text: String(localized: "These tools can also change Benek’s settings and create pets when you ask. That’s off until you turn it on in Settings › Tools › AI tools."))
+                TipRow(symbol: "wand.and.stars", text: String(localized: "Connecting also adds Benek as an MCP server: agents can show their progress, ask you quick questions, and hand you files in the notch, and set up Benek when you ask. Try “Run the tests and show the progress in the notch.”"))
+                TipRow(symbol: "doc.badge.gearshape", text: String(localized: "Benek keeps a backup of each settings file it changes. You can disconnect anytime in Settings › AI Agents."))
             }
         }
     }
@@ -571,7 +571,7 @@ private struct AgentsStep: View {
 
     private func row(_ agent: CodingAgent) -> some View {
         HStack(spacing: 10) {
-            ProviderBadge(provider: agent.provider, size: 24)
+            AgentBadge(agent: agent, size: 24)
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: agent.name).font(.system(size: 13, weight: .medium)).foregroundStyle(.primary)
                 Text(status(agent))
@@ -604,7 +604,14 @@ private struct AgentsStep: View {
         withAnimation(.easeOut(duration: 0.2)) {
             installed = Set(CodingAgent.allCases.filter(AgentHookInstaller.isInstalled))
         }
-        guard ok, !settings.agentApprovalsEnabled else { return }
+        guard ok else { return }
+        // The same click connects Benek's MCP server, so the agent can use the notch too.
+        if let tool = AgentConnector.Tool(rawValue: agent.rawValue), AgentConnector.isPresent(tool), !AgentConnector.isConnected(tool) {
+            Task {
+                if await AgentConnector.set(tool, connected: true) == nil { settings.agentControlEnabled = true }
+            }
+        }
+        guard !settings.agentApprovalsEnabled else { return }
         settings.agentApprovalsEnabled = true
         AgentApprovals.shared.start()
     }

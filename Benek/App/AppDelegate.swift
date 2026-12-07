@@ -30,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         KeystrokeOverlay.shared.refresh()
         if settings.petEnabled { DesktopPet.shared.setEnabled(true) }
         SystemStats.shared.reschedule()
+        AppUsageHistory.shared.reschedule()
         if settings.aiEnabled { AIUsageService.shared.start() }
         // Agent hooks and MCP entries installed under the old name are refreshed (does nothing if there are none).
         AgentHookInstaller.migrateLegacy()
@@ -59,6 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         KeyboardCleaner.shared.stop()
         MicrophoneMute.shared.restoreOnQuit()
         ExternalBrightness.shared.restore()
+        if AppSettings.shared.systemStatsEnabled { AppUsageHistory.shared.save() }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

@@ -288,16 +288,21 @@ enum SettingsIndex {
             g.add("aiMeterInNotch", String(localized: "Usage limit ring in the closed notch"), "circle.circle", String(localized: "usage limit ring meter percent quota"), toggle: \.aiMeterInNotch, parent: "aiEnabled")
             g.add("aiAlerts", String(localized: "AI usage limit alerts"), "bell", String(localized: "alert alerts warning 80% 95% reset limit"), toggle: \.aiAlerts, parent: "aiEnabled")
         }
-        group(.widgets, String(localized: "Coding agents")) { g in
-            g.add("agentApprovalsEnabled", String(localized: "Show agent approval requests in the notch"), "checkmark.shield", String(localized: "claude code codex agent agents approval permission approve allow deny hook"),
+        group(.agents, String(localized: "Coding agents")) { g in
+            g.add("agentApprovalsEnabled", String(localized: "Show agent approval requests in the notch"), "checkmark.shield", String(localized: "claude code codex opencode agent agents approval permission approve allow deny hook"),
                   detail: String(localized: "Allow and Deny appear in the notch."), toggle: \.agentApprovalsEnabled)
-            g.add("agentActivity", String(localized: "Show in the notch while an agent is working"), "hourglass", String(localized: "claude code codex working running status time agent"),
+            g.add("agentActivity", String(localized: "Show in the notch while an agent is working"), "hourglass", String(localized: "claude code codex opencode working running status time agent"),
                   toggle: \.agentActivity, parent: "agentApprovalsEnabled")
-            g.add("agentControlEnabled", String(localized: "Let AI tools control Benek"), "wand.and.stars",
-                  String(localized: "mcp claude code codex antigravity gemini ai agent control automate settings tools connect"),
-                  toggle: \.agentControlEnabled)
-            g.add("agentDoneAlert", String(localized: "Let me know when an agent finishes"), "checkmark.seal", String(localized: "done finished complete notification claude code codex agent"),
+            g.add("agentDoneAlert", String(localized: "Let me know when an agent finishes"), "checkmark.seal", String(localized: "done finished complete notification claude code codex opencode agent subagent background"),
                   toggle: \.agentDoneAlert, parent: "agentApprovalsEnabled")
+        }
+        group(.agents, String(localized: "MCP server")) { g in
+            g.add("agentControlEnabled", String(localized: "Let AI tools control Benek"), "wand.and.stars",
+                  String(localized: "mcp claude code codex opencode antigravity gemini cursor ai agent control automate settings tools connect server"),
+                  toggle: \.agentControlEnabled)
+            g.add("agentPersonalData", String(localized: "Let them read my calendar, clipboard history, and notifications"), "person.badge.key",
+                  String(localized: "mcp personal data privacy calendar clipboard notifications read access"),
+                  toggle: \.agentPersonalData, parent: "agentControlEnabled")
         }
         group(.widgets, String(localized: "Timer")) { g in
             g.add("timerEnabled", String(localized: "Timer tab"), "timer", String(localized: "pomodoro timer stopwatch countdown"), toggle: \.timerEnabled)

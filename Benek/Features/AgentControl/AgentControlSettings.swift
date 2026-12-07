@@ -258,6 +258,7 @@ enum AgentControlSettings {
         }
         if keys.contains("agentActivity") { AgentSessions.shared.refresh() }
         if keys.contains("systemStatsInNotch") || keys.contains("systemAlerts") { SystemStats.shared.reschedule() }
+        if keys.contains("systemStatsEnabled") { AppUsageHistory.shared.reschedule() }
         if keys.contains("weatherEnabled"), settings.weatherEnabled { WeatherService.shared.start() }
         if keys.contains("weatherCity") { WeatherService.shared.refresh() }
         if !keys.isDisjoint(with: ["eyeBreakMinutes", "standBreakMinutes", "waterBreakMinutes"]) { BreakReminders.shared.resetAll() }

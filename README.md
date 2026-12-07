@@ -27,7 +27,9 @@ Now playing, volume and brightness, battery, Bluetooth devices, calls (Zoom, Mee
 
 **Coding agents**
 
-When Claude Code or Codex asks for permission to run a command or edit a file, Allow and Deny appear in the notch. You can also let these tools change Benek's settings and create pets over MCP; that is off until you turn it on.
+When Claude Code, Codex, or OpenCode asks for permission to run a command or edit a file, Allow and Deny appear in the notch. While an agent works you see it in the notch, and you get one "Done" when the whole job, background agents included, is finished.
+
+Benek is also an MCP server for Claude Code, Codex, OpenCode, Antigravity, and any other MCP app. Connected agents can show a progress bar and short notes in the notch, ask you multiple-choice questions there, put the files they make on the Shelf, start timers, control music, check what is slowing your Mac down, and change Benek's settings or design a pet for you. Reading your calendar, clipboard history, and notifications needs a separate permission. Set it up in Settings › AI Agents.
 
 **Desktop pet**
 

@@ -147,6 +147,28 @@ final class SystemStats {
         }
     }
 
+    /// One-off measurement for an AI tool (get_status). If nothing is measuring already, measures twice a second apart,
+    /// since CPU use is the difference between two readings.
+    func measureOnce() async {
+        guard interval == nil, !isPreview else { return }
+        sampleCPU()
+        sampleProcesses()
+        try? await Task.sleep(for: .seconds(1))
+        sampleCPU()
+        sampleMemory()
+        sampleDisk()
+        sampleProcesses()
+    }
+
+    /// Busiest apps from the last measurement, by CPU or memory.
+    func topApps(by sort: AppSort, limit: Int = 8) -> [AppUsage] {
+        let sorted = switch sort {
+        case .cpu: allApps.sorted { $0.cpu > $1.cpu }
+        case .memory: allApps.sorted { $0.memory > $1.memory }
+        }
+        return Array(sorted.prefix(limit))
+    }
+
     private func sample() {
         let detailed = pageVisible
         sampleCPU()

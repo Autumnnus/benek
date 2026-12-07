@@ -348,6 +348,11 @@ enum SettingsSearchDebug {
             wait(1.15)
             save("10-open-autoCopyCodes")
         }
+        if let entry = SettingsIndex.entry("agentPersonalData") {
+            router.open(entry)
+            wait(1.15)
+            save("11-open-agents")
+        }
         window.close()
     }
 }

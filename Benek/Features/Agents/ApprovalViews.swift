@@ -8,8 +8,14 @@ struct ApprovalLeading: View {
     var body: some View {
         if let request = approvals.current {
             HStack(spacing: 6) {
-                ProviderBadge(provider: request.agent.provider, size: iconSize - 4)
-                Text(request.agent.name)
+                if let provider = request.provider {
+                    ProviderBadge(provider: provider, size: iconSize - 4)
+                } else if request.client != nil && request.agent != .opencode {
+                    Image(systemName: "sparkles").font(.system(size: 12, weight: .semibold)).foregroundStyle(.cyan)
+                } else {
+                    AgentBadge(agent: request.agent, size: iconSize - 4)
+                }
+                Text(request.client ?? request.agent.name)
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(.white.opacity(0.9))
                     .lineLimit(1)
@@ -236,7 +242,8 @@ struct QuestionCard: View {
                 }
                 Spacer(minLength: 4)
                 ApprovalButton(title: String(localized: "Hide"), style: .plain,
-                               help: String(localized: "Hide this card and answer the question in the agent’s own window")) {
+                               help: request.client == nil ? String(localized: "Hide this card and answer the question in the agent’s own window")
+                                   : String(localized: "Skip this question")) {
                     approvals.decide(request.id, allow: nil)
                 }
                 if approvals.questionStep > 0 {

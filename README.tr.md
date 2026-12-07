@@ -27,7 +27,9 @@ English: [README.md](README.md)
 
 **Kodlama ajanları**
 
-Claude Code ya da Codex bir komut çalıştırmak veya dosya düzenlemek için izin istediğinde İzin ver ve Reddet çentikte belirir. Bu araçların MCP üzerinden Benek'in ayarlarını değiştirmesine ve evcil hayvan oluşturmasına da izin verebilirsin; sen açana kadar kapalıdır.
+Claude Code, Codex ya da OpenCode bir komut çalıştırmak veya dosya düzenlemek için izin istediğinde İzin ver ve Reddet çentikte belirir. Ajan çalışırken çentikte görünür; arka plandaki ajanlar dahil iş tamamen bitince tek bir "Bitti" gelir.
+
+Benek ayrıca Claude Code, Codex, OpenCode, Antigravity ve MCP destekleyen diğer uygulamalar için bir MCP sunucusudur. Bağlı ajanlar çentikte ilerleme çubuğu ve kısa notlar gösterebilir, sana oradan çoktan seçmeli soru sorabilir, ürettikleri dosyaları Raf'a koyabilir, zamanlayıcı kurabilir, müziği yönetebilir, Mac'i neyin yavaşlattığına bakabilir, Benek'in ayarlarını değiştirebilir ya da sana bir evcil hayvan tasarlayabilir. Takvimini, pano geçmişini ve bildirimlerini okumak ayrı bir izin ister. Ayarlar › Yapay Zekâ Ajanları bölümünden kurabilirsin.
 
 **Evcil hayvan**
 

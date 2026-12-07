@@ -293,7 +293,7 @@ final class NotificationMirror {
         return items
     }
 
-    func loadPreview(code: Bool = false) {
+    func loadPreview(code: Bool = false, actions: Bool = false) {
         var items = [
             Item(id: -1, bundleID: "com.apple.MobileSMS", title: PreviewSample.text("Emma", tr: "Ayşe"), body: PreviewSample.text("Are you coming to dinner tonight? 🍝", tr: "Akşam yemeğe geliyor musun? 🍝")),
             Item(id: -2, bundleID: "com.apple.MobileSMS", title: PreviewSample.text("Leo", tr: "Mehmet"), body: PreviewSample.text("The meeting moved to 3 PM", tr: "Toplantı 15:00'e kaydı"),
@@ -305,6 +305,13 @@ final class NotificationMirror {
             items.insert(Item(id: -4, bundleID: "com.apple.MobileSMS", title: PreviewSample.text("Bank", tr: "Banka"),
                               body: PreviewSample.text("Your verification code for the $1,250.00 payment is 482913. Do not share it with anyone.", tr: "1.250,00 TL tutarındaki işleminiz için doğrulama kodunuz 482913. Kimseyle paylaşmayınız.")), at: 0)
             autoCopiedID = nil
+        }
+        if actions {
+            items.insert(Item(id: -5, bundleID: "com.apple.mail", title: PreviewSample.text("Your package is on its way", tr: "Kargonuz yola çıktı"),
+                              body: PreviewSample.text("Tracking number: 1Z999AA10123456784. Track your shipment online.",
+                                                       tr: "Takip numarası: 1Z999AA10123456784. Gönderinizi online takip edebilirsiniz.")), at: 0)
+            items.insert(Item(id: -6, bundleID: "com.apple.MobileSMS", title: PreviewSample.text("Design review", tr: "Tasarım toplantısı"),
+                              body: "https://zoom.us/j/93210554871", date: .now.addingTimeInterval(-120)), at: 1)
         }
         history = items
         current = items[0]

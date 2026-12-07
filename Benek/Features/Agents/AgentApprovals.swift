@@ -7,20 +7,42 @@ import SwiftUI
 
 /// Coding agent asking for approval.
 enum CodingAgent: String, CaseIterable, Identifiable, Sendable {
-    case claude, codex
+    case claude, codex, opencode
     var id: String { rawValue }
 
     var name: String {
         switch self {
         case .claude: "Claude Code"
         case .codex: "Codex"
+        case .opencode: "OpenCode"
         }
     }
 
-    var provider: AIProvider {
+    /// The account whose usage Benek tracks; OpenCode has none of its own (it uses other providers' models).
+    var provider: AIProvider? {
         switch self {
         case .claude: .claude
         case .codex: .codex
+        case .opencode: nil
+        }
+    }
+}
+
+/// The coding agent's badge: the provider badge, or a monogram for agents without one.
+struct AgentBadge: View {
+    let agent: CodingAgent
+    var size: CGFloat = 18
+
+    var body: some View {
+        if let provider = agent.provider {
+            ProviderBadge(provider: provider, size: size)
+        } else {
+            Text(verbatim: "OC")
+                .font(.system(size: size * 0.36, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
+                .frame(width: size, height: size)
+                .background(RoundedRectangle(cornerRadius: size * 0.28).fill(Color(white: 0.28).gradient))
+                .overlay(RoundedRectangle(cornerRadius: size * 0.28).strokeBorder(.white.opacity(0.18), lineWidth: 0.5))
         }
     }
 }
@@ -44,6 +66,9 @@ struct ApprovalRequest: Identifiable, Equatable {
     var questions: [AgentQuestion] = []
         /// How long the card waits (for the countdown ring).
     var total: TimeInterval = AgentApprovals.waitSeconds
+        /// Set when an AI tool asks through Benek's MCP server (ask_user) instead of an agent hook: its name and badge.
+    var client: String?
+    var provider: AIProvider?
 
     var isQuestion: Bool { !questions.isEmpty }
 }
@@ -92,6 +117,8 @@ final class AgentApprovals {
     @ObservationIgnored private var inputs: [UUID: [String: Any]] = [:]
         /// Checks once a second whether the hook processes are still running.
     @ObservationIgnored private var processWatch: Timer?
+        /// Questions asked through MCP (ask_user): resumed with the answers, or nil when skipped or timed out.
+    @ObservationIgnored private var waiters: [UUID: CheckedContinuation<[String: String]?, Never>] = [:]
 
         /// Progress in the shown question: which question, answers given, items checked in multi-select.
     private(set) var questionStep = 0
@@ -113,6 +140,7 @@ final class AgentApprovals {
     func start() {
         guard listener == nil else { return }
         AgentHookInstaller.updateTimeouts()
+        AgentHookInstaller.addMissingEvents()
         do {
             try FileManager.default.createDirectory(at: Self.supportDirectory, withIntermediateDirectories: true)
             try Self.writeScript()
@@ -352,6 +380,7 @@ final class AgentApprovals {
     private func finish(_ id: UUID, decision: Bool?, answeredElsewhere: Bool = false, answers: [String: String]? = nil) {
         timeouts.removeValue(forKey: id)?.cancel()
         let input = inputs.removeValue(forKey: id)
+        waiters.removeValue(forKey: id)?.resume(returning: decision == true ? answers : nil)
         guard let index = queue.firstIndex(where: { $0.id == id }) else { return }
         let request = queue[index]
         if let connection = connections.removeValue(forKey: id) {
@@ -395,6 +424,29 @@ final class AgentApprovals {
         if decision, let updatedInput { result["updatedInput"] = updatedInput }
         let output: [String: Any] = ["hookSpecificOutput": ["hookEventName": "PermissionRequest", "decision": result]]
         return (try? JSONSerialization.data(withJSONObject: output)) ?? Data()
+    }
+
+        /// A question from an AI tool over MCP (ask_user), shown with the same card as Claude Code's questions.
+        /// Returns the answers keyed by question, or nil if the user skipped it or didn't answer in time.
+    func ask(_ questions: [AgentQuestion], client: String, provider: AIProvider?,
+             wait: TimeInterval = AgentApprovals.questionWaitSeconds) async -> [String: String]? {
+        let agent: CodingAgent = switch provider {
+        case .codex: .codex
+        default: client.lowercased().contains("opencode") ? .opencode : .claude
+        }
+        let request = ApprovalRequest(agent: agent, tool: "AskUserQuestion", action: "", detail: "", project: nil,
+                                      deadline: .now.addingTimeInterval(wait), questions: questions,
+                                      total: wait, client: client, provider: provider)
+        return await withCheckedContinuation { continuation in
+            waiters[request.id] = continuation
+            withAnimation(.notchActivity) { queue.append(request) }
+            if queue.count == 1 { present() }
+            timeouts[request.id] = Task { [id = request.id] in
+                try? await Task.sleep(for: .seconds(wait))
+                guard !Task.isCancelled else { return }
+                AgentApprovals.shared.finish(id, decision: nil)
+            }
+        }
     }
 
         // MARK: - Summary
@@ -482,8 +534,14 @@ final class AgentApprovals {
 
         // MARK: - Preview
 
-    func loadPreview(question: Bool = false) {
+    func loadPreview(question: Bool = false, openCode: Bool = false) {
         resetQuestionState()
+        if openCode {
+            queue = [ApprovalRequest(agent: .opencode, tool: "Bash", action: String(localized: "Wants to run a command"),
+                                     detail: "bun test --watch=false", project: "web", deadline: .now.addingTimeInterval(38))]
+            LiveActivityCenter.shared.approvalActive = true
+            return
+        }
         if question {
             let questions = [
                 AgentQuestion(question: PreviewSample.text("How should I ship the changes?", tr: "Değişiklikleri nasıl göndereyim?"), header: "PR", options: [

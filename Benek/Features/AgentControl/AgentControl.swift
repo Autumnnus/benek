@@ -4,7 +4,7 @@ import Observation
 import os
 
 /// Handles MCP tool calls in the running app (arrive via the `AgentControlMCP` bridge over `control.sock`).
-/// Can be changed while the switch in Settings › Tools is on; every change appears in the notch with an undoable note.
+/// Can be changed while the switch in Settings › AI Agents is on; every change appears in the notch with an undoable note.
 @Observable
 final class AgentControl {
     static let shared = AgentControl()
@@ -16,9 +16,23 @@ final class AgentControl {
         let title: String
         let summary: String
         let undo: (() -> Void)?
+        /// show_progress: 0…1, or -1 while the length of the work is unknown; nil for other notes.
+        var progress: Double?
+        /// show_message: SF Symbol and color chosen by the style.
+        var symbol: String?
+        var tint: NoticeTint = .plain
     }
 
+    enum NoticeTint: String { case plain, success, warning, error }
+
     private(set) var notice: Notice?
+    /// Ongoing work an AI tool reports with show_progress; stays in the notch until it is done or goes quiet.
+    var progress: Notice?
+    /// What the notch shows: a fresh note first, otherwise the ongoing progress.
+    var shown: Notice? { notice ?? progress }
+
+    @ObservationIgnored var noticeClear: Task<Void, Never>?
+    @ObservationIgnored var progressExpiry: Task<Void, Never>?
 
     @ObservationIgnored private var listener: NWListener?
     /// Open permission dialog: requests arriving at the same time wait for the same answer.
@@ -88,7 +102,9 @@ final class AgentControl {
     // MARK: - Tools
 
     /// Tools that change nothing (the test flag can run them while permission is off).
-    static let readOnlyTools: Set<String> = ["get_settings", "list_pets", "pet_format", "preview_pet", "export_pet"]
+    static let readOnlyTools: Set<String> = ["get_settings", "list_pets", "pet_format", "preview_pet", "export_pet", "get_status"]
+    /// Tools that read the user's personal data; they need a second, separate permission.
+    static let personalTools: Set<String> = ["get_calendar", "get_clipboard", "get_notifications"]
 
     func handle(_ request: [String: Any], readOnlyTest: Bool = false) async -> [String: Any] {
         let tool = request["tool"] as? String ?? ""
@@ -99,7 +115,7 @@ final class AgentControl {
             guard await requestPermission(client: client) else {
                 return AgentControlMCP.failure("""
                     The user didn’t allow AI tools to control Benek. Don’t try again unless they ask; \
-                    they can turn it on in Benek’s Settings › Tools › AI tools.
+                    they can turn it on in Benek’s Settings › AI Agents.
                     """)
             }
         }
@@ -113,7 +129,17 @@ final class AgentControl {
             case "preview_pet": return try await previewPet(path(arguments["folder"]))
             case "install_pet": return text(try await installPet(path(arguments["folder"]), replace: arguments["replace"] as? String, client: client))
             case "export_pet": return text(try exportPet(arguments["id"] as? String, to: path(arguments["folder"])))
-            default: return AgentControlMCP.failure("Unknown tool: \(tool)")
+            default:
+                if Self.personalTools.contains(tool), !AppSettings.shared.agentPersonalData, !readOnlyTest {
+                    guard await requestPersonalData(client: client) else {
+                        return AgentControlMCP.failure("""
+                            The user didn’t allow AI tools to read their calendar, clipboard history and notifications. \
+                            Don’t try again unless they ask; they can turn it on in Benek’s Settings › AI Agents.
+                            """)
+                    }
+                }
+                if let result = try await handleNotchTool(tool, arguments, client: client) { return result }
+                return AgentControlMCP.failure("Unknown tool: \(tool)")
             }
         } catch {
             return AgentControlMCP.failure(error.localizedDescription)
@@ -126,16 +152,16 @@ final class AgentControl {
         var errorDescription: String? { message }
     }
 
-    private func text(_ value: String) -> [String: Any] {
+    func text(_ value: String) -> [String: Any] {
         ["content": [["type": "text", "text": value]], "isError": false]
     }
 
-    private func json(_ value: Any) throws -> String {
+    func json(_ value: Any) throws -> String {
         let data = try JSONSerialization.data(withJSONObject: value, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
         return String(decoding: data, as: UTF8.self)
     }
 
-    private func path(_ value: Any?) throws -> URL {
+    func path(_ value: Any?) throws -> URL {
         guard let text = value as? String, !text.isEmpty else { throw ToolError("Pass the folder as an absolute path.") }
         let url = URL(fileURLWithPath: (text as NSString).expandingTildeInPath, isDirectory: true).standardizedFileURL
         guard url.path.hasPrefix("/") else { throw ToolError("Pass the folder as an absolute path.") }
@@ -331,12 +357,38 @@ final class AgentControl {
 
     // MARK: - Notch note
 
-    private func show(client: String, title: String, summary: String, undo: @escaping () -> Void) {
-        notice = Notice(client: client, provider: Self.provider(for: client), title: title, summary: summary, undo: undo)
-        LiveActivityCenter.shared.show(.agentControl, for: 7)
+    func show(client: String, title: String, summary: String, undo: @escaping () -> Void) {
+        show(Notice(client: client, provider: Self.provider(for: client), title: title, summary: summary, undo: undo), for: 7)
+    }
+
+    /// Shows a note for a while; afterwards the notch goes back to the ongoing progress, if there is one.
+    func show(_ note: Notice, for seconds: TimeInterval) {
+        notice = note
+        LiveActivityCenter.shared.show(.agentControl, for: seconds)
+        noticeClear?.cancel()
+        noticeClear = Task {
+            try? await Task.sleep(for: .seconds(seconds + 0.6))
+            guard !Task.isCancelled else { return }
+            AgentControl.shared.notice = nil
+        }
     }
 
     /// While the feature is off, asks in the middle of the screen on the first request and waits for the answer; if permitted, the request continues immediately.
+    /// Second question, only for tools that read personal data (calendar, clipboard history, notifications).
+    private func requestPersonalData(client: String) async -> Bool {
+        guard Date.now.timeIntervalSince(lastDenied) > 60 else { return false }
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Allow \(client) to read your calendar, clipboard history, and notifications?")
+        alert.informativeText = String(localized: "It asked for personal information that Benek shows in the notch. Only allow this if you trust it with that information. You can turn this off anytime in Settings › AI Agents.")
+        alert.addButton(withTitle: String(localized: "Allow"))
+        alert.addButton(withTitle: String(localized: "Don’t Allow"))
+        NSApp.activate()
+        alert.window.level = .floating
+        let allowed = alert.runModal() == .alertFirstButtonReturn
+        if allowed { AppSettings.shared.agentPersonalData = true } else { lastDenied = .now }
+        return allowed
+    }
+
     private func requestPermission(client: String) async -> Bool {
         if let pendingPermission { return await pendingPermission.value }
         // If it was just denied, the agent's retries should not bother the user.
@@ -344,7 +396,7 @@ final class AgentControl {
         let task = Task { @MainActor in
             let alert = NSAlert()
             alert.messageText = String(localized: "Allow \(client) to control Benek?")
-            alert.informativeText = String(localized: "It will be able to change settings and create and choose pets. Every change shows up in the notch with an Undo button. You can turn this off anytime in Settings › Tools › AI tools.")
+            alert.informativeText = String(localized: "It will be able to show messages and questions in the notch, start timers, control music, and change settings and pets. Every change shows up in the notch with an Undo button. You can turn this off anytime in Settings › AI Agents.")
             alert.addButton(withTitle: String(localized: "Allow"))
             alert.addButton(withTitle: String(localized: "Don’t Allow"))
             NSApp.activate()
@@ -358,11 +410,24 @@ final class AgentControl {
         return allowed
     }
 
-    /// Sample note for preview rendering (`--render-previews`).
-    func loadPreview() {
-        let titles = ["lyricsEnabled", "compactLyrics", "petSize"].compactMap { SettingsIndex.entry($0)?.title }
-        notice = Notice(client: "Claude Code", provider: .claude, title: String(localized: "Settings changed"),
-                        summary: titles.joined(separator: ", "), undo: {})
+    /// Sample note for preview rendering (`--render-previews`): settings changed, progress, or a message.
+    enum PreviewKind { case changed, progress, message }
+
+    func loadPreview(_ kind: PreviewKind = .changed) {
+        switch kind {
+        case .changed:
+            let titles = ["lyricsEnabled", "compactLyrics", "petSize"].compactMap { SettingsIndex.entry($0)?.title }
+            notice = Notice(client: "Claude Code", provider: .claude, title: String(localized: "Settings changed"),
+                            summary: titles.joined(separator: ", "), undo: {})
+        case .progress:
+            notice = nil
+            progress = Notice(client: "Claude Code", provider: .claude,
+                              title: PreviewSample.text("Running tests", tr: "Testler çalışıyor"), summary: "31/48", undo: nil, progress: 0.64)
+        case .message:
+            notice = Notice(client: "Codex", provider: .codex, title: PreviewSample.text("Deploy failed", tr: "Yayın başarısız"),
+                            summary: PreviewSample.text("STRIPE_KEY is missing on staging", tr: "Staging'de STRIPE_KEY eksik"),
+                            undo: nil, symbol: "xmark.octagon.fill", tint: .error)
+        }
     }
 
     /// Undo button in the note.
@@ -370,6 +435,7 @@ final class AgentControl {
         guard let notice else { return }
         notice.undo?()
         self.notice = nil
+        noticeClear?.cancel()
         LiveActivityCenter.shared.dismissTransient()
     }
 
@@ -378,7 +444,7 @@ final class AgentControl {
         case .claude: "Claude Code"
         case .codex: "Codex"
         case .antigravity: "Antigravity"
-        default: raw.isEmpty ? String(localized: "An AI tool") : raw
+        default: raw.lowercased().contains("opencode") ? "OpenCode" : raw.isEmpty ? String(localized: "An AI tool") : raw
         }
     }
 

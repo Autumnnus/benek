@@ -585,8 +585,10 @@ struct NotificationBanner: View {
     var body: some View {
         if let item = mirror.current {
             let code = CodeDetector.code(for: item)
+            let action = code == nil ? NotificationAction.actions(for: item).first : nil
+            let hasButton = code != nil || action != nil
             HStack(spacing: 8) {
-                VStack(alignment: code == nil ? .center : .leading, spacing: 1) {
+                VStack(alignment: hasButton ? .leading : .center, spacing: 1) {
                     Text(item.title)
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(.white)
@@ -595,9 +597,11 @@ struct NotificationBanner: View {
                         .foregroundStyle(.white.opacity(0.65))
                 }
                 .lineLimit(1)
-                .frame(maxWidth: .infinity, alignment: code == nil ? .center : .leading)
+                .frame(maxWidth: .infinity, alignment: hasButton ? .leading : .center)
                 if let code {
                     CodeCopyButton(code: code, copied: mirror.autoCopiedID == item.id)
+                } else if action != nil {
+                    NotificationActionChips(item: item)
                 }
             }
             .padding(.bottom, 5)

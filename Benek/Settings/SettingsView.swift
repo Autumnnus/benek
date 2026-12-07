@@ -4,7 +4,7 @@ import AVFoundation
 import EventKit
 
 enum SettingsPage: String, CaseIterable, Identifiable {
-    case general, modules, appearance, activities, media, hud, widgets, pets, permissions, about
+    case general, modules, appearance, activities, media, hud, widgets, agents, pets, permissions, about
     var id: String { rawValue }
 
     var title: String {
@@ -16,6 +16,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .media: String(localized: "Media")
         case .hud: String(localized: "Sound & Brightness")
         case .widgets: String(localized: "Tools")
+        case .agents: String(localized: "AI Agents")
         case .pets: String(localized: "settings.page.pet", defaultValue: "Pet")
         case .permissions: String(localized: "Permissions")
         case .about: String(localized: "About")
@@ -31,6 +32,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .media: "music.note"
         case .hud: "speaker.wave.2.fill"
         case .widgets: "square.grid.2x2.fill"
+        case .agents: "sparkles"
         case .pets: "pawprint.fill"
         case .permissions: "lock.shield.fill"
         case .about: "info.circle.fill"
@@ -46,6 +48,7 @@ enum SettingsPage: String, CaseIterable, Identifiable {
         case .media: .pink
         case .hud: .blue
         case .widgets: .green
+        case .agents: .cyan
         case .pets: .brown
         case .permissions: .teal
         case .about: .secondary
@@ -117,6 +120,7 @@ struct SettingsView: View {
                         case .media: MediaSettings()
                         case .hud: HUDSettings()
                         case .widgets: WidgetSettings()
+                        case .agents: AgentSettings()
                         case .pets: PetsSettings()
                         case .permissions: PermissionSettings()
                         case .about: AboutSettings()
@@ -890,7 +894,7 @@ private struct BreakSettingsSection: View {
     }
 }
 
-private struct AgentApprovalSettingsSection: View {
+struct AgentApprovalSettingsSection: View {
     @Bindable private var settings = AppSettings.shared
     @State private var installed: Set<CodingAgent> = Set(CodingAgent.allCases.filter(AgentHookInstaller.isInstalled))
     @State private var failed: CodingAgent?
@@ -905,7 +909,7 @@ private struct AgentApprovalSettingsSection: View {
                 ForEach(CodingAgent.allCases) { agent in
                     Toggle(isOn: Binding(get: { installed.contains(agent) }, set: { on in set(agent, on) })) {
                         HStack(spacing: 8) {
-                            ProviderBadge(provider: agent.provider, size: 20)
+                            AgentBadge(agent: agent, size: 20)
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(agent.name)
                                 Text(status(agent)).font(.caption).foregroundStyle(failed == agent ? .red : .secondary)
@@ -921,7 +925,7 @@ private struct AgentApprovalSettingsSection: View {
         } header: {
             Text("Coding agents")
         } footer: {
-            Text("When Claude Code (CLI, VS Code, desktop) or Codex asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup); your other settings aren’t touched. If you don’t answer within \(Int(AgentApprovals.waitSeconds)) seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than \(Int(AgentSessions.minimumDuration)) seconds finishes, it says “Done”.")
+            Text("When Claude Code (CLI, VS Code, desktop), Codex, or OpenCode asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup), or a small plugin file for OpenCode; your other settings aren’t touched. If you don’t answer within \(Int(AgentApprovals.waitSeconds)) seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than \(Int(AgentSessions.minimumDuration)) seconds finishes, it says “Done” once, after any background agents it started have finished too.")
         }
     }
 
@@ -965,8 +969,6 @@ private struct WidgetSettings: View {
                 Text("Check off your unfinished reminders or add new ones, and save a Quick Note to the Notes app with one click. The first time you save, macOS asks for permission to control Notes.")
             }
             AISettingsSection()
-            AgentApprovalSettingsSection()
-            AgentControlSettingsSection()
             Section("Timer") {
                 Toggle("Timer tab", isOn: $settings.timerEnabled).settingsAnchor("timerEnabled")
                 Stepper("Pomodoro focus: \(settings.pomodoroFocusMinutes) min", value: $settings.pomodoroFocusMinutes, in: 5...90, step: 5).settingsAnchor("pomodoroFocusMinutes")
@@ -978,6 +980,7 @@ private struct WidgetSettings: View {
             DesktopKeyboardSettingsSection()
             Section {
                 Toggle("System tab", isOn: $settings.systemStatsEnabled).settingsAnchor("systemStatsEnabled")
+                    .onChange(of: settings.systemStatsEnabled) { AppUsageHistory.shared.reschedule() }
                 Toggle("CPU and network meter in the closed notch", isOn: $settings.systemStatsInNotch).settingsAnchor("systemStatsInNotch")
                     .onChange(of: settings.systemStatsInNotch) { SystemStats.shared.reschedule() }
                 Toggle("Alerts", isOn: $settings.systemAlerts).settingsAnchor("systemAlerts")

@@ -54,11 +54,18 @@ nonisolated enum AgentControlMCP {
 
     static let instructions = """
         Benek is a macOS app that turns the area around the MacBook notch into a live, interactive island \
-        (music, notifications, timers, calendar, clipboard, shelf, AI usage) and can show an animated pet on the desktop. \
-        Use these tools to read and change its settings and to manage, create and install pets for the user. \
-        Changes take effect immediately and the user sees a note in the notch with an Undo button. \
-        Look up settings with get_settings before changing them; keys and allowed values come from there. \
-        Making or changing a pet is a collaboration: read pet_format first, then ask the user about the look, art style, \
+        (music, notifications, timers, calendar, clipboard, shelf, system stats, AI usage) and can show an animated pet on the desktop. \
+        Use these tools to reach the user through the notch while you work and to manage Benek for them:
+        - show_progress while a long task runs (update it as you go, then call it with done: true), show_message for a short \
+        note the user should see even when they’re in another app, and ask_user for a quick multiple-choice question in the notch \
+        when you need a decision and the user may not be watching the chat.
+        - add_to_shelf to hand the user files you made, start_timer for reminders, media to control music, get_status for the \
+        Mac’s load, battery, busiest apps over the last hour, timers and music.
+        - get_calendar, get_clipboard and get_notifications read personal data; Benek asks the user once before allowing them.
+        - get_settings / change_settings to read and change Benek’s settings, and the pet tools to create and choose pets.
+        Don’t overuse the notch: one message per milestone, not per step. Changes take effect immediately and the user sees a \
+        note in the notch with an Undo button. Look up settings with get_settings before changing them; keys and allowed values \
+        come from there. Making or changing a pet is a collaboration: read pet_format first, then ask the user about the look, art style, \
         reference pictures and special animations they want before drawing, and let them see the preview before installing.
         """
 
@@ -154,6 +161,58 @@ nonisolated enum AgentControlMCP {
 /// Tool names, descriptions and input schemas (what the agent sees; in English).
 nonisolated enum AgentControlTools {
     static var definitions: [[String: Any]] { [
+        tool("show_message",
+             "Show a short note in the Mac’s notch, which the user sees even while working in another app. Use it for things worth interrupting for: a long task finished or failed, something needs their attention. Not for every step.",
+             properties: ["title": ["type": "string", "description": "A few words, shown in the notch (up to 40 characters)."],
+                          "message": ["type": "string", "description": "Optional line under it (up to 140 characters)."],
+                          "style": ["type": "string", "enum": ["plain", "success", "warning", "error"], "description": "Icon and color; default plain."],
+                          "seconds": ["type": "number", "description": "How long it stays, 3 to 30; default 6."]],
+             required: ["title"]),
+        tool("show_progress",
+             "Show the progress of a long task in the notch, as a bar that stays while you work. Call it again to update it, and with done: true (and failed: true if it didn’t work) when finished. If it isn’t updated for 10 minutes it disappears.",
+             properties: ["title": ["type": "string", "description": "What you’re doing, a few words (up to 40 characters)."],
+                          "progress": ["type": "number", "description": "0 to 1 (or 0 to 100). Leave it out when you can’t tell how far along you are."],
+                          "detail": ["type": "string", "description": "Optional current step, for example “Building 3/7”."],
+                          "done": ["type": "boolean", "description": "true when the task is finished; removes the bar and shows a short done note."],
+                          "failed": ["type": "boolean", "description": "With done: true, shows it as failed."]],
+             required: ["title"]),
+        tool("ask_user",
+             "Ask the user a multiple-choice question in the notch and wait for the answer (up to 2 minutes). Good for quick decisions when the user may not be watching the chat. Returns the chosen option, or says they didn’t answer.",
+             properties: ["question": ["type": "string"],
+                          "options": ["type": "array", "minItems": 2, "maxItems": 4,
+                                      "items": ["type": "string"],
+                                      "description": "2 to 4 short option labels."],
+                          "header": ["type": "string", "description": "Optional tag of up to 14 characters, for example “Deploy”."],
+                          "multiple": ["type": "boolean", "description": "Let the user pick more than one; the answer lists them separated by commas."]],
+             required: ["question", "options"]),
+        tool("start_timer",
+             "Start a countdown timer in the notch; it alerts the user when it ends. Up to five can run at once.",
+             properties: ["minutes": ["type": "number", "description": "1 to 1440."],
+                          "name": ["type": "string", "description": "Optional label, for example “Tea” or “Check the deploy”."]],
+             required: ["minutes"]),
+        tool("add_to_shelf",
+             "Put files on Benek’s shelf in the notch, where the user can drag them into any app or AirDrop them. Use it to hand over files you made (a report, an export, an image).",
+             properties: ["paths": ["type": "array", "items": ["type": "string"], "description": "Absolute file paths, 1 to 20."]],
+             required: ["paths"]),
+        tool("media",
+             "See what’s playing (status) or control music and video playing on the Mac: play, pause, toggle, next, previous.",
+             properties: ["action": ["type": "string", "enum": ["status", "play", "pause", "toggle", "next", "previous"]]],
+             required: ["action"]),
+        tool("get_status",
+             "What Benek knows about the Mac right now: CPU and memory use, free disk space, battery, the busiest apps now and over the last hour (CPU time and share of energy), running timers, Focus, music, and coding agents at work. Useful when the user asks why the Mac is slow, hot or draining battery.",
+             readOnly: true),
+        tool("get_calendar",
+             "The user’s upcoming calendar events (title, start and end in local time, location, video call link). Personal data: Benek asks the user once before allowing it.",
+             properties: ["days": ["type": "integer", "description": "How many days ahead, starting today: 1 to 14; default 1."]],
+             readOnly: true),
+        tool("get_clipboard",
+             "The user’s recent clipboard history from Benek (newest first; text, files, images). Personal data: Benek asks the user once before allowing it. Anything copied from password managers is never kept.",
+             properties: ["limit": ["type": "integer", "description": "1 to 50; default 10."]],
+             readOnly: true),
+        tool("get_notifications",
+             "Recent notifications Benek showed in the notch (app, title, text, time; newest first). Personal data: Benek asks the user once before allowing it.",
+             properties: ["limit": ["type": "integer", "description": "1 to 50; default 15."]],
+             readOnly: true),
         tool("get_settings",
              "List Benek’s settings with their current values, titles (in the user’s language), where they are in Settings, and allowed values. Pass a query to filter by words (for example “lyrics”, “battery”, “pet”).",
              properties: ["query": ["type": "string", "description": "Optional words to filter by."]], readOnly: true),

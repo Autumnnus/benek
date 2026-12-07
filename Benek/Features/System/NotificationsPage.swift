@@ -232,9 +232,15 @@ private struct NotificationRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .textSelection(.enabled)
                 }
-                if let code = CodeDetector.code(for: item) {
-                    CodeCopyButton(code: code, copied: mirror.autoCopiedID == item.id, compact: true)
-                        .padding(.top, 3)
+                let code = CodeDetector.code(for: item)
+                if code != nil || !NotificationAction.actions(for: item).isEmpty {
+                    HStack(spacing: 4) {
+                        if let code {
+                            CodeCopyButton(code: code, copied: mirror.autoCopiedID == item.id, compact: true)
+                        }
+                        NotificationActionChips(item: item, compact: true)
+                    }
+                    .padding(.top, 3)
                 }
                 if isReplying {
                     ReplyField(item: item, vm: vm)
@@ -259,6 +265,9 @@ private struct NotificationRow: View {
             Button("Copy Text", action: copyText)
             if let code = CodeDetector.code(for: item) {
                 Button("Copy Code (\(code))") { SecureCopy.copy(code, concealed: true) }
+            }
+            ForEach(NotificationAction.actions(for: item), id: \.self) { action in
+                Button(action.help) { action.perform(title: item.title) }
             }
             Divider()
             Button("Remove") { NotificationMirror.shared.dismiss(item) }
