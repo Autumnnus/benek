@@ -1,0 +1,20 @@
+name: Feature request
+description: An idea for something new or a change to an existing feature.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the situation and what is missing, rather than only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Benek help?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you do it today?
+      description: If macOS or another app already does this, say which. Benek avoids copying what macOS does well.

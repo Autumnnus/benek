@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benek: your Mac&#x27;s notch, put to work</title>
+<meta name="description" content="Benek turns the notch at the top of your Mac&#x27;s screen into something useful: music, notifications, timers, your coding agents, and a small desktop pet. Free and open source.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Benek: your Mac&#x27;s notch, put to work">
+<meta property="og:description" content="Benek turns the notch at the top of your Mac&#x27;s screen into something useful: music, notifications, timers, your coding agents, and a small desktop pet. Free and open source.">
+<meta property="og:image" content="https://benek.autumnnus.dev/assets/og.png">
+<meta property="og:url" content="https://benek.autumnnus.dev/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="alternate" hreflang="en" href="https://benek.autumnnus.dev/">
+<link rel="alternate" hreflang="tr" href="https://benek.autumnnus.dev/tr/">
+<link rel="canonical" href="https://benek.autumnnus.dev/">
+<script>document.documentElement.classList.remove('no-js')</script>
+<style>
+:root {
+  --bg: #000; --tile: #161617; --tile-2: #1d1d1f; --text: #f5f5f7; --muted: #86868b; --soft: #a1a1a6;
+  --hairline: rgba(255,255,255,.12); --accent: #f0573c; --accent-press: #d94a31;
+  /* Screens' wallpaper: a flat transition from the icon's coral to plum (only inside the screen frames). */
+  --wall: linear-gradient(158deg, #ffc49b 0%, #f7835a 24%, #f0573c 44%, #b23c63 70%, #4b2f73 100%);
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1028px; margin: 0 auto; padding: 0 24px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* Top bar */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 48px; background: rgba(22,22,23,.72);
+  -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid var(--hairline); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 26px; font-size: 13px; }
+.nav .brand { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+.nav .brand img { width: 24px; height: 24px; }
+.nav .spacer { flex: 1; }
+.nav a.link { color: var(--soft); text-decoration: none; }
+.nav a.link:hover { color: var(--text); }
+
+/* Buttons */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px; border-radius: 999px;
+  font: 600 17px/1 inherit; font-family: inherit; text-decoration: none; border: 0; cursor: pointer; background: var(--tile-2); color: var(--text);
+  transition: background-color .15s ease, transform .15s ease; }
+.button:hover { background: #2a2a2d; }
+.button:active { transform: scale(.98); }
+.button.primary { background: var(--accent); color: #fff; }
+.button.primary:hover { background: var(--accent-press); }
+.button.small { min-height: 30px; padding: 0 14px; font-size: 13px; }
+.brew { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; background: var(--tile); border-radius: 999px;
+  padding: 6px 6px 6px 18px; color: var(--soft); }
+.brew code { font: 13px/1.4 var(--mono); overflow-wrap: anywhere; text-align: left; }
+.brew code::before { content: "$ "; color: var(--muted); }
+.brew .button { min-height: 32px; padding: 0 14px; font-size: 13px; background: var(--tile-2); }
+
+/* Headings: two-tone, tight spacing */
+h1, h2 { margin: 0; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(44px, 7.4vw, 88px); line-height: 1.04; letter-spacing: -.035em; }
+h2 { font-size: clamp(34px, 5.2vw, 60px); line-height: 1.06; letter-spacing: -.03em; }
+h1 span, h2 span { color: var(--muted); }
+p.lead { font-size: clamp(19px, 2vw, 21px); line-height: 1.38; color: var(--soft); margin: 18px 0 0; max-width: 620px; text-wrap: pretty; }
+.center { text-align: center; }
+.center p.lead { margin-left: auto; margin-right: auto; }
+
+/* Intro */
+.hero { padding: 132px 0 0; text-align: center; }
+.hero .icon { width: 84px; height: 84px; margin: 0 auto 26px; }
+.hero p.lead { margin: 22px auto 0; max-width: 640px; }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+.hero .brew { margin-top: 18px; }
+.note { margin: 18px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Screen: framed like a Mac display; wallpaper, menu bar and a notch hanging from the top inside. */
+.stage { position: relative; overflow: hidden; background: var(--wall); border: 10px solid #0a0a0b; border-radius: 28px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+.stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 26px; background: rgba(255,255,255,.2); }
+.stage .notch { position: relative; margin: 0 auto; }
+.hero-stage { height: 452px; margin-top: 64px; }
+.panel-stage.tall { height: 300px; }
+.panel-stage.medium { height: 240px; }
+
+/* Live notch: the clipping box changes size, and the real images inside cross-fade. */
+.live { position: relative; z-index: 3; }
+.live .clip { position: relative; margin: 0 auto; overflow: hidden; border-radius: 0 0 var(--r, 10px) var(--r, 10px);
+  transition: width .46s cubic-bezier(.2,.9,.25,1), height .46s cubic-bezier(.2,.9,.25,1), border-radius .3s ease; cursor: pointer; }
+.live .clip img { position: absolute; top: 0; left: 50%; transform: translateX(-50%); max-width: none; opacity: 0;
+  transition: opacity .2s ease; user-select: none; -webkit-user-drag: none; }
+.live .clip img.on { opacity: 1; }
+.live .hits { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+.live .hits button { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 8px; }
+.live .hits button:hover { background: rgba(255,255,255,.08); }
+.caption { position: absolute; left: 0; right: 0; margin: 0; padding: 0 16px; text-align: center; font-size: 14px; font-weight: 500;
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.28); pointer-events: none; }
+.hero-stage .caption { top: 46px; transition: top .46s cubic-bezier(.2,.9,.25,1); }
+.panel-stage.medium .caption { top: 148px; }
+
+section { padding: 150px 0 0; scroll-margin-top: -70px; }
+.head { margin-bottom: 44px; }
+
+/* Tab picker: the hovered or selected tab is shown in the notch on screen. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 22px 0 0; padding: 0; list-style: none; }
+.row { min-height: 38px; padding: 0 17px; border-radius: 999px; border: 0; background: var(--tile-2); color: var(--text);
+  font: 500 15px/1 inherit; font-family: inherit; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.row:hover { background: #2a2a2d; }
+.row[aria-pressed="true"] { background: var(--text); color: #000; }
+.desc { margin: 18px auto 0; text-align: center; color: var(--soft); font-size: 17px; min-height: 1.5em; }
+
+/* Tile grid: each tile holds the real notch image of that activity. */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.tile { grid-column: span 2; background: var(--tile); border-radius: 24px; padding: 14px 14px 26px; overflow: hidden; }
+.tile.wide { grid-column: span 3; }
+.tile .strip { position: relative; height: 96px; border-radius: 14px; overflow: hidden; background: var(--wall); background-size: 220% 260%; }
+.tile .strip::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 13px; background: rgba(255,255,255,.2); }
+.tile .strip img { position: relative; margin: 0 auto; max-width: calc(100% - 20px); clip-path: inset(0 34% 0 34% round 0 0 10px 10px);
+  transition: clip-path .7s cubic-bezier(.2,.9,.25,1) .15s; }
+.tile.in .strip img { clip-path: inset(0 0 0 0 round 0 0 10px 10px); }
+.tile h3 { margin: 22px 12px 0; font-size: 21px; font-weight: 600; letter-spacing: -.012em; }
+.tile p { margin: 6px 12px 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.tile.text { padding: 26px 26px 28px; }
+.tile.text h3 { margin: 0; } .tile.text p { margin: 8px 0 0; }
+.tile.text a { color: var(--text); }
+
+/* Two columns */
+.split { display: grid; grid-template-columns: 1fr 1.12fr; gap: 56px; align-items: center; }
+.points { margin: 24px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+.points li { padding-left: 18px; position: relative; margin-top: 8px; }
+.points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Pets: walk along the bottom edge of the screen; can be picked up and dropped. */
+.pet-stage { height: 260px; touch-action: pan-y; }
+.pet-stage::before { display: none; }
+.pet-stage .caption { top: 20px; }
+.pet { position: absolute; bottom: 0; left: 0; image-rendering: pixelated; background-repeat: no-repeat;
+  background-size: auto 100%; cursor: grab; touch-action: none; will-change: transform; z-index: 2;
+  animation: pet-step var(--cycle, .6s) steps(var(--frames, 1)) infinite; }
+.pet.held { cursor: grabbing; }
+@keyframes pet-step { to { background-position: calc(var(--w) * var(--frames) * -1) 0; } }
+
+/* Closing */
+.cta { padding: 170px 0 150px; text-align: center; }
+.cta .icon { width: 96px; height: 96px; margin: 0 auto 30px; }
+.cta .lead { margin: 18px auto 0; }
+.cta .brew { margin-top: 18px; }
+footer { border-top: 1px solid var(--hairline); padding: 22px 0 40px; color: var(--muted); font-size: 12px; }
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: baseline; }
+footer .grow { flex: 1 1 320px; }
+footer a { color: var(--soft); text-decoration: none; } footer a:hover { color: var(--text); }
+
+/* Reveal on scroll */
+[data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+[data-reveal].in { opacity: 1; transform: none; }
+html.no-js [data-reveal] { opacity: 1; transform: none; }
+html.no-js .tile .strip img { clip-path: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pet { animation: none; }
+  .live .clip, .live .clip img, [data-reveal], .tile .strip img, .hero-stage .caption { transition: none; }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+@media (max-width: 820px) {
+  .wrap { padding: 0 16px; }
+  .hide-small { display: none; }
+  .hero-stage { margin-top: 40px; }
+  .hero { padding-top: 104px; }
+  .hero .icon { width: 72px; height: 72px; }
+  section { padding-top: 104px; }
+  .stage { border-width: 6px; border-radius: 20px; }
+  .hero-stage { height: calc((100vw - 68px) * .2525 + 128px); }
+  .panel-stage.tall { height: calc((100vw - 68px) * .2525 + 52px); }
+  .panel-stage.medium { height: calc((100vw - 68px) * .236 + 86px); }
+  .panel-stage.medium .caption { top: calc((100vw - 68px) * .236 + 26px); }
+  .bento { grid-template-columns: 1fr; }
+  .tile, .tile.wide { grid-column: auto; }
+  .split { grid-template-columns: 1fr; gap: 36px; }
+  .pet-stage { height: 220px; }
+  .cta { padding: 120px 0 104px; }
+  .head { margin-bottom: 32px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Benek"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/icon-64.png" width="24" height="24" alt="">Benek</a>
+  <span class="spacer"></span>
+  <a class="link hide-small" href="#features">Features</a>
+  <a class="link hide-small" href="#privacy">Privacy</a>
+  <a class="link hide-small" href="https://github.com/Autumnnus/benek">GitHub</a>
+  <a class="link" href="tr/" lang="tr" hreflang="tr">Türkçe</a>
+  <a class="button primary small" href="https://github.com/Autumnnus/benek/releases/latest">Download</a>
+</div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+  <img class="icon" src="assets/icon-256.png" width="84" height="84" alt="">
+  <h1>Your Mac&#x27;s notch, <span>put to work.</span></h1>
+  <p class="lead">Music, notifications, timers, your coding agents, and a small pet, all in the notch at the top of your screen. No notch on your Mac? Benek draws one.</p>
+  <div class="actions"><a class="button primary" href="https://github.com/Autumnnus/benek/releases/latest">Download for Mac</a><a class="button" href="https://github.com/Autumnnus/benek">Source code on GitHub</a></div>
+  <div class="hide-small"><span class="brew"><code>brew install --cask autumnnus/benek/benek</code><button type="button" class="button copy" data-text="brew install --cask autumnnus/benek/benek" data-label="Copy" data-done="Copied">Copy</button></span></div>
+  <p class="note">Free and open source · macOS 15 or later · Apple silicon and Intel</p>
+  <div class="stage hero-stage" id="hero-stage" data-pets>
+    <div class="live"><img class="notch" src="assets/shots/open-home_en.png" width="703" height="178" alt="The notch opened on the Home tab: the song that is playing with playback controls, next to the date and the weather."></div>
+    <p class="caption" id="hero-caption" aria-live="polite"></p>
+    <div class="pet" data-name="cat" data-w="72" data-h="56" data-speed="46" style="width:72px;height:56px;--w:72px;background-image:url(assets/pet-cat-walk.png)"></div>
+  </div>
+</div></header>
+
+<section id="features" data-live="rows"><div class="wrap">
+  <div class="head center" data-reveal><h2>Open it. <span>Everything is there.</span></h2><p class="lead">Hover over the notch or click it. Each tab is one thing you would otherwise open an app for.</p></div>
+  <div class="stage panel-stage tall" data-reveal>
+    <div class="live"><img class="notch" src="assets/shots/tab-notifications_en.png" width="703" height="178" alt="Notifications: History, quick reply, and one-click copy for codes"></div>
+  </div>
+  <ul class="chips"><li><button type="button" class="row" aria-pressed="true" data-shot="tab-notifications" data-desc="History, quick reply, and one-click copy for codes">Notifications</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-clipboard" data-desc="Everything you copied, searchable">Clipboard</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-notes" data-desc="Quick Note and your Reminders">Notes</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-shelf" data-desc="Drop files, then AirDrop or convert them">Shelf</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-calendar" data-desc="Today&#x27;s events at a glance">Calendar</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-timer" data-desc="Timer, Pomodoro, and stopwatch">Timer</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-system" data-desc="Processor, memory, network, and per-app volume">System</button></li><li><button type="button" class="row" aria-pressed="false" data-shot="tab-ai" data-desc="Usage limits and spending for your AI tools">AI</button></li></ul>
+  <p class="desc" aria-live="polite">History, quick reply, and one-click copy for codes</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head" data-reveal><h2>It shows up <span>when something happens.</span></h2><p class="lead">Live Activities appear in the closed notch, then get out of the way.</p></div>
+  <div class="bento"><div class="tile wide" data-reveal><div class="strip"><img src="assets/shots/media_en.png" width="283" height="30" alt="" loading="lazy"></div><h3>Now playing</h3><p>Song, artwork, and a visualizer</p></div><div class="tile wide" data-reveal><div class="strip"><img src="assets/shots/volume_en.png" width="341" height="30" alt="" loading="lazy"></div><h3>Volume and brightness</h3><p>Replaces the system indicator</p></div><div class="tile" data-reveal><div class="strip"><img src="assets/shots/battery_en.png" width="348" height="30" alt="" loading="lazy"></div><h3>Battery</h3><p>Charging, low battery, and Low Power Mode</p></div><div class="tile" data-reveal><div class="strip"><img src="assets/shots/bluetooth_en.png" width="321" height="30" alt="" loading="lazy"></div><h3>Bluetooth</h3><p>AirPods, keyboards, and other devices</p></div><div class="tile" data-reveal><div class="strip"><img src="assets/shots/call_en.png" width="341" height="30" alt="" loading="lazy"></div><h3>Calls</h3><p>Mute or leave in Zoom, Meet, and others</p></div><div class="tile wide" data-reveal><div class="strip"><img src="assets/shots/download_en.png" width="315" height="30" alt="" loading="lazy"></div><h3>Downloads</h3><p>Progress of browser downloads</p></div><div class="tile wide" data-reveal><div class="strip"><img src="assets/shots/screenshot_en.png" width="376" height="60" alt="" loading="lazy"></div><h3>Screenshots</h3><p>The shot you just took, ready to drag</p></div></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div data-reveal>
+    <h2>Answer your coding agents <span>from the notch.</span></h2>
+    <p class="lead">When Claude Code or Codex wants to run a command or edit a file, Allow and Deny appear in the notch. You don&#x27;t have to switch windows.</p>
+    <ul class="points"><li>If you answer in the agent&#x27;s own window, the card goes away by itself.</li><li>Nothing is connected until you turn it on, and you can disconnect at any time.</li></ul>
+  </div>
+  <div class="stage panel-stage medium" id="agent-stage" data-reveal>
+    <div class="live"><img class="notch" src="assets/shots/approval_en.png" width="463" height="106" alt="A card in the notch: Claude Code wants to run a command, with Deny and Allow buttons." loading="lazy"></div>
+    <p class="caption" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head center" data-reveal><h2>And a pet <span>that lives on your desktop.</span></h2><p class="lead">A pixel pet walks along the Dock and your windows, climbs, naps, and can be dragged around. Several are built in, and you can import your own or have an AI tool draw one.</p></div>
+  <div class="stage pet-stage" id="pet-stage" data-pets data-reveal role="img" aria-label="Pixel pets from the app: a cat, a dog, a bunny, and a penguin.">
+    <p class="caption">Pick one up and let go.</p>
+    <div class="pet" data-name="cat" data-w="72" data-h="56" data-speed="46" style="width:72px;height:56px;--w:72px;background-image:url(assets/pet-cat-walk.png)"></div><div class="pet" data-name="dog" data-w="76" data-h="56" data-speed="58" style="width:76px;height:56px;--w:76px;background-image:url(assets/pet-dog-walk.png)"></div><div class="pet" data-name="bunny" data-w="64" data-h="56" data-speed="38" style="width:64px;height:56px;--w:64px;background-image:url(assets/pet-bunny-walk.png)"></div><div class="pet" data-name="penguin" data-w="52" data-h="56" data-speed="26" style="width:52px;height:56px;--w:52px;background-image:url(assets/pet-penguin-walk.png)"></div>
+  </div>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+  <div class="head" data-reveal><h2>No account. <span>No analytics.</span></h2><p class="lead">Benek goes online only for these. Nothing else leaves your Mac.</p></div>
+  <div class="bento"><div class="tile wide text" data-reveal><h3>Weather</h3><p>Your approximate location is sent to Open-Meteo.</p></div><div class="tile wide text" data-reveal><h3>Artwork and lyrics</h3><p>The song&#x27;s name is sent to iTunes and lrclib.net.</p></div><div class="tile wide text" data-reveal><h3>AI usage limits</h3><p>Your own sign-ins are sent to their own providers to read your limits.</p></div><div class="tile wide text" data-reveal><h3>Updates</h3><p>Once a day Benek asks GitHub for the latest version number. You can turn this off.</p></div>
+    <div class="tile text" style="grid-column:1/-1" data-reveal><h3>Free software</h3><p>Released under the GNU GPL v3.0. Read the code, change it, share it. <a href="https://github.com/Autumnnus/benek">Source code on GitHub</a></p></div>
+  </div>
+</div></section>
+
+<section class="cta" id="install"><div class="wrap" data-reveal>
+  <img class="icon" src="assets/icon-256.png" width="96" height="96" alt="">
+  <h2>Give your notch <span>a job.</span></h2>
+  <p class="lead">Free and open source. macOS 15 or later, Apple silicon and Intel.</p>
+  <div class="actions"><a class="button primary" href="https://github.com/Autumnnus/benek/releases/latest">Download for Mac</a><a class="button" href="https://github.com/Autumnnus/benek">Source code on GitHub</a></div>
+  <div><span class="brew"><code>brew install --cask autumnnus/benek/benek</code><button type="button" class="button copy" data-text="brew install --cask autumnnus/benek/benek" data-label="Copy" data-done="Copied">Copy</button></span></div>
+  <p class="note">Releases are signed with a Developer ID and notarized by Apple, so macOS opens them without a warning.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="grow">Benek is free software under the GNU General Public License v3.0. It is not affiliated with Apple.</span>
+  <a href="https://github.com/Autumnnus/benek">GitHub</a>
+  <a href="https://github.com/Autumnnus/benek/releases">Releases</a>
+  <a href="https://github.com/Autumnnus/benek/issues/new">Report a problem</a>
+  <a href="tr/" lang="tr" hreflang="tr">Türkçe</a>
+</div></footer>
+<script type="application/json" id="site-data">{"lang":"en","base":"assets/","shots":{"idle":[207,30],"tab-shelf":[703,178],"call":[341,30],"approval":[463,106],"media":[283,30],"volume":[341,30],"tab-clipboard":[703,178],"battery":[348,30],"tab-timer":[703,178],"screenshot":[376,60],"tab-calendar":[703,178],"tab-notes":[703,178],"bluetooth":[321,30],"open-home":[703,178],"tab-system":[703,178],"download":[315,30],"tab-notifications":[703,178],"tab-ai":[703,178]},"labels":{"idle":"","approval":"A card in the notch: Claude Code wants to run a command, with Deny and Allow buttons.","open-home":"Home","tab-notifications":"Notifications","tab-clipboard":"Clipboard","tab-notes":"Notes","tab-shelf":"Shelf","tab-calendar":"Calendar","tab-timer":"Timer","tab-system":"System","tab-ai":"AI","media":"Now playing","volume":"Volume and brightness","battery":"Battery","bluetooth":"Bluetooth","call":"Calls","download":"Downloads","screenshot":"Screenshots"},"hits":{"open-home":[{"id":"open-home","label":"Home","x":2.77,"w":10.95,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":13.8,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":17.92,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":22.33,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":26.67,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":34.0,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":38.26,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":42.46,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":46.66,"w":2.77,"y":0,"h":16.9}],"tab-notifications":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":7.4,"w":15.93,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":23.4,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":27.81,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":32.15,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":39.47,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":43.74,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":47.94,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":52.13,"w":2.77,"y":0,"h":16.9}],"tab-clipboard":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":11.52,"w":13.73,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":25.39,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":29.73,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":37.06,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":41.32,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":45.52,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":49.72,"w":2.77,"y":0,"h":16.9}],"tab-notes":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":12.66,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":15.86,"w":10.74,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":26.74,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":34.07,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":38.34,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":42.53,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":46.73,"w":2.77,"y":0,"h":16.9}],"tab-shelf":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":12.66,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":17.07,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":20.2,"w":10.38,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":30.73,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":34.99,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":39.19,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":43.39,"w":2.77,"y":0,"h":16.9}],"tab-calendar":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":12.66,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":17.07,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":21.41,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":27.52,"w":13.16,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":40.75,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":44.95,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":49.15,"w":2.77,"y":0,"h":16.9}],"tab-timer":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":12.66,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":17.07,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":21.41,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":28.73,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":31.86,"w":10.46,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":42.39,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":46.59,"w":2.77,"y":0,"h":16.9}],"tab-system":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":12.66,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":17.07,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":21.41,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":28.73,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":33.0,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":36.06,"w":11.81,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":47.94,"w":2.77,"y":0,"h":16.9}],"tab-ai":[{"id":"open-home","label":"Home","x":3.98,"w":3.27,"y":0,"h":16.9},{"id":"tab-notifications","label":"Notifications","x":8.53,"w":2.84,"y":0,"h":16.9},{"id":"tab-clipboard","label":"Clipboard","x":12.66,"w":3.06,"y":0,"h":16.9},{"id":"tab-notes","label":"Notes","x":17.07,"w":2.92,"y":0,"h":16.9},{"id":"tab-shelf","label":"Shelf","x":21.41,"w":6.19,"y":0,"h":16.9},{"id":"tab-calendar","label":"Calendar","x":28.73,"w":2.92,"y":0,"h":16.9},{"id":"tab-timer","label":"Timer","x":33.0,"w":2.99,"y":0,"h":16.9},{"id":"tab-system","label":"System","x":37.2,"w":2.99,"y":0,"h":16.9},{"id":"tab-ai","label":"AI","x":40.26,"w":7.47,"y":0,"h":16.9}],"approval":[{"id":"deny","label":"Deny","x":73.87,"w":11.02,"y":26.54,"h":24.17},{"id":"allow","label":"Allow","x":85.42,"w":11.56,"y":26.54,"h":24.17}]},"tabOrder":["open-home","tab-notifications","tab-clipboard","tab-notes","tab-shelf","tab-calendar","tab-timer","tab-system","tab-ai"],"heroSequence":["idle","media","idle","battery","idle","bluetooth","idle","download","idle","screenshot","idle","call","idle","volume"],"pets":{"cat":{"walk":{"frames":6,"fps":9},"dragged":{"frames":2,"fps":4},"fall":{"frames":1,"fps":1},"sit":{"frames":8,"fps":3}},"dog":{"walk":{"frames":6,"fps":9},"dragged":{"frames":2,"fps":4},"fall":{"frames":1,"fps":1},"sit":{"frames":8,"fps":3}},"bunny":{"walk":{"frames":5,"fps":9},"dragged":{"frames":1,"fps":4},"fall":{"frames":1,"fps":1},"sit":{"frames":6,"fps":3}},"penguin":{"walk":{"frames":4,"fps":9},"dragged":{"frames":2,"fps":4},"fall":{"frames":1,"fps":1},"sit":{"frames":4,"fps":3}}},"t":{"hint_hover":"Hover over the notch","hint_touch":"Tap the notch","hint_tabs":"click an icon to switch tabs","hint_next":"tap again for the next tab","notch_label":"Demo of the notch. Activate to open it.","allowed":"Allowed. The agent carries on.","denied":"Denied."}}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('site-data').textContent);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch = window.matchMedia('(hover: none)').matches;
+  function url(name) { return D.base + 'shots/' + name + '_' + D.lang + '.png'; }
+  function watch(stage, cb) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (entries) { cb(entries[0].isIntersecting); }, { threshold: 0.2 }).observe(stage);
+  }
+
+  // Live notch: while the clipping box moves to the new image's size, two real images cross-fade.
+  // Clickable areas (tab icons, Allow / Deny) are placed using percentages measured from the images.
+  function Live(stage) {
+    var root = stage.querySelector('.live'), fallback = root.querySelector('img');
+    var clip = document.createElement('div'); clip.className = 'clip';
+    var front = new Image(), back = new Image(), hits = document.createElement('div');
+    hits.className = 'hits'; front.alt = ''; back.alt = '';
+    clip.appendChild(front); clip.appendChild(back); clip.appendChild(hits);
+    var current = null, onHit = null;
+    function scale(name) { return Math.min(1, (stage.clientWidth - 24) / D.shots[name][0]); }
+    function fit(img, name) {
+      var k = scale(name), w = D.shots[name][0] * k, h = D.shots[name][1] * k;
+      img.style.width = w + 'px'; img.style.height = h + 'px';
+      return [w, h, k];
+    }
+    function show(name) {
+      if (!D.shots[name]) return;
+      var size;
+      if (name !== current) {
+        back.src = url(name); back.alt = D.labels[name] || '';
+        size = fit(back, name);
+        back.classList.add('on'); front.classList.remove('on'); front.alt = '';
+        var swap = front; front = back; back = swap;
+        current = name;
+      } else size = fit(front, name);
+      clip.style.width = size[0] + 'px'; clip.style.height = size[1] + 'px';
+      clip.style.setProperty('--r', (D.shots[name][1] < 44 ? 10 : Math.round(22 * size[2])) + 'px');
+      hits.style.width = size[0] + 'px'; hits.style.height = size[1] + 'px';
+      hits.textContent = '';
+      (D.hits[name] || []).forEach(function (box) {
+        var button = document.createElement('button');
+        button.type = 'button'; button.setAttribute('aria-label', box.label);
+        button.style.left = box.x + '%'; button.style.top = box.y + '%';
+        button.style.width = box.w + '%'; button.style.height = box.h + '%';
+        button.addEventListener('click', function (event) { event.stopPropagation(); if (onHit) onHit(box.id); });
+        hits.appendChild(button);
+      });
+    }
+    if (fallback) root.removeChild(fallback);
+    root.appendChild(clip);
+    window.addEventListener('resize', function () { if (current) show(current); });
+    return { clip: clip, show: show, current: function () { return current; }, onHit: function (f) { onHit = f; },
+             height: function () { return parseFloat(clip.style.height) || 0; } };
+  }
+
+  // Top of the page: activities appear in turn in the closed notch; hovering opens it, and the icons switch tabs.
+  (function () {
+    var stage = document.getElementById('hero-stage');
+    if (!stage) return;
+    var live = Live(stage), caption = document.getElementById('hero-caption');
+    var index = 0, timer = null, closeTimer = null, open = false, onScreen = true, lastTab = D.tabOrder[0], hinted = false;
+    function closedCaption(name) { return name === 'idle' ? (touch ? D.t.hint_touch : D.t.hint_hover) : D.labels[name]; }
+    function say(text) { caption.textContent = text; caption.style.top = (live.height() + 16) + 'px'; }
+    window.addEventListener('resize', function () { caption.style.top = (live.height() + 16) + 'px'; });
+    function step() {
+      clearTimeout(timer);
+      if (open || !onScreen) return;
+      var name = D.heroSequence[index % D.heroSequence.length]; index++;
+      live.show(name); say(closedCaption(name));
+      timer = setTimeout(step, name === 'idle' ? 1500 : 2600);
+    }
+    function openTab(name) {
+      open = true; clearTimeout(timer); clearTimeout(closeTimer); lastTab = name;
+      live.show(name);
+      say(D.labels[name] + (hinted ? '' : ' · ' + (touch ? D.t.hint_next : D.t.hint_tabs)));
+      live.clip.setAttribute('aria-expanded', 'true');
+    }
+    function close() {
+      if (!open) return;
+      open = false; hinted = true; clearTimeout(closeTimer);
+      live.clip.setAttribute('aria-expanded', 'false');
+      live.show('idle'); say(closedCaption('idle'));
+      if (!reduce) timer = setTimeout(step, 1400);
+    }
+    live.onHit(function (id) { hinted = true; openTab(id); });
+    live.clip.tabIndex = 0;
+    live.clip.setAttribute('role', 'button');
+    live.clip.setAttribute('aria-label', D.t.notch_label);
+    live.clip.setAttribute('aria-expanded', 'false');
+    if (!touch) {
+      live.clip.addEventListener('mouseenter', function () { clearTimeout(closeTimer); if (!open) openTab(lastTab); });
+      live.clip.addEventListener('mouseleave', function () { clearTimeout(closeTimer); closeTimer = setTimeout(close, 500); });
+    }
+    live.clip.addEventListener('click', function () {
+      if (!open) { openTab(lastTab); return; }
+      if (touch) openTab(D.tabOrder[(D.tabOrder.indexOf(lastTab) + 1) % D.tabOrder.length]);
+    });
+    live.clip.addEventListener('keydown', function (event) {
+      if (event.target !== live.clip) return;
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (open) close(); else openTab(lastTab); }
+      if (event.key === 'Escape') close();
+    });
+    document.addEventListener('click', function (event) { if (touch && open && !live.clip.contains(event.target)) close(); });
+    if (reduce) { openTab(lastTab); hinted = true; say(D.labels[lastTab]); }
+    else { live.show('idle'); say(closedCaption('idle')); }
+    watch(stage, function (visible) { onScreen = visible; if (visible && !open && !reduce) step(); else clearTimeout(timer); });
+    window.addEventListener('load', function () {
+      D.heroSequence.concat(D.tabOrder).forEach(function (name) { var image = new Image(); image.src = url(name); });
+    });
+  })();
+
+  // Listed sections: hovering a row shows that feature in the notch on the scene.
+  // With data-live="auto", rows are shown in turn on their own as long as nothing is touched.
+  document.querySelectorAll('section[data-live]').forEach(function (section) {
+    var stage = section.querySelector('.stage'), live = Live(stage);
+    var rows = [].slice.call(section.querySelectorAll('.row[data-shot]'));
+    var auto = section.dataset.live === 'auto' && !reduce, timer = null, index = 0, busy = false, onScreen = false;
+    var desc = section.querySelector('.desc');
+    function select(row) {
+      rows.forEach(function (r) { r.setAttribute('aria-pressed', r === row ? 'true' : 'false'); });
+      if (row) {
+        live.show(row.dataset.shot);
+        if (desc && row.dataset.desc) desc.textContent = row.dataset.desc;
+      }
+    }
+    function tick() {
+      clearTimeout(timer);
+      if (!auto || busy || !onScreen) return;
+      select(rows[index % rows.length]); index++;
+      timer = setTimeout(tick, 2400);
+    }
+    rows.forEach(function (row, n) {
+      function pick() { busy = true; clearTimeout(timer); select(row); }
+      row.addEventListener('mouseenter', pick);
+      row.addEventListener('focus', pick);
+      row.addEventListener('click', pick);
+      row.addEventListener('mouseleave', function () { busy = false; index = n + 1; clearTimeout(timer); timer = setTimeout(tick, 2400); });
+    });
+    live.onHit(function (id) {
+      var row = rows.filter(function (r) { return r.dataset.shot === id; })[0];
+      busy = true; clearTimeout(timer);
+      if (row) select(row); else { select(null); live.show(id); }
+    });
+    select(rows[0]); index = 1;
+    watch(stage, function (visible) { onScreen = visible; if (visible) { clearTimeout(timer); timer = setTimeout(tick, 2400); } else clearTimeout(timer); });
+  });
+
+  // Agent approval: the Allow / Deny buttons on the card work; the card closes and comes back shortly after.
+  (function () {
+    var stage = document.getElementById('agent-stage');
+    if (!stage) return;
+    var live = Live(stage), caption = stage.querySelector('.caption'), timer = null;
+    live.show('approval');
+    live.onHit(function (id) {
+      clearTimeout(timer);
+      live.show('idle'); caption.textContent = id === 'allow' ? D.t.allowed : D.t.denied;
+      timer = setTimeout(function () { caption.textContent = ''; live.show('approval'); }, 2600);
+    });
+  })();
+
+  // Pets: walk along the bottom edge of the strip; can be picked up, fall when dropped and keep walking.
+  document.querySelectorAll('[data-pets]').forEach(function (stage) {
+    var pets = [].slice.call(stage.querySelectorAll('.pet')).map(function (el, n) {
+      return { el: el, name: el.dataset.name, w: +el.dataset.w, h: +el.dataset.h, speed: +el.dataset.speed,
+               x: 0, y: 0, vy: 0, dir: n % 2 ? -1 : 1, mode: 'walk' };
+    });
+    function act(p, name) {
+      var a = D.pets[p.name][name];
+      p.el.style.backgroundImage = 'url(' + D.base + 'pet-' + p.name + '-' + name + '.png)';
+      p.el.style.setProperty('--frames', a.frames);
+      p.el.style.setProperty('--cycle', (a.frames / a.fps).toFixed(2) + 's');
+    }
+    function place(p) { p.el.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + (-p.y).toFixed(1) + 'px) scaleX(' + p.dir + ')'; }
+    var width = stage.clientWidth;
+    pets.forEach(function (p, n) { p.x = (n + 0.5) * width / pets.length - p.w / 2; act(p, reduce ? 'sit' : 'walk'); place(p); });
+    var last = 0, running = false;
+    function frame(time) {
+      if (!running) return;
+      var dt = Math.min(0.05, (time - last) / 1000 || 0); last = time; width = stage.clientWidth;
+      pets.forEach(function (p) {
+        if (p.mode === 'walk' && !reduce) {
+          p.x += p.dir * p.speed * dt;
+          if (p.dir > 0 && p.x > width + 10) p.x = -p.w - 10;
+          if (p.dir < 0 && p.x < -p.w - 10) p.x = width + 10;
+        } else if (p.mode === 'fall') {
+          p.vy += 1900 * dt; p.y -= p.vy * dt;
+          if (p.y <= 0) { p.y = 0; p.vy = 0; p.mode = 'walk'; act(p, reduce ? 'sit' : 'walk'); }
+        }
+        place(p);
+      });
+      requestAnimationFrame(frame);
+    }
+    watch(stage, function (visible) {
+      if (visible && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+      else if (!visible) running = false;
+    });
+    pets.forEach(function (p) {
+      var dx = 0, dy = 0;
+      p.el.addEventListener('pointerdown', function (event) {
+        event.preventDefault();
+        try { p.el.setPointerCapture(event.pointerId); } catch (error) {}
+        var box = stage.getBoundingClientRect();
+        dx = event.clientX - box.left - p.x; dy = (box.bottom - event.clientY) - p.y;
+        p.mode = 'drag'; p.vy = 0; p.el.classList.add('held'); act(p, 'dragged');
+      });
+      p.el.addEventListener('pointermove', function (event) {
+        if (p.mode !== 'drag') return;
+        var box = stage.getBoundingClientRect();
+        p.x = Math.max(0, Math.min(box.width - p.w, event.clientX - box.left - dx));
+        p.y = Math.max(0, Math.min(box.height - p.h, (box.bottom - event.clientY) - dy));
+      });
+      function drop() {
+        if (p.mode !== 'drag') return;
+        p.el.classList.remove('held');
+        p.mode = p.y > 0 ? 'fall' : 'walk'; act(p, p.y > 0 ? 'fall' : (reduce ? 'sit' : 'walk'));
+      }
+      p.el.addEventListener('pointerup', drop);
+      p.el.addEventListener('pointercancel', drop);
+    });
+  });
+
+  // Reveal on scroll: a section that comes into view fades in once.
+  var reveals = [].slice.call(document.querySelectorAll('[data-reveal]'));
+  if (reduce || !('IntersectionObserver' in window)) reveals.forEach(function (el) { el.classList.add('in'); });
+  else {
+    var revealer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('in'); revealer.unobserve(entry.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) { revealer.observe(el); });
+  }
+
+  [].slice.call(document.querySelectorAll('.copy')).forEach(function (copy) {
+    copy.addEventListener('click', function () {
+      var done = function () { copy.textContent = copy.dataset.done; setTimeout(function () { copy.textContent = copy.dataset.label; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(copy.dataset.text).then(done, function () {});
+    });
+  });
+})();
+</script>
+</body>
+</html>

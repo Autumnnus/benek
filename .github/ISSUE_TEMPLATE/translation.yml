@@ -1,0 +1,41 @@
+name: Translation fix
+description: A wrong, unnatural, or cut-off text in one of Benek's languages.
+labels: [translation]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - German
+        - French
+        - Spanish
+        - Japanese
+        - Simplified Chinese
+        - Turkish
+        - English
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where does it appear?
+      description: The screen or feature, ideally with a screenshot.
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: input
+    id: suggested
+    attributes:
+      label: Suggested text
+  - type: checkboxes
+    id: native
+    attributes:
+      label: About you
+      options:
+        - label: I am a native speaker of this language.

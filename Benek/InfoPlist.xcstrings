@@ -1,0 +1,390 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAppleEventsUsageDescription": {
+      "comment": "macOS Automation permission prompt (controlling Music/Spotify and the Notes app).",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird verwendet, um Musik-Apps zu steuern, die aktuelle Wiedergabe anzuzeigen und Schnellnotizen in „Notizen“ zu sichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Used to control music apps, show what’s playing, and save Quick Notes to Notes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa para controlar apps de música, mostrar lo que se está reproduciendo y guardar notas rápidas en Notas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet de contrôler les apps de musique, d’afficher le morceau en cours de lecture et d’enregistrer les notes rapides dans Notes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽アプリの操作、再生中の曲の表示、クイックメモの“メモ”への保存に使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Müzik uygulamalarını kontrol etmek, çalan şarkıyı göstermek ve hızlı notları Notlar'a kaydetmek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于控制音乐App、显示正在播放的内容，以及将速记保存到“备忘录”。"
+          }
+        }
+      }
+    },
+    "NSAudioCaptureUsageDescription": {
+      "comment": "macOS system audio capture permission prompt (music visualizer).",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Systemaudio wird analysiert, damit der Visualizer auf den tatsächlichen Ton reagiert. Es wird nichts aufgenommen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "System audio is analyzed so the music visualizer reacts to the actual sound. Nothing is recorded."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El audio del sistema se analiza para que el visualizador de música reaccione al sonido real. No se graba nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le son du système est analysé pour que le visualiseur réagisse au son réel. Rien n’est enregistré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ミュージックビジュアライザを実際のサウンドに反応させるために、システムオーディオを解析します。録音は行われません。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Müzik görselleştiricisinin sese gerçekten tepki vermesi için sistem sesi analiz edilir; ses kaydedilmez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统音频仅用于分析，让音乐可视化效果随实际声音变化。不会录制任何内容。"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "comment": "macOS Bluetooth permission prompt.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth wird verwendet, um deine Geräte in der Notch anzuzeigen, sobald sie sich verbinden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Bluetooth is used to show your devices in the notch when they connect."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se usa Bluetooth para mostrar tus dispositivos en la muesca cuando se conectan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Bluetooth sert à afficher vos appareils dans l’encoche lorsqu’ils se connectent."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetoothは、デバイスが接続されたときにノッチに表示するために使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth cihazları bağlandığında çentikte göstermek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙用于在设备连接时将其显示在刘海中。"
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription": {
+      "comment": "macOS permission prompt for Calendar access.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriff auf „Kalender“ wird verwendet, um deine anstehenden Ereignisse in der Notch anzuzeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Calendar access is used to show your upcoming events in the notch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso al calendario se usa para mostrar tus próximos eventos en la muesca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès à vos calendriers permet d’afficher vos prochains évènements dans l’encoche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダーへのアクセスは、今後の予定をノッチに表示するために使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim, yaklaşan etkinliklerini çentikte göstermek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日历访问权限用于在刘海中显示临近日程。"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "comment": "macOS permission prompt when the app first asks for camera access (Mirror feature in the notch).",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera wird für den Spiegel in der Notch verwendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "The camera is used for the Mirror in the notch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cámara se usa para el espejo de la muesca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La caméra est utilisée pour la fonction Miroir dans l’encoche."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カメラは、ノッチのミラー機能に使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera, çentikteki ayna özelliği için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摄像头用于刘海中的“镜子”功能。"
+          }
+        }
+      }
+    },
+    "NSLocationUsageDescription": {
+      "comment": "macOS Location Services permission prompt (weather).",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Standort wird nur verwendet, um das Wetter an deinem Ort anzuzeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your location is used only to show the weather where you are."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ubicación solo se usa para mostrar el tiempo donde estás."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre position sert uniquement à afficher la météo là où vous êtes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報は、現在地の天気を表示するためだけに使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumun yalnızca bulunduğun yerin hava durumunu göstermek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的位置仅用于显示所在地的天气。"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "macOS Location Services permission prompt (weather).",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Standort wird nur verwendet, um das Wetter an deinem Ort anzuzeigen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Your location is used only to show the weather where you are."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu ubicación solo se usa para mostrar el tiempo donde estás."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre position sert uniquement à afficher la météo là où vous êtes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置情報は、現在地の天気を表示するためだけに使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konumun yalnızca bulunduğun yerin hava durumunu göstermek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的位置仅用于显示所在地的天气。"
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription": {
+      "comment": "macOS permission prompt for Reminders access.",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriff auf „Erinnerungen“ wird verwendet, damit du deine To-dos in der Notch sehen und abhaken kannst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Reminders access is used to show your to-dos in the notch and let you check them off."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El acceso a Recordatorios se usa para mostrar tus tareas pendientes en la muesca y que puedas marcarlas como completadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’accès à vos rappels permet d’afficher vos tâches dans l’encoche et de les cocher."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リマインダーへのアクセスは、リマインダーをノッチに表示して実行済みにするために使用されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anımsatıcılar, yapılacaklarını çentikte gösterip işaretlemek için kullanılır."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒事项访问权限用于在刘海中显示待办事项，并让你将其标记为完成。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

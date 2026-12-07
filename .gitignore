@@ -1,0 +1,8 @@
+build/
+build.noindex/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+.DS_Store
+Benek.xcodeproj/
+dist/

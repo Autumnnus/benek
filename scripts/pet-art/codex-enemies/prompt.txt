@@ -1,0 +1,24 @@
+Draw six small enemy sprites for a desktop-pet game, using your image generation tool, in the same pixel-art style as the reference picture ./reference.png (look at it first).
+
+About the reference: the top part shows six hand-made enemies (slime, skeleton, bat, shade, bug, boss slime with a crown), each with four movement frames and one "hit" frame, enlarged. The bottom strips show them at their real size next to the game's built-in pets (cat, bunny, penguin). Your drawings will be shown beside those pets, so they must look like they belong to the same set.
+
+Style rules (match the reference closely):
+- Classic chunky pixel art: every "pixel" is a clean square block, no blur, no anti-aliasing, no gradients, no dithering.
+- A dark one-pixel outline around the whole character, 3 to 5 flat colors inside, one small highlight.
+- Tiny sprites: design each enemy as if it were only about 16 to 24 pixels tall (the boss about 26), then present it enlarged. Simple readable shapes, big eyes, a bit of personality. Menacing but cute, not gory.
+- Side view facing RIGHT (the bat and the shade may face the viewer).
+
+Make these six enemies, each as its own picture in ./out, named exactly:
+- slime.png: a green slime that hops (squashed on the ground, normal, stretched in the air, normal)
+- skeleton.png: a small walking skeleton
+- bat.png: a purple bat flapping (wings up, level, down, level)
+- shade.png: a dark hooded shadow spirit with glowing cyan eyes, floating, its tail waving
+- bug.png: a crawling beetle that looks like a pest, not a ladybug
+- boss.png: a big purple king slime with a gold crown and angry eyebrows, hopping
+
+Layout of every picture (follow exactly):
+- One row of exactly 5 frames, left to right: 4 movement frames that loop smoothly, then 1 "hit" frame (hurt: eyes shut or flashing, squashed or knocked back).
+- The same character at the same size in every frame, feet on the same ground line (the flying ones stay at the same height), with clear empty space between frames. Nothing touches the picture's edges.
+- Background: one flat solid magenta (#FF00FF) filling the whole picture. Do not use magenta on the character. No text, labels, grid lines, ground or shadows.
+
+Work only inside this folder. Keep a one-line status in ./status.txt, updated at each step. When all six pictures are in ./out, stop.
