@@ -49,7 +49,7 @@ Download the latest `Benek-<version>.dmg` from the [Releases page](https://githu
 
 Releases are signed with a Developer ID and notarized by Apple, so macOS opens them without a warning. The first launch starts a welcome tour that walks you through modules and permissions.
 
-Benek checks for a new version once a day and tells you in the notch; it does not install anything by itself. To update, run `brew upgrade --cask benek` or download the new disk image.
+Benek updates itself. Once a day it checks for a new version and downloads it in the background; when it's ready, the notch shows an **Update** button that installs it and restarts Benek in one click (if you quit Benek first, the update is installed on the way out). Updates are signed and verified before they are installed. This works from version 1.0.2 on; older copies update once by hand (`brew upgrade --cask benek` or the new disk image).
 
 ## Requirements
 
@@ -92,7 +92,7 @@ Benek has no account and no analytics. It goes online only for:
 - **Weather**: your approximate location is sent to Open-Meteo.
 - **Artwork and lyrics**: the song's name is sent to iTunes and lrclib.net.
 - **AI usage limits**: your own sign-ins are sent to their own providers to read your limits.
-- **Updates**: once a day Benek asks GitHub for the latest version number. You can turn this off in Settings › General.
+- **Updates**: once a day Benek reads the update feed attached to the latest GitHub release, and downloads a newer version from GitHub. You can turn this off in Settings › General.
 
 Nothing else leaves your Mac.
 

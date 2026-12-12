@@ -88,7 +88,7 @@ final class AppSettings {
     /// Bundle identifiers of apps that hide the notch while they are frontmost.
     var hiddenApps: [String] { didSet { save(hiddenApps, "hiddenApps") } }
     var showMenuBarIcon: Bool { didSet { save(showMenuBarIcon, "showMenuBarIcon") } }
-    /// Check GitHub for the latest release once a day (UpdateChecker).
+    /// Let Sparkle check for a new release once a day (UpdateChecker).
     var checkForUpdates: Bool { didSet { save(checkForUpdates, "checkForUpdates") } }
     var swipeGestures: Bool { didSet { save(swipeGestures, "swipeGestures") } }
     var hideFromScreenRecording: Bool { didSet { save(hideFromScreenRecording, "hideFromScreenRecording") } }

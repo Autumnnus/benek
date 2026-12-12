@@ -17151,47 +17151,6 @@
         }
       }
     },
-    "Download Update…": {
-      "comment": "Menu bar icon menu: item shown only when a new version is available; opens its download page in the browser. Ends with an ellipsis.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update laden …"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descargar actualización…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Télécharger la mise à jour…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アップデートをダウンロード…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Güncellemeyi İndir…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下载更新…"
-          }
-        }
-      }
-    },
     "Download progress": {
       "comment": "Settings > Live Activities > Downloads: toggle.\nSettings window, search results (shown while typing in the settings search field): title of the result for a setting on the “Live Activities” page › “Downloads, screenshots, and disks”. Should match that setting’s label on the page (toggle/button/label text there). Highlighted where it matches the query. One line in result rows, up to two in the best-match card; keep it about the same length.",
       "localizations": {
@@ -23839,6 +23798,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "指示器"
+          }
+        }
+      }
+    },
+    "Install Update…": {
+      "comment": "Menu bar icon menu: item shown only when a new version is available; installs it and restarts Benek. Ends with an ellipsis.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update installieren …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar actualización…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer la mise à jour…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをインストール…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeyi Yükle…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装更新…"
           }
         }
       }
@@ -52898,6 +52898,47 @@
         }
       }
     },
+    "Version %@ is ready to install": {
+      "comment": "Settings › About, row ‘Updates’: status when a newer version has been downloaded and can be installed with one click. %@ = its version number, e.g. 1.2.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ kann installiert werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@ lista para instalar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version %@ est prête à être installée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン%@をインストールできます"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sürümü yüklenmeye hazır"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本%@已可安装"
+          }
+        }
+      }
+    },
     "Visible when “%@” is on": {
       "comment": "Settings window, search results (shown while typing in the settings search field): small orange note under a result whose setting only appears on its page while another setting is on. %@ = title of that other setting. Followed by a “Turn On” link. Single line, caption size.",
       "localizations": {
@@ -65015,52 +65056,53 @@
         }
       }
     },
-    "update.download": {
-      "comment": "Button that opens the download page of the new version in the browser (closed-notch update banner; Settings › About, next to ‘Updates’). A verb. Short, ~10 characters.",
+    "update.install": {
+      "extractionState": "extracted_with_value",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Laden"
+            "value": "Aktualisieren"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download"
+            "value": "Update"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descargar"
+            "value": "Actualizar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Télécharger"
+            "value": "Mettre à jour"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ダウンロード"
+            "value": "アップデート"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İndir"
+            "value": "Güncelle"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "下载"
+            "value": "更新"
           }
         }
-      }
+      },
+      "comment": "Button that installs the downloaded new version and restarts Benek (or, if not downloaded yet, opens the update window). Closed-notch update banner; Settings › About, next to ‘Updates’. A verb. Short, ~10 characters."
     },
     "usage limit ring meter percent quota": {
       "comment": "Search keywords for the setting “Usage limit ring in the closed notch”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms.",

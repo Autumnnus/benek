@@ -38,6 +38,13 @@ STAGE="build.noindex/install-stage"
 rm -rf "$STAGE" && mkdir -p "$STAGE"
 ditto "$BUILT" "$STAGE/$APP_NAME"
 for lib in "$STAGE/$APP_NAME"/Contents/{Frameworks,Resources}/*.dylib(N); do codesign "${SIGN[@]}" "$lib"; done
+# Sparkle (updates): helpers inside out, as in release.sh.
+SPARKLE="$STAGE/$APP_NAME/Contents/Frameworks/Sparkle.framework/Versions/B"
+codesign "${SIGN[@]}" "$SPARKLE/XPCServices/Installer.xpc"
+codesign "${SIGN[@]}" --preserve-metadata=entitlements "$SPARKLE/XPCServices/Downloader.xpc"
+codesign "${SIGN[@]}" "$SPARKLE/Autoupdate"
+codesign "${SIGN[@]}" "$SPARKLE/Updater.app"
+codesign "${SIGN[@]}" "$STAGE/$APP_NAME/Contents/Frameworks/Sparkle.framework"
 codesign "${APP_SIGN[@]}" "$STAGE/$APP_NAME"
 
 # Quit only the main app; keep the "--mcp" bridges started by agents running.

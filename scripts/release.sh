@@ -14,6 +14,13 @@
 #   1. Xcode > Settings > Accounts > your personal account > Manage Certificates > + > "Developer ID Application"
 #   2. xcrun notarytool store-credentials benek-notary --apple-id <Apple ID> --team-id <team ID>
 #      (asks for an app-specific password; appleid.apple.com > Sign-In and Security > App-Specific Passwords)
+#   3. The Sparkle update key must be in the login keychain (made once with Sparkle's generate_keys; its public half is
+#      SUPublicEDKey in Benek/Info.plist). Without it no appcast can be signed and installed copies can't update.
+#      Back it up: build.noindex/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_keys -x <file> (keep the file private).
+#
+# Output: the disk image, dist/appcast.xml (Sparkle feed) and dist/benek.rb (Homebrew cask).
+# Attach BOTH the disk image and appcast.xml to the GitHub release: installed copies read
+# https://github.com/Autumnnus/benek/releases/latest/download/appcast.xml to find updates.
 set -e
 cd "$(dirname "$0")/.."
 
@@ -25,6 +32,7 @@ PROFILE="benek-notary"
 ENTITLEMENTS="scripts/Benek.entitlements"
 DIST="dist"
 DMG="$DIST/Benek-$VERSION.dmg"
+SPARKLE_BIN="build.noindex/SourcePackages/artifacts/sparkle/Sparkle/bin"
 
 NOTARIZE=1
 if [ "$MODE" = "--local" ]; then
@@ -47,12 +55,13 @@ echo "1/5 Building ($VERSION)…"
 xcodegen generate --quiet
 xcodebuild -project Benek.xcodeproj -scheme Benek -configuration Release \
   -destination 'generic/platform=macOS' -derivedDataPath build.noindex -quiet ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
-  MARKETING_VERSION="$VERSION" build 2>&1 | grep -E "error:" | grep -v "exit code 0" || true
+  MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$VERSION" build 2>&1 | grep -E "error:" | grep -v "exit code 0" || true
 BUILT="build.noindex/Build/Products/Release/$APP_NAME"
 [ -d "$BUILT" ] || { echo "Build failed"; exit 1; }
 ./scripts/unregister-build.sh
 # The release runs on both Apple silicon and Intel Macs (Universal): every piece must contain both architectures.
-for binary in "$BUILT/Contents/MacOS/Benek" "$BUILT"/Contents/{Frameworks,Resources}/*.dylib(N); do
+for binary in "$BUILT/Contents/MacOS/Benek" "$BUILT"/Contents/{Frameworks,Resources}/*.dylib(N) \
+              "$BUILT/Contents/Frameworks/Sparkle.framework/Versions/B/Sparkle"; do
   ARCHES=$(lipo -archs "$binary")
   [[ "$ARCHES" == *arm64* && "$ARCHES" == *x86_64* ]] || { echo "Not universal: $binary ($ARCHES)"; exit 1; }
 done
@@ -64,6 +73,13 @@ rm -rf "$DIST/stage" && mkdir -p "$DIST/stage"
 ditto "$BUILT" "$DIST/stage/$APP_NAME"
 APP="$DIST/stage/$APP_NAME"
 for lib in "$APP"/Contents/{Frameworks,Resources}/*.dylib(N); do codesign "${SIGN[@]}" "$lib"; done
+# Sparkle's helpers are signed inside out, as Sparkle's documentation asks (the Downloader keeps its own entitlements).
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework/Versions/B"
+codesign "${SIGN[@]}" "$SPARKLE/XPCServices/Installer.xpc"
+codesign "${SIGN[@]}" --preserve-metadata=entitlements "$SPARKLE/XPCServices/Downloader.xpc"
+codesign "${SIGN[@]}" "$SPARKLE/Autoupdate"
+codesign "${SIGN[@]}" "$SPARKLE/Updater.app"
+codesign "${SIGN[@]}" "$APP/Contents/Frameworks/Sparkle.framework"
 codesign "${SIGN[@]}" --entitlements "$ENTITLEMENTS" "$APP"
 codesign --verify --deep --strict "$APP"
 
@@ -106,11 +122,22 @@ else
   echo "5/5 (trial) Disk image notarization skipped"
 fi
 
+# Sparkle feed: one entry, this version, signed with the update key from the keychain (macOS may ask to allow access).
+FEED="$DIST/feed"
+rm -rf "$FEED" && mkdir -p "$FEED" && cp "$DMG" "$FEED/"
+"$SPARKLE_BIN/generate_appcast" --download-url-prefix "https://github.com/Autumnnus/benek/releases/download/v$VERSION/" \
+  --full-release-notes-url "https://github.com/Autumnnus/benek/releases/tag/v$VERSION" \
+  --link "https://github.com/Autumnnus/benek" -o "$DIST/appcast.xml" "$FEED"
+rm -rf "$FEED"
+grep -q "sparkle:edSignature" "$DIST/appcast.xml" || { echo "appcast.xml is not signed; is the Sparkle key in the keychain?"; exit 1; }
+
 echo
 echo "Ready: $DMG"
+echo "Sparkle feed: $DIST/appcast.xml"
 [ $NOTARIZE = 1 ] || { echo "Not notarized: this file is only for trying on this Mac, do not distribute it."; exit 0; }
 SHA=$(shasum -a 256 "$DMG" | cut -d' ' -f1)
 ./scripts/homebrew-cask.sh "$VERSION" "$SHA" > "$DIST/benek.rb"
 echo "sha256: $SHA"
 echo "Homebrew cask: $DIST/benek.rb"
-echo "Create a GitHub release tagged v$VERSION and attach the disk image; the cask file goes into the Homebrew repo."
+echo "Create a GitHub release tagged v$VERSION and attach the disk image AND appcast.xml (installed copies update from it);"
+echo "the cask file goes into the Homebrew repo."

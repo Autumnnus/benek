@@ -34,8 +34,8 @@ struct BenekApp: App {
                 OnboardingWindowController.shared.show()
             }
             if updates.availableVersion != nil {
-                Button("Download Update…") {
-                    updates.openDownloadPage()
+                Button("Install Update…") {
+                    updates.install()
                 }
             }
             Divider()

@@ -175,6 +175,7 @@ private struct GeneralSettings: View {
                     }
                 Toggle("Show icon in menu bar", isOn: $settings.showMenuBarIcon).settingsAnchor("showMenuBarIcon")
                 Toggle("Check for updates automatically", isOn: $settings.checkForUpdates).settingsAnchor("checkForUpdates")
+                    .onChange(of: settings.checkForUpdates) { UpdateChecker.shared.applySettings() }
             }
             Section {
                 Toggle("Open on hover", isOn: $settings.openOnHover).settingsAnchor("openOnHover")
@@ -1106,13 +1107,15 @@ private struct AboutSettings: View {
         case .checking: String(localized: "Checking…")
         case .upToDate: String(localized: "You’re up to date")
         case .available(let version): String(localized: "Version \(version) is available")
+        case .ready(let version): String(localized: "Version \(version) is ready to install")
         case .failed: String(localized: "Couldn’t check. Try again later.")
         }
     }
 
     private var version: String {
         let info = Bundle.main.infoDictionary
-        return "\(info?["CFBundleShortVersionString"] as? String ?? "1.0") (\(info?["CFBundleVersion"] as? String ?? "1"))"
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.0", build = info?["CFBundleVersion"] as? String ?? short
+        return build == short ? short : "\(short) (\(build))"
     }
 
     var body: some View {
@@ -1129,9 +1132,9 @@ private struct AboutSettings: View {
                     HStack(spacing: 10) {
                         Text(updateStatus).foregroundStyle(.secondary)
                         if updates.availableVersion != nil {
-                            Button(String(localized: "update.download", defaultValue: "Download")) { updates.openDownloadPage() }
+                            Button(String(localized: "update.install", defaultValue: "Update")) { updates.install() }
                         } else {
-                            Button("Check Now") { updates.check(announce: false) }
+                            Button("Check Now") { updates.checkNow() }
                                 .disabled(updates.state == .checking)
                         }
                     }

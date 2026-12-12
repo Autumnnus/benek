@@ -1,98 +1,123 @@
 import AppKit
 import Observation
 import OSLog
+@preconcurrency import Sparkle
 import SwiftUI
 
-/// Checks the latest release on GitHub once a day; if there is a newer one, announces it in the notch. Does not download or
-/// install anything: "Download" opens the release page. Those who installed with Homebrew update with `brew upgrade`.
+/// Updates through Sparkle. Sparkle checks the feed attached to the latest GitHub release once a day, downloads a newer
+/// version in the background and verifies its signature; the notch then offers it, and one click installs it and restarts
+/// Benek. If Benek quits first, the update is installed on the way out. When the download can't happen in the background
+/// (e.g. the app sits in a folder that needs an administrator password), "Update" opens Sparkle's own window instead.
+/// Those who installed with Homebrew get the same updates; the cask is marked `auto_updates`.
 @Observable
-final class UpdateChecker {
+final class UpdateChecker: NSObject {
     static let shared = UpdateChecker()
 
-    enum State: Equatable { case idle, checking, upToDate, available(String), failed }
+    enum State: Equatable {
+        case idle, checking, upToDate, failed
+        /// Found; being downloaded, or waiting for the user in Sparkle's window.
+        case available(String)
+        /// Downloaded and verified; one click installs it.
+        case ready(String)
+    }
     private(set) var state: State = .idle
 
-    @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private lazy var controller = SPUStandardUpdaterController(
+        startingUpdater: false, updaterDelegate: self, userDriverDelegate: self)
+    /// Sparkle's "install now and relaunch" for a downloaded update.
+    @ObservationIgnored private var installNow: (() -> Void)?
     private nonisolated static let log = Logger(subsystem: AppIdentity.subsystem, category: "update")
-    private static let interval: TimeInterval = 24 * 3600
-    private static let lastCheckedKey = "updateLastChecked"
     /// Each release is announced in the notch only once; afterwards it stays in Settings and the menu bar.
     private static let announcedKey = "updateAnnounced"
 
     var current: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0" }
-    var availableVersion: String? { if case .available(let version) = state { version } else { nil } }
+    var availableVersion: String? {
+        switch state {
+        case .available(let version), .ready(let version): version
+        default: nil
+        }
+    }
 
     func start() {
-        guard timer == nil, !PreviewRenderer.isRendering else { return }
-        // Waits a bit so it does not slow down launch; then checks hourly "is it time yet".
-        timer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { _ in
-            MainActor.assumeIsolated { UpdateChecker.shared.checkIfDue() }
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { self.checkIfDue() }
+        guard !PreviewRenderer.isRendering else { return }
+        applySettings()
+        do { try controller.updater.start() } catch { Self.log.error("updater did not start: \(error.localizedDescription, privacy: .public)") }
     }
 
-    private func checkIfDue() {
-        guard AppSettings.shared.checkForUpdates else { return }
-        if let last = UserDefaults.standard.object(forKey: Self.lastCheckedKey) as? Date,
-           Date.now.timeIntervalSince(last) < Self.interval { return }
-        check(announce: true)
+    /// The "Check for updates automatically" setting drives Sparkle's daily check.
+    func applySettings() {
+        guard !PreviewRenderer.isRendering else { return }
+        controller.updater.automaticallyChecksForUpdates = AppSettings.shared.checkForUpdates
     }
 
-    /// `announce`: if there is a newer one, show it in the notch. If the user pressed "Check Now", the result is already visible in Settings.
-    func check(announce: Bool) {
-        guard state != .checking else { return }
+    /// "Check Now": quiet check whose result shows in Settings; a newer version starts downloading right away.
+    func checkNow() {
+        guard controller.updater.canCheckForUpdates, state != .checking else { return }
         state = .checking
-        Task {
-            let latest = await Self.fetchLatest()
-            UserDefaults.standard.set(Date.now, forKey: Self.lastCheckedKey)
-            guard let latest else {
-                state = .failed
-                return
-            }
-            guard Self.isNewer(latest, than: current) else {
-                state = .upToDate
-                return
-            }
-            state = .available(latest)
-            if announce, UserDefaults.standard.string(forKey: Self.announcedKey) != latest {
-                UserDefaults.standard.set(latest, forKey: Self.announcedKey)
-                LiveActivityCenter.shared.show(.update, for: 12)
-            }
+        controller.updater.checkForUpdatesInBackground()
+    }
+
+    /// "Update": installs and restarts if the download is ready, otherwise shows Sparkle's window for this update.
+    func install() {
+        if let installNow {
+            installNow()
+        } else {
+            NSApp.activate()
+            controller.updater.checkForUpdates()
         }
     }
 
-    func openDownloadPage() {
-        NSWorkspace.shared.open(AppLinks.releases)
-    }
-
-    private nonisolated static func fetchLatest() async -> String? {
-        var request = URLRequest(url: AppLinks.latestRelease, timeoutInterval: 15)
-        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        guard let (data, response) = try? await URLSession.shared.data(for: request),
-              (response as? HTTPURLResponse)?.statusCode == 200,
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let tag = json["tag_name"] as? String else {
-            log.info("could not read latest version")
-            return nil
-        }
-        return tag.hasPrefix("v") ? String(tag.dropFirst()) : tag
-    }
-
-    /// "1.10" > "1.9", "1.2.1" > "1.2"; suffixes such as a trailing "-beta" are not counted.
-    nonisolated static func isNewer(_ candidate: String, than current: String) -> Bool {
-        func parts(_ version: String) -> [Int] {
-            version.split(separator: ".").map { Int($0.prefix { $0.isNumber }) ?? 0 }
-        }
-        let a = parts(candidate), b = parts(current)
-        for index in 0..<max(a.count, b.count) {
-            let left = index < a.count ? a[index] : 0, right = index < b.count ? b[index] : 0
-            if left != right { return left > right }
-        }
-        return false
+    private func announce(_ version: String) {
+        guard UserDefaults.standard.string(forKey: Self.announcedKey) != version else { return }
+        UserDefaults.standard.set(version, forKey: Self.announcedKey)
+        LiveActivityCenter.shared.show(.update, for: 12)
     }
 
     func loadPreview() {
-        state = .available("1.1")
+        state = .ready("1.1")
+    }
+}
+
+extension UpdateChecker: SPUUpdaterDelegate {
+    func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
+        if case .ready = state { return }
+        state = .available(item.displayVersionString)
+    }
+
+    func updaterDidNotFindUpdate(_ updater: SPUUpdater) {
+        state = .upToDate
+    }
+
+    func updater(_ updater: SPUUpdater, didAbortWithError error: Error) {
+        let code = (error as NSError).code
+        if code == Int(SUError.noUpdateError.rawValue) { state = .upToDate; return }
+        Self.log.info("update check stopped: \(error.localizedDescription, privacy: .public)")
+        if state == .checking { state = .failed }
+    }
+
+    /// Downloaded in the background. Returning true: Benek offers it in the notch instead of Sparkle's reminder.
+    func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem,
+                 immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
+        installNow = immediateInstallHandler
+        state = .ready(item.displayVersionString)
+        announce(item.displayVersionString)
+        return true
+    }
+}
+
+extension UpdateChecker: @preconcurrency SPUStandardUserDriverDelegate {
+    /// Benek is a menu bar app: an update found by the daily check is announced in the notch, not with a window popping up.
+    var supportsGentleScheduledUpdateReminders: Bool { true }
+
+    func standardUserDriverShouldHandleShowingScheduledUpdate(_ update: SUAppcastItem, andInImmediateFocus immediateFocus: Bool) -> Bool {
+        false
+    }
+
+    func standardUserDriverWillHandleShowingUpdate(_ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem, state: SPUUserUpdateState) {
+        guard !handleShowingUpdate else { return }
+        if case .ready = self.state { return }
+        self.state = .available(update.displayVersionString)
+        announce(update.displayVersionString)
     }
 }
 
@@ -118,7 +143,7 @@ struct UpdateTrailing: View {
     }
 }
 
-/// Line below it: what it is and Download.
+/// Line below it: what it is and Update.
 struct UpdateBanner: View {
     var body: some View {
         HStack(spacing: 8) {
@@ -128,8 +153,8 @@ struct UpdateBanner: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
             Spacer(minLength: 4)
-            PillButton(title: String(localized: "update.download", defaultValue: "Download"), tint: .white.opacity(0.12), text: .white, symbol: "arrow.down") {
-                UpdateChecker.shared.openDownloadPage()
+            PillButton(title: String(localized: "update.install", defaultValue: "Update"), tint: .white.opacity(0.12), text: .white, symbol: "arrow.down") {
+                UpdateChecker.shared.install()
                 LiveActivityCenter.shared.dismissTransient()
             }
         }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>System audio is analyzed so the music visualizer reacts to the actual sound. Nothing is recorded.</string>
+	<!-- Sparkle: the feed is attached to every GitHub release (scripts/release.sh makes it), so "latest" always points at the newest one. -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/Autumnnus/benek/releases/latest/download/appcast.xml</string>
+	<!-- Public half of the EdDSA key that signs updates; the private half is in the release Mac's keychain. -->
+	<key>SUPublicEDKey</key>
+	<string>DMhVx/cOhD7iurCkFP3fBV0eqYhmkR3eEH0qDg6+CFg=</string>
+	<!-- "Check for updates automatically" is a setting in Benek, so Sparkle does not ask on second launch. -->
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<!-- Downloads in the background; installing is one click in the notch (or happens when Benek quits). -->
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+</dict>
+</plist>

@@ -188,11 +188,8 @@ enum PreviewRenderer {
                 ("/Users/x/dev/benek/build/Build/Products/Release/Benek.app", .developerBuild),
                 ("/Users/x/dev/benek/build.noindex/Build/Products/Release/Benek.app", .developerBuild),
             ]
-            let versions: [(String, String, Bool)] = [("1.1", "1.0.0", true), ("1.0.0", "1.0", false), ("1.10", "1.9", true),
-                                                      ("1.2.1", "1.2", true), ("0.9", "1.0", false), ("2.0-beta", "1.9", true)]
             var failures = 0
             for (path, expected) in places where InstallLocation.place(of: path, home: home) != expected { failures += 1; print("PLACE WRONG:", path) }
-            for (a, b, expected) in versions where UpdateChecker.isNewer(a, than: b) != expected { failures += 1; print("VERSION WRONG:", a, b) }
             // Migration of data left under the old name: in temporary folders, without touching real data.
             let files = FileManager.default
             let sandbox = files.temporaryDirectory.appendingPathComponent("BenekSelfTest-\(UUID().uuidString)", isDirectory: true)
@@ -222,7 +219,7 @@ enum PreviewRenderer {
             try? files.createSymbolicLink(at: sandbox.appendingPathComponent("four/old"), withDestinationURL: sandbox.appendingPathComponent("four/new"))
             expect(LegacyMigration.merge(sandbox.appendingPathComponent("four/old"), into: sandbox.appendingPathComponent("four/new")) == 0
                    && read("four/new/x.json") == "x", "link preserved")
-            print(failures == 0 ? "release-self-test: \(places.count + versions.count + migration) rules passed" : "release-self-test: \(failures) failures")
+            print(failures == 0 ? "release-self-test: \(places.count + migration) rules passed" : "release-self-test: \(failures) failures")
             return true
         }
         guard let index = args.firstIndex(of: "--render-previews"), index + 1 < args.count else { return false }

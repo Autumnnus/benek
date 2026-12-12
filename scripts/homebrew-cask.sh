@@ -20,6 +20,8 @@ cask "benek" do
     strategy :github_latest
   end
 
+  # Benek updates itself (Sparkle); brew upgrade leaves it alone unless --greedy is given.
+  auto_updates true
   depends_on macos: :sequoia
 
   app "Benek.app"

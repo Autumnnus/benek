@@ -49,7 +49,7 @@ brew install --cask autumnnus/benek/benek
 
 Sürümler Developer ID ile imzalı ve Apple tarafından onaylıdır; macOS uyarı göstermeden açar. İlk açılışta modülleri ve izinleri anlatan bir karşılama turu başlar.
 
-Benek günde bir kez yeni sürüm olup olmadığına bakar ve çentikte haber verir; kendiliğinden bir şey kurmaz. Güncellemek için `brew upgrade --cask benek` çalıştır ya da yeni disk görüntüsünü indir.
+Benek kendini günceller. Günde bir kez yeni sürüme bakar ve onu arka planda indirir; hazır olunca çentikte bir **Güncelle** düğmesi çıkar, tek tıkla kurar ve Benek'i yeniden başlatır (Benek'ten önce çıkarsan güncelleme çıkarken kurulur). Güncellemeler kurulmadan önce imzaları doğrulanır. Bu 1.0.2 sürümünden itibaren geçerli; daha eski kopyalar bir kez elle güncellenir (`brew upgrade --cask benek` ya da yeni disk görüntüsü).
 
 ## Gereksinimler
 
@@ -92,7 +92,7 @@ Benek'te hesap ve kullanım takibi yok. İnternete yalnızca şunlar için bağl
 - **Hava durumu**: yaklaşık konumun Open-Meteo'ya gider.
 - **Kapak ve şarkı sözü**: şarkının adı iTunes ve lrclib.net'e gider.
 - **Yapay zekâ kotası**: kendi oturumların, kotanı okumak için ilgili servislere gider.
-- **Güncellemeler**: Benek günde bir kez GitHub'a son sürüm numarasını sorar. Ayarlar › Genel'den kapatabilirsin.
+- **Güncellemeler**: Benek günde bir kez GitHub'daki son sürüme eklenmiş güncelleme listesini okur, yeni sürümü de GitHub'dan indirir. Ayarlar › Genel'den kapatabilirsin.
 
 Başka hiçbir şey Mac'inden çıkmaz.
 

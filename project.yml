@@ -5,13 +5,19 @@ options:
     macOS: "15.0"
   createIntermediateGroups: true
   developmentLanguage: en
+packages:
+  # One-click updates: downloads, verifies (EdDSA) and installs new releases. Feed and key: Benek/Info.plist.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.1
 settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
     SWIFT_APPROACHABLE_CONCURRENCY: YES
-    MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.0.2"
+    # Sparkle compares this (CFBundleVersion) to decide what is newer; release.sh sets it to the version number.
+    CURRENT_PROJECT_VERSION: "1.0.2"
     # Translations: Benek/Localizable.xcstrings and InfoPlist.xcstrings (source language English). See docs/localization-plan.md
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
@@ -24,6 +30,8 @@ targets:
       - path: NowPlayingBridge/nowplaying-bridge.pl
         buildPhase: resources
     dependencies:
+      # Xcode copies Sparkle.framework into Contents/Frameworks on its own; xcodegen's `embed` adds a broken second copy.
+      - package: Sparkle
       - target: NowPlayingBridge
         embed: true
         link: false
@@ -44,8 +52,8 @@ targets:
         INFOPLIST_KEY_NSLocationUsageDescription: "Your location is used only to show the weather where you are."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Your location is used only to show the weather where you are."
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "Bluetooth is used to show your devices in the notch when they connect."
-        # Xcode does not support INFOPLIST_KEY_ for NSAudioCaptureUsageDescription; it is merged with the generated Info.plist.
-        INFOPLIST_FILE: Benek/Features/Media/AudioTapInfo.plist
+        # Keys Xcode has no INFOPLIST_KEY_ for (NSAudioCaptureUsageDescription, Sparkle's SU… keys); merged with the generated Info.plist.
+        INFOPLIST_FILE: Benek/Info.plist
         INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Kadir"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
