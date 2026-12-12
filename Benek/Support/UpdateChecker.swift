@@ -15,10 +15,14 @@ final class UpdateChecker: NSObject {
 
     enum State: Equatable {
         case idle, checking, upToDate, failed
-        /// Found; being downloaded, or waiting for the user in Sparkle's window.
+        /// Found, but Sparkle could not download it on its own: "Update" opens Sparkle's window for it.
         case available(String)
+        /// Being downloaded in the background; Sparkle reports no progress for these, so it is shown as busy.
+        case downloading(String)
         /// Downloaded and verified; one click installs it.
         case ready(String)
+        /// "Update" was clicked: Benek is about to quit, be replaced and start again.
+        case installing(String)
     }
     private(set) var state: State = .idle
 
@@ -31,10 +35,24 @@ final class UpdateChecker: NSObject {
     private static let announcedKey = "updateAnnounced"
 
     var current: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0" }
+    /// The newer version, whatever stage it is at.
+    var newVersion: String? {
+        switch state {
+        case .available(let version), .downloading(let version), .ready(let version), .installing(let version): version
+        default: nil
+        }
+    }
+    /// The version "Update" acts on right now (nil while it is still downloading or already installing).
     var availableVersion: String? {
         switch state {
         case .available(let version), .ready(let version): version
         default: nil
+        }
+    }
+    var isBusy: Bool {
+        switch state {
+        case .checking, .downloading, .installing: true
+        default: false
         }
     }
 
@@ -52,18 +70,42 @@ final class UpdateChecker: NSObject {
 
     /// "Check Now": quiet check whose result shows in Settings; a newer version starts downloading right away.
     func checkNow() {
-        guard controller.updater.canCheckForUpdates, state != .checking else { return }
+        guard !isBusy else { return }
+        guard controller.updater.canCheckForUpdates else {
+            // A background check or download is already running; its result arrives through the delegate.
+            Self.log.info("check skipped: an update session is already running")
+            return
+        }
         state = .checking
         controller.updater.checkForUpdatesInBackground()
     }
 
     /// "Update": installs and restarts if the download is ready, otherwise shows Sparkle's window for this update.
     func install() {
-        if let installNow {
+        if let installNow, case .ready(let version) = state {
+            Self.log.info("installing \(version, privacy: .public) now")
+            state = .installing(version)
+            self.installNow = nil
             installNow()
-        } else {
+            // Sparkle's helper asks Benek to quit with a quit event, which does not always arrive (it was lost while the
+            // Settings window was in front). The installer is already told to install and relaunch, so quitting ourselves
+            // lets it continue.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                guard let self, case .installing = self.state else { return }
+                Self.log.info("quitting so the installer can replace Benek")
+                NSApp.terminate(nil)
+            }
+            // If Benek is still here after this, quitting was cancelled. The update is still installed when Benek quits.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
+                guard let self, case .installing = self.state else { return }
+                Self.log.error("install did not start; the update will be installed when Benek quits")
+                self.state = .failed
+            }
+        } else if case .available = state {
             NSApp.activate()
             controller.updater.checkForUpdates()
+        } else {
+            Self.log.info("update clicked while \(String(describing: self.state), privacy: .public); nothing to do yet")
         }
     }
 
@@ -80,8 +122,14 @@ final class UpdateChecker: NSObject {
 
 extension UpdateChecker: SPUUpdaterDelegate {
     func updater(_ updater: SPUUpdater, didFindValidUpdate item: SUAppcastItem) {
-        if case .ready = state { return }
-        state = .available(item.displayVersionString)
+        switch state {
+        case .ready, .installing: return
+        default: state = .available(item.displayVersionString)
+        }
+    }
+
+    func updater(_ updater: SPUUpdater, willDownloadUpdate item: SUAppcastItem, with request: NSMutableURLRequest) {
+        state = .downloading(item.displayVersionString)
     }
 
     func updaterDidNotFindUpdate(_ updater: SPUUpdater) {
@@ -92,7 +140,10 @@ extension UpdateChecker: SPUUpdaterDelegate {
         let code = (error as NSError).code
         if code == Int(SUError.noUpdateError.rawValue) { state = .upToDate; return }
         Self.log.info("update check stopped: \(error.localizedDescription, privacy: .public)")
-        if state == .checking { state = .failed }
+        switch state {
+        case .checking, .downloading: state = .failed
+        default: break
+        }
     }
 
     /// Downloaded in the background. Returning true: Benek offers it in the notch instead of Sparkle's reminder.
@@ -115,7 +166,10 @@ extension UpdateChecker: @preconcurrency SPUStandardUserDriverDelegate {
 
     func standardUserDriverWillHandleShowingUpdate(_ handleShowingUpdate: Bool, forUpdate update: SUAppcastItem, state: SPUUserUpdateState) {
         guard !handleShowingUpdate else { return }
-        if case .ready = self.state { return }
+        switch self.state {
+        case .ready, .installing: return
+        default: break
+        }
         self.state = .available(update.displayVersionString)
         announce(update.displayVersionString)
     }
@@ -135,7 +189,7 @@ struct UpdateTrailing: View {
     @State private var updates = UpdateChecker.shared
 
     var body: some View {
-        Text(verbatim: updates.availableVersion ?? "")
+        Text(verbatim: updates.newVersion ?? "")
             .font(.system(size: 11.5, weight: .semibold))
             .monospacedDigit()
             .foregroundStyle(.white.opacity(0.85))

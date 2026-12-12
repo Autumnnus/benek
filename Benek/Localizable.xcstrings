@@ -17274,6 +17274,47 @@
         }
       }
     },
+    "Downloading version %@…": {
+      "comment": "Settings › About, row ‘Updates’, small grey line under the title: a newer version is being downloaded in the background. %@ = its version number, e.g. 1.2. Ends with an ellipsis.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ wird geladen …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando la versión %@…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement de la version %@…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン%@をダウンロード中…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sürümü indiriliyor…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下载版本%@…"
+          }
+        }
+      }
+    },
     "Downloads": {
       "comment": "Onboarding (welcome tour), step ‘Live Activities’: title of the card that shows download progress in the notch. Card in a 4-column grid, 13 pt semibold, single line, ~18 characters.",
       "localizations": {
@@ -23839,6 +23880,88 @@
           "stringUnit": {
             "state": "translated",
             "value": "安装更新…"
+          }
+        }
+      }
+    },
+    "Installed version: %@": {
+      "comment": "Settings › About, row ‘Updates’, small grey line under the title: the version of Benek that is running now. %@ = version number, e.g. 1.0.2.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installierte Version: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión instalada: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version installée : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール済みのバージョン: %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklü sürüm: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安装的版本：%@"
+          }
+        }
+      }
+    },
+    "Installing. Benek will restart…": {
+      "comment": "Settings › About, row ‘Updates’, small grey line under the title: shown right after clicking Update, while the new version is installed and Benek quits and opens again. Ends with an ellipsis.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird installiert. Benek startet neu …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalando. Benek se reiniciará…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installation… Benek va redémarrer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール中。Benekが再起動します…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükleniyor. Benek yeniden başlayacak…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在安装，Benek 将重新启动…"
           }
         }
       }
@@ -65057,7 +65180,7 @@
       }
     },
     "update.install": {
-      "extractionState": "extracted_with_value",
+      "comment": "Button that installs the downloaded new version and restarts Benek (or, if not downloaded yet, opens the update window). Closed-notch update banner; Settings › About, next to ‘Updates’. A verb. Short, ~10 characters.",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -65101,8 +65224,7 @@
             "value": "更新"
           }
         }
-      },
-      "comment": "Button that installs the downloaded new version and restarts Benek (or, if not downloaded yet, opens the update window). Closed-notch update banner; Settings › About, next to ‘Updates’. A verb. Short, ~10 characters."
+      }
     },
     "usage limit ring meter percent quota": {
       "comment": "Search keywords for the setting “Usage limit ring in the closed notch”, space-separated, lowercase; include synonyms and common misspellings in your language. Never shown; only used to find this setting in the settings search. English words may stay as extra synonyms.",

@@ -1107,7 +1107,9 @@ private struct AboutSettings: View {
         case .checking: String(localized: "Checking…")
         case .upToDate: String(localized: "You’re up to date")
         case .available(let version): String(localized: "Version \(version) is available")
+        case .downloading(let version): String(localized: "Downloading version \(version)…")
         case .ready(let version): String(localized: "Version \(version) is ready to install")
+        case .installing: String(localized: "Installing. Benek will restart…")
         case .failed: String(localized: "Couldn’t check. Try again later.")
         }
     }
@@ -1128,14 +1130,28 @@ private struct AboutSettings: View {
                 .frame(maxWidth: .infinity)
             }
             Section {
-                LabeledContent("Updates") {
+                LabeledContent {
                     HStack(spacing: 10) {
-                        Text(updateStatus).foregroundStyle(.secondary)
-                        if updates.availableVersion != nil {
+                        if updates.isBusy { ProgressView().controlSize(.small) }
+                        if case .ready = updates.state {
                             Button(String(localized: "update.install", defaultValue: "Update")) { updates.install() }
-                        } else {
+                                .buttonStyle(.borderedProminent)
+                        } else if updates.availableVersion != nil {
+                            Button(String(localized: "update.install", defaultValue: "Update")) { updates.install() }
+                        } else if updates.newVersion == nil {
                             Button("Check Now") { updates.checkNow() }
-                                .disabled(updates.state == .checking)
+                                .disabled(updates.isBusy)
+                        }
+                    }
+                } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Updates")
+                        Text("Installed version: \(updates.current)")
+                            .font(.caption).foregroundStyle(.secondary)
+                        if !updateStatus.isEmpty {
+                            Text(updateStatus)
+                                .font(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
