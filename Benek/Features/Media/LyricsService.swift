@@ -21,6 +21,14 @@ final class LyricsService {
 
     var hasLyrics: Bool { !lines.isEmpty }
 
+    /// Made-up lines for the preview renderer, timed around the sample track's position.
+    func loadPreview(_ on: Bool = true) {
+        loadedKey = ""
+        lines = on ? [Line(time: 60, text: "Lanterns drifting over quiet water"),
+                      Line(time: 70, text: "We kept the light on all night long"),
+                      Line(time: 90, text: "Halcyon road, carry me home")] : []
+    }
+
     func load(title: String, artist: String, album: String, duration: Double, key: String) {
         guard key != loadedKey else { return }
         loadedKey = key

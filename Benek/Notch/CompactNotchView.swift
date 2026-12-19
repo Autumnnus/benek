@@ -20,7 +20,15 @@ struct CompactNotchView: View {
             }
             .frame(width: wings.left, alignment: .leading)
 
-            Color.clear.frame(width: geometry.closedBody.width)
+            // Without a physical notch the body is free space: the in-line lyric sits there.
+            ZStack {
+                if vm.inlineLyricCenterExtra > 0 {
+                    CompactLyricLine(inline: true)
+                        .padding(.horizontal, 6)
+                        .transition(.blurFade)
+                }
+            }
+            .frame(width: geometry.closedBody.width + vm.inlineLyricCenterExtra)
 
             ZStack {
                 if let activity {
@@ -98,12 +106,12 @@ struct CompactNotchView: View {
                     .frame(height: vm.compactExtraHeight)
                     .padding(.horizontal, 16)
                     .transition(.blurFade)
-            } else if activity == .meeting && vm.compactExtraHeight > 0 {
+            } else if activity == .meeting && vm.primaryExtraHeight > 0 {
                 MeetingControlsBanner()
                     .frame(height: vm.compactExtraHeight)
                     .padding(.horizontal, 14)
                     .transition(.blurFade)
-            } else if activity == .screenShare && vm.compactExtraHeight > 0 {
+            } else if activity == .screenShare && vm.primaryExtraHeight > 0 {
                 ScreenShareBanner()
                     .frame(height: vm.compactExtraHeight)
                     .padding(.horizontal, 14)
@@ -133,7 +141,7 @@ struct CompactNotchView: View {
                     .frame(height: vm.compactExtraHeight)
                     .padding(.horizontal, 14)
                     .transition(.blurFade)
-            } else if activity == .media && vm.compactExtraHeight > 0 {
+            } else if vm.showsLyricRow {
                 CompactLyricLine()
                     .frame(height: vm.compactExtraHeight)
                     .padding(.horizontal, 14)
@@ -149,6 +157,17 @@ struct CompactNotchView: View {
     private func leading(_ activity: LiveActivity) -> some View {
         Group {
             switch activity {
+            case .media where vm.inlineLyricWingExtra > 0:
+                // Next to a physical notch: track title on the left, lyric on the right.
+                HStack(spacing: 7) {
+                    CompactArtwork(size: iconSize, namespace: namespace)
+                    Text(MediaController.shared.title)
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(.white.opacity(0.55))
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                    Spacer(minLength: 0)
+                }
             case .media, .trackChange:
                 CompactArtwork(size: iconSize, namespace: namespace)
             case .hud(let kind, let level, let muted):
@@ -283,6 +302,13 @@ struct CompactNotchView: View {
     private func trailing(_ activity: LiveActivity) -> some View {
         Group {
             switch activity {
+            case .media where vm.inlineLyricWingExtra > 0:
+                HStack(spacing: 7) {
+                    CompactLyricLine(inline: true, alignment: .leading)
+                        .padding(.leading, 8)
+                    AudioVisualizer(barCount: 4, maxHeight: iconSize - 4)
+                        .frame(width: iconSize, height: iconSize)
+                }
             case .media, .trackChange:
                 AudioVisualizer(barCount: 4, maxHeight: iconSize - 4)
                     .frame(width: iconSize, height: iconSize)

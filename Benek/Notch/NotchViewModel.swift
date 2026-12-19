@@ -89,7 +89,9 @@ final class NotchViewModel {
         guard let activity = activities.current else { return (0, 0) }
         let h = geometry.closedBody.height
         switch activity {
-        case .media: return (h + 8, h + 8)
+        case .media:
+            let wing = h + 8 + inlineLyricWingExtra
+            return (wing, wing)
         case .trackChange: return (h + 70, h + 70)
         case .hud: return (h + 8, settings.hudShowPercent ? 96 : 78)
         case .charging(_, let isCharging):
@@ -161,8 +163,15 @@ final class NotchViewModel {
                       width: bubbleWidth, height: geometry.closedBody.height)
     }
 
-    /// Some activities add a second row under the notch.
+    /// Some activities add a second row under the notch; the lyric line uses it when the main activity leaves it free.
     var compactExtraHeight: CGFloat {
+        let primary = primaryExtraHeight
+        if primary > 0 { return primary }
+        return showsLyricRow ? Self.lyricRowHeight : 0
+    }
+
+    /// Height of the main activity's own second row (0 if it has none).
+    var primaryExtraHeight: CGFloat {
         switch activities.current {
         case .trackChange: 30
         case .notification: 40
@@ -180,9 +189,72 @@ final class NotchViewModel {
         case .petEvent: 30
         case .meeting where isHovering || MeetingMonitor.shared.previewShowsControls: 34
         case .screenShare where isHovering || MeetingMonitor.shared.previewShowsControls: 34
-        case .media where settings.compactLyrics && LyricsService.shared.hasLyrics: 26
         default: 0
         }
+    }
+
+    // MARK: - Lyrics placement
+
+    static let lyricRowHeight: CGFloat = 26
+    /// Extra width per wing for the in-line lyric next to a physical notch.
+    private static let inlineWingExtra: CGFloat = 140
+    /// Extra width of the notch body for the in-line lyric on screens without a physical notch.
+    private static let inlineCenterExtra: CGFloat = 120
+
+    /// A window sits under the lyric row; NotchManager sets this. The line then moves into the menu bar strip.
+    private(set) var lyricsWindowBelow = false
+    /// The pointer is near the lyric row: the row folds away so it doesn't cover what the user is reaching for.
+    private(set) var lyricsYielding = false
+
+    /// Music with synced lyrics is playing, whether it is the main activity or not.
+    var lyricsAvailable: Bool {
+        status == .closed && !isIdleHidden && settings.compactLyrics
+            && LyricsService.shared.hasLyrics && activities.persistent.contains(.media)
+    }
+
+    /// Lyrics are free to show: the main activity doesn't use the second row for itself.
+    private var lyricsHaveRoom: Bool { lyricsAvailable && primaryExtraHeight == 0 }
+
+    /// Next to a physical notch the in-line lyric needs the media wings; without one it uses the notch body.
+    private var canShowLyricsInline: Bool {
+        !geometry.hasPhysicalNotch || activities.current == .media
+    }
+
+    /// The lyric line is shown in the menu bar strip instead of under the notch.
+    var showsInlineLyrics: Bool { lyricsHaveRoom && lyricsWindowBelow && canShowLyricsInline }
+
+    var showsLyricRow: Bool { lyricsHaveRoom && !showsInlineLyrics && !lyricsYielding }
+
+    var inlineLyricWingExtra: CGFloat {
+        showsInlineLyrics && geometry.hasPhysicalNotch ? Self.inlineWingExtra : 0
+    }
+
+    var inlineLyricCenterExtra: CGFloat {
+        showsInlineLyrics && !geometry.hasPhysicalNotch ? Self.inlineCenterExtra : 0
+    }
+
+    /// Whether NotchManager should look for windows under the lyric row.
+    var wantsLyricPlacementCheck: Bool { lyricsHaveRoom && canShowLyricsInline }
+
+    /// Where the lyric row is (or would be) under the closed notch, in screen coordinates.
+    var lyricRowRect: CGRect {
+        let width = closedSize.width - inlineLyricCenterExtra - 2 * inlineLyricWingExtra
+        let top = geometry.screenFrame.maxY - geometry.topInset - geometry.closedBody.height
+        return CGRect(x: geometry.screenFrame.midX - width / 2, y: top - Self.lyricRowHeight,
+                      width: width, height: Self.lyricRowHeight)
+    }
+
+    func setLyricsWindowBelow(_ below: Bool) {
+        guard below != lyricsWindowBelow else { return }
+        withAnimation(.notchActivity) { lyricsWindowBelow = below }
+    }
+
+    private func updateLyricsYield(at location: NSPoint) {
+        // The zone covers the row and the notch above it, so reaching for either folds the row.
+        let near = lyricsHaveRoom && !showsInlineLyrics
+            && lyricRowRect.insetBy(dx: -30, dy: -40).contains(location)
+        guard near != lyricsYielding else { return }
+        withAnimation(.notchActivity) { lyricsYielding = near }
     }
 
     var isIdleHidden: Bool {
@@ -193,7 +265,7 @@ final class NotchViewModel {
 
     var closedSize: CGSize {
         let wings = compactWings
-        var width = geometry.closedBody.width + wings.left + wings.right + 2 * geometry.closedEar
+        var width = geometry.closedBody.width + inlineLyricCenterExtra + wings.left + wings.right + 2 * geometry.closedEar
         var height = geometry.closedBody.height + compactExtraHeight
         if isHovering && status == .closed && activities.current == nil {
             width += 14
@@ -327,6 +399,7 @@ final class NotchViewModel {
     }
 
     func handleMouse(_ type: NSEvent.EventType, location: NSPoint) {
+        defer { updateLyricsYield(at: location) }
         switch type {
         case .leftMouseDown:
             lastDragChangeCount = NSPasteboard(name: .drag).changeCount

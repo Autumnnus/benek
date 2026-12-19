@@ -157,6 +157,7 @@ struct SettingsView: View {
 private struct GeneralSettings: View {
     @Bindable private var settings = AppSettings.shared
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
+    @State private var language = AppLanguage.chosen
 
     var body: some View {
         Form {
@@ -176,6 +177,27 @@ private struct GeneralSettings: View {
                 Toggle("Show icon in menu bar", isOn: $settings.showMenuBarIcon).settingsAnchor("showMenuBarIcon")
                 Toggle("Check for updates automatically", isOn: $settings.checkForUpdates).settingsAnchor("checkForUpdates")
                     .onChange(of: settings.checkForUpdates) { UpdateChecker.shared.applySettings() }
+            }
+            Section {
+                Picker("Language", selection: $language) {
+                    Text("System Language").tag("")
+                    Divider()
+                    ForEach(AppLanguage.supported, id: \.code) { item in
+                        Text(verbatim: item.name).tag(item.code)
+                    }
+                }
+                .settingsAnchor("language")
+                .onChange(of: language) { _, code in AppLanguage.chosen = code }
+                if language != AppLanguage.atLaunch {
+                    LabeledContent {
+                        Button("Restart Now") { AppLanguage.relaunch() }
+                    } label: {
+                        Text("Benek needs to restart to switch the language.")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } footer: {
+                Text("You can also set it in System Settings › General › Language & Region, under Applications.")
             }
             Section {
                 Toggle("Open on hover", isOn: $settings.openOnHover).settingsAnchor("openOnHover")
@@ -207,6 +229,9 @@ private struct GeneralSettings: View {
 }
 
 private struct WelcomeHeader: View {
+    /// The tour button lives on General only; About shows just the app.
+    var showsTour = true
+
     var body: some View {
         HStack(spacing: 14) {
             ZStack {
@@ -223,9 +248,11 @@ private struct WelcomeHeader: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Start Welcome Tour") { OnboardingWindowController.shared.show() }
-                    .settingsAnchor("onboarding")
-                    .padding(.top, 4)
+                if showsTour {
+                    Button("Start Welcome Tour") { OnboardingWindowController.shared.show() }
+                        .settingsAnchor("onboarding")
+                        .padding(.top, 4)
+                }
             }
         }
         .padding(.vertical, 4)
@@ -1100,6 +1127,7 @@ private struct PermissionRow: View {
 
 private struct AboutSettings: View {
     @State private var updates = UpdateChecker.shared
+    @State private var showsHistory = false
 
     private var updateStatus: String {
         switch updates.state {
@@ -1124,7 +1152,7 @@ private struct AboutSettings: View {
         Form {
             Section {
                 VStack(spacing: 10) {
-                    WelcomeHeader()
+                    WelcomeHeader(showsTour: false)
                     Text("Version \(version)").font(.caption).foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity)
@@ -1164,6 +1192,17 @@ private struct AboutSettings: View {
                 }
             } footer: {
                 Text("Benek is free software and is not affiliated with Apple.")
+            }
+            if let release = Changelog.featured {
+                Section {
+                    ReleaseChangesList(release: release)
+                        .padding(.vertical, 2)
+                        .settingsAnchor("about.whatsNew")
+                    Button("Version History…") { showsHistory = true }
+                } header: {
+                    Text("What’s New in Benek \(release.version)")
+                }
+                .sheet(isPresented: $showsHistory) { VersionHistoryView() }
             }
             Section("Shortcuts") {
                 LabeledContent("Open", value: String(localized: "Hover, click, or swipe down with two fingers")).settingsAnchor("shortcut.open")

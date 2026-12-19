@@ -107,6 +107,10 @@ enum SettingsIndex {
             g.add("showMenuBarIcon", String(localized: "Show icon in menu bar"), "menubar.rectangle", String(localized: "menu bar menubar icon status item top"), toggle: \.showMenuBarIcon)
             g.add("checkForUpdates", String(localized: "Check for updates automatically"), "arrow.down.circle", String(localized: "update updates version new release upgrade check"), toggle: \.checkForUpdates)
         }
+        group(.general, String(localized: "Language")) { g in
+            g.add("language", String(localized: "Language"), "globe", String(localized: "language languages translation translate english turkish locale region"),
+                  value: { AppLanguage.supported.first { $0.code == AppLanguage.chosen }?.name ?? String(localized: "System Language") })
+        }
         group(.general, String(localized: "Interaction")) { g in
             g.add("openOnHover", String(localized: "Open on hover"), "cursorarrow.rays", String(localized: "hover mouse pointer cursor open click"),
                   detail: String(localized: "When this is off, the notch opens only when you click it."), toggle: \.openOnHover)
@@ -372,6 +376,9 @@ enum SettingsIndex {
         }
 
         // About
+        group(.about, String(localized: "What’s New")) { g in
+            g.add("about.whatsNew", String(localized: "What’s New"), "sparkles", String(localized: "whats new changelog changes release notes version history updates"))
+        }
         group(.about, String(localized: "Shortcuts")) { g in
             let shortcuts: [(String, String, String, String)] = [
                 ("open", String(localized: "Open the notch"), String(localized: "Hover, click, or swipe down with two fingers"), "rectangle.expand.vertical"),

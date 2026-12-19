@@ -7,6 +7,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         InstallLocation.checkAtLaunch()
+        // Records the language this run started with, so Settings can tell when a restart is needed.
+        _ = AppLanguage.atLaunch
         CrashReporter.start()
         let settings = AppSettings.shared
         NotchManager.shared.start()
@@ -42,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // The folder and Bluetooth watchers ask for permission the first time they start: don't ask before onboarding is finished.
         if !OnboardingWindowController.shouldShowAtLaunch { PromptingMonitors.startEnabled() }
         UpdateChecker.shared.start()
+        Changelog.checkAtLaunch()
 
         if OnboardingWindowController.shouldShowAtLaunch {
             // Let the notch windows settle first, then the guide.

@@ -66,6 +66,7 @@ Not localized: identifiers, UserDefaults keys, log messages, and debug-only tool
 ## Pull requests
 
 - Keep a pull request to one change, and describe what you changed and how you checked it.
+- If people using Benek will notice the change, add one line for it under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md). Write it for them, not for developers. At release time the section gets a version, and `python3 scripts/changelog-sync.py` copies it into the app, where it is translated like any other text.
 - Write code comments, commit messages, and log messages in English.
 - Follow the style of the surrounding code. There is no linter; the build should produce no new warnings.
 - New optional features start turned off and should not appear over full-screen video or games.

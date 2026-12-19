@@ -178,10 +178,14 @@ extension UpdateChecker: @preconcurrency SPUStandardUserDriverDelegate {
 // MARK: - Closed notch
 
 struct UpdateLeading: View {
+    @State private var updates = UpdateChecker.shared
+
     var body: some View {
-        Image(systemName: "arrow.down.circle.fill")
+        // After an update has been installed, the same activity says so and links to What's New.
+        let justUpdated = updates.newVersion == nil && Changelog.updatedTo != nil
+        Image(systemName: justUpdated ? "sparkles" : "arrow.down.circle.fill")
             .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(.green)
+            .foregroundStyle(justUpdated ? .yellow : .green)
     }
 }
 
@@ -189,7 +193,7 @@ struct UpdateTrailing: View {
     @State private var updates = UpdateChecker.shared
 
     var body: some View {
-        Text(verbatim: updates.newVersion ?? "")
+        Text(verbatim: updates.newVersion ?? Changelog.updatedTo ?? "")
             .font(.system(size: 11.5, weight: .semibold))
             .monospacedDigit()
             .foregroundStyle(.white.opacity(0.85))
@@ -199,6 +203,36 @@ struct UpdateTrailing: View {
 
 /// Line below it: what it is and Update.
 struct UpdateBanner: View {
+    @State private var updates = UpdateChecker.shared
+
+    var body: some View {
+        if updates.newVersion == nil, Changelog.updatedTo != nil {
+            UpdatedBanner()
+        } else {
+            AvailableBanner()
+        }
+    }
+}
+
+/// Shown once after an update: Benek was updated, with a link to its notes.
+private struct UpdatedBanner: View {
+    var body: some View {
+        HStack(spacing: 8) {
+            Text("Benek was updated")
+                .font(.system(size: 11.5, weight: .medium))
+                .foregroundStyle(.white.opacity(0.8))
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+            Spacer(minLength: 4)
+            PillButton(title: String(localized: "What’s New"), tint: .white.opacity(0.12), text: .white, symbol: "sparkles") {
+                Changelog.showInSettings()
+            }
+        }
+        .padding(.bottom, 4)
+    }
+}
+
+private struct AvailableBanner: View {
     var body: some View {
         HStack(spacing: 8) {
             Text("A new version of Benek is available")

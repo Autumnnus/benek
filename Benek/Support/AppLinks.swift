@@ -5,6 +5,7 @@ nonisolated enum AppLinks {
     static let repository = URL(string: "https://github.com/Autumnnus/benek")!
     static let newIssue = URL(string: "https://github.com/Autumnnus/benek/issues/new")!
     static let license = URL(string: "https://github.com/Autumnnus/benek/blob/main/LICENSE")!
+    static let changelog = URL(string: "https://github.com/Autumnnus/benek/blob/main/CHANGELOG.md")!
     /// Donation page. The page does not exist until the GitHub Sponsors application is approved; until then it stays nil and
     /// the app shows no donation link. Once approved: write the `sponsorPage` value here
     /// (also remove the FUNDING.yml line in .gitattributes and add the support section to the README).

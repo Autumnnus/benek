@@ -10,6 +10,7 @@ final class NotchManager {
     private var monitors: [Any] = []
     private var observers: [NSObjectProtocol] = []
     private var fullscreenTimer: Timer?
+    private var lyricPlacementTimer: Timer?
 
     func start() {
         rebuild()
@@ -23,9 +24,18 @@ final class NotchManager {
         let workspace = NSWorkspace.shared.notificationCenter
         for name in [NSWorkspace.activeSpaceDidChangeNotification, NSWorkspace.didActivateApplicationNotification] {
             observers.append(workspace.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.scheduleFullscreenCheck() }
+                MainActor.assumeIsolated {
+                    self?.scheduleFullscreenCheck()
+                    self?.checkLyricPlacement()
+                }
             })
         }
+        // Window moves and resizes send no notification without Accessibility, so look once a second.
+        // Each look is skipped unless a notch is showing lyrics.
+        lyricPlacementTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.checkLyricPlacement() }
+        }
+        lyricPlacementTimer?.tolerance = 0.3
         observeSettings()
         observeHidingInputs()
         scheduleFullscreenCheck()
@@ -179,6 +189,38 @@ final class NotchManager {
         let location = NSEvent.mouseLocation
         for controller in controllers.values where !controller.isSuppressed {
             controller.viewModel.handleMouse(type, location: location)
+        }
+        // A window drag or resize usually ends with a mouse up: react without waiting for the timer.
+        if type == .leftMouseUp {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+                self?.checkLyricPlacement()
+            }
+        }
+    }
+
+    // MARK: - Lyric placement
+
+    /// Tells each notch that shows lyrics whether a window sits under its lyric row.
+    private func checkLyricPlacement() {
+        let candidates = controllers.values.map(\.viewModel).filter(\.wantsLyricPlacementCheck)
+        guard !candidates.isEmpty else { return }
+        let windows = (CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
+            as? [[String: Any]]) ?? []
+        let ownPID = ProcessInfo.processInfo.processIdentifier
+        // CG coordinates have a top-left origin; convert to AppKit's bottom-left one.
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        let frames: [CGRect] = windows.compactMap { info in
+            guard (info[kCGWindowLayer as String] as? Int) == 0,
+                  (info[kCGWindowOwnerPID as String] as? pid_t) != ownPID,
+                  (info[kCGWindowAlpha as String] as? Double ?? 1) > 0.05,
+                  let boundsDict = info[kCGWindowBounds as String] as? NSDictionary,
+                  let bounds = CGRect(dictionaryRepresentation: boundsDict),
+                  bounds.width > 60, bounds.height > 60 else { return nil }
+            return CGRect(x: bounds.minX, y: primaryHeight - bounds.maxY, width: bounds.width, height: bounds.height)
+        }
+        for vm in candidates {
+            let row = vm.lyricRowRect
+            vm.setLyricsWindowBelow(frames.contains { $0.intersects(row) })
         }
     }
 

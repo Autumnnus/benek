@@ -290,6 +290,40 @@ enum SettingsSearchDebug {
         PreviewRenderer.isRendering = false
     }
 
+    /// Draws the given settings pages off-screen, plus the Version History sheet, one image each.
+    static func pages(_ pages: [SettingsPage], to directory: URL) {
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        PreviewRenderer.isRendering = true
+        func wait(_ seconds: Double) { RunLoop.main.run(until: .now.addingTimeInterval(seconds)) }
+        func save(_ window: NSWindow, _ name: String) {
+            guard let view = window.contentView?.superview ?? window.contentView,
+                  let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+            view.cacheDisplay(in: view.bounds, to: rep)
+            try? rep.representation(using: .png, properties: [:])?.write(to: directory.appendingPathComponent("\(name).png"))
+        }
+        func offscreen<Content: View>(_ content: Content, _ size: NSSize) -> NSWindow {
+            let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: -4000, y: -4000), size: size),
+                                  styleMask: [.titled, .fullSizeContentView], backing: .buffered, defer: false)
+            window.titlebarAppearsTransparent = true
+            window.contentViewController = NSHostingController(rootView: content)
+            window.setContentSize(size)
+            window.orderFrontRegardless()
+            window.setFrameOrigin(NSPoint(x: -4000, y: -4000))
+            return window
+        }
+        let window = offscreen(SettingsView(), NSSize(width: 820, height: 900))
+        for page in pages {
+            SettingsRouter.shared.page = page
+            wait(0.7)
+            save(window, "settings-\(page.rawValue)")
+        }
+        window.close()
+        let history = offscreen(VersionHistoryView(), NSSize(width: 480, height: 460))
+        wait(0.5)
+        save(history, "version-history")
+        history.close()
+    }
+
     static func snapshot(to directory: URL) {
         let router = SettingsRouter.shared
         let window = NSWindow(contentRect: NSRect(x: -4000, y: -4000, width: 820, height: 600),

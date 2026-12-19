@@ -172,6 +172,13 @@ enum PreviewRenderer {
             SettingsSearchDebug.petPage(to: URL(fileURLWithPath: args[index + 1], isDirectory: true))
             return true
         }
+        if let index = args.firstIndex(of: "--snapshot-settings-pages"), index + 1 < args.count {
+            // --snapshot-settings-pages <folder> [page…]: each settings page as an image (all pages when none is named).
+            let directory = URL(fileURLWithPath: args[index + 1], isDirectory: true)
+            let pages = args[(index + 2)...].compactMap(SettingsPage.init(rawValue:))
+            SettingsSearchDebug.pages(pages.isEmpty ? SettingsPage.allCases : pages, to: directory)
+            return true
+        }
         if let index = args.firstIndex(of: "--snapshot-settings"), index + 1 < args.count {
             let directory = URL(fileURLWithPath: args[index + 1], isDirectory: true)
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -384,6 +391,8 @@ enum PreviewRenderer {
         var media = true
         /// Draws it the way a MacBook with a hardware notch (camera in the middle) shows it.
         var macBook = false
+        /// Shows the lyric line with sample lyrics.
+        var lyrics = false
         let setup: (NotchViewModel) -> Void
     }
 
@@ -541,6 +550,33 @@ enum PreviewRenderer {
                 MeetingMonitor.shared.loadSharingPreview(controls: true)
             },
             Scenario(name: "80-macbook-media", macBook: true) { _ in center.mediaActive = true },
+            Scenario(name: "96-updated", media: false) { _ in
+                Changelog.loadPreview()
+                center.show(.update, for: 60)
+            },
+            Scenario(name: "90-lyrics-below", lyrics: true) { _ in center.mediaActive = true },
+            Scenario(name: "91-lyrics-window-below", lyrics: true) { vm in
+                center.mediaActive = true
+                vm.setLyricsWindowBelow(true)
+            },
+            Scenario(name: "92-lyrics-agent", lyrics: true) { _ in
+                center.mediaActive = true
+                center.agentWorkingActive = true
+            },
+            Scenario(name: "93-lyrics-agent-window-below", lyrics: true) { vm in
+                center.mediaActive = true
+                center.agentWorkingActive = true
+                vm.setLyricsWindowBelow(true)
+            },
+            Scenario(name: "94-macbook-lyrics-window-below", macBook: true, lyrics: true) { vm in
+                center.mediaActive = true
+                vm.setLyricsWindowBelow(true)
+            },
+            Scenario(name: "95-macbook-lyrics-agent-window-below", macBook: true, lyrics: true) { vm in
+                center.mediaActive = true
+                center.agentWorkingActive = true
+                vm.setLyricsWindowBelow(true)
+            },
             Scenario(name: "81-macbook-charging", macBook: true) { _ in center.show(.charging(level: 76, isCharging: true), for: 60) },
             Scenario(name: "82-macbook-notification", macBook: true) { _ in
                 NotificationMirror.shared.loadPreview()
@@ -764,6 +800,9 @@ enum PreviewRenderer {
             },
         ]
 
+        // Scenarios switch the lyric line on and off; the user's own choice is put back afterwards.
+        let userCompactLyrics = AppSettings.shared.compactLyrics
+        defer { AppSettings.shared.compactLyrics = userCompactLyrics }
         for scenario in scenarios where only == nil || scenario.name.contains(only!) {
             center.dismissTransient()
             center.mediaActive = false
@@ -783,6 +822,9 @@ enum PreviewRenderer {
             TimerController.shared.reset()
             WeatherService.shared.loadPreviewSnapshot()
             if scenario.media { MediaController.shared.loadPreviewSample() } else { MediaController.shared.clearPreviewSample() }
+            Changelog.clearPreview()
+            AppSettings.shared.compactLyrics = scenario.lyrics
+            LyricsService.shared.loadPreview(scenario.lyrics)
             // The shelf is drawn with sample files in every image; the user's real file names should not end up in the images.
             ShelfStore.shared.loadPreview()
 

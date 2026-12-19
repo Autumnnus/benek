@@ -311,8 +311,10 @@ struct TrackChangeBanner: View {
     }
 }
 
-/// Current lyric line under the closed notch.
+/// Current lyric line in the closed notch: under it, or in the menu bar strip (`inline`) when a window is below.
 struct CompactLyricLine: View {
+    var inline = false
+    var alignment: Alignment = .center
     private let media = MediaController.shared
     private let lyrics = LyricsService.shared
 
@@ -323,11 +325,13 @@ struct CompactLyricLine: View {
                 .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(AppSettings.shared.tintFromArtwork ? media.accent : .white)
                 .lineLimit(1)
-                .frame(maxWidth: .infinity)
+                .minimumScaleFactor(inline ? 0.85 : 1)
+                .truncationMode(.tail)
+                .frame(maxWidth: .infinity, alignment: alignment)
                 .id(line?.index ?? -1)
                 .transition(.blurFade)
                 .animation(.easeInOut(duration: 0.25), value: line?.index)
         }
-        .padding(.bottom, 4)
+        .padding(.bottom, inline ? 0 : 4)
     }
 }

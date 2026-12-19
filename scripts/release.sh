@@ -34,6 +34,12 @@ DIST="dist"
 DMG="$DIST/Benek-$VERSION.dmg"
 SPARKLE_BIN="build.noindex/SourcePackages/artifacts/sparkle/Sparkle/bin"
 
+# Release notes: CHANGELOG.md must have this version, and the in-app copy (translated) must match it.
+python3 scripts/changelog-sync.py --has "$VERSION"
+python3 scripts/changelog-sync.py --check
+python3 scripts/l10n-check.py | tail -1 | grep -q "No problems found." \
+  || { echo "Translations are incomplete: run python3 scripts/l10n-check.py"; exit 1; }
+
 NOTARIZE=1
 if [ "$MODE" = "--local" ]; then
   NOTARIZE=0
@@ -125,9 +131,11 @@ fi
 # Sparkle feed: one entry, this version, signed with the update key from the keychain (macOS may ask to allow access).
 FEED="$DIST/feed"
 rm -rf "$FEED" && mkdir -p "$FEED" && cp "$DMG" "$FEED/"
+# A notes file named like the disk image becomes the update's description in Sparkle's window.
+python3 scripts/changelog-sync.py --notes "$VERSION" > "$FEED/Benek-$VERSION.md"
 "$SPARKLE_BIN/generate_appcast" --download-url-prefix "https://github.com/Autumnnus/benek/releases/download/v$VERSION/" \
   --full-release-notes-url "https://github.com/Autumnnus/benek/releases/tag/v$VERSION" \
-  --link "https://github.com/Autumnnus/benek" -o "$DIST/appcast.xml" "$FEED"
+  --link "https://github.com/Autumnnus/benek" --embed-release-notes -o "$DIST/appcast.xml" "$FEED"
 rm -rf "$FEED"
 grep -q "sparkle:edSignature" "$DIST/appcast.xml" || { echo "appcast.xml is not signed; is the Sparkle key in the keychain?"; exit 1; }
 
@@ -140,4 +148,5 @@ SHA=$(shasum -a 256 "$DMG" | cut -d' ' -f1)
 echo "sha256: $SHA"
 echo "Homebrew cask: $DIST/benek.rb"
 echo "Create a GitHub release tagged v$VERSION and attach the disk image AND appcast.xml (installed copies update from it);"
+echo "use the notes from: python3 scripts/changelog-sync.py --notes $VERSION"
 echo "the cask file goes into the Homebrew repo."

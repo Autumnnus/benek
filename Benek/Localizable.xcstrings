@@ -8737,6 +8737,47 @@
         }
       }
     },
+    "Benek %@": {
+      "comment": "Version History sheet (Settings › About): heading of one release. %@ = version number, e.g. 1.0.3.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@"
+          }
+        }
+      }
+    },
     "Benek is free software and is not affiliated with Apple.": {
       "comment": "Settings › About: footer under the links. ‘Free software’ in the sense of freedom (open source), not price.",
       "localizations": {
@@ -8901,6 +8942,47 @@
         }
       }
     },
+    "Benek needs to restart to switch the language.": {
+      "comment": "Settings › General › Language: shown after picking a different language, next to the Restart Now button. Up to two lines.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek muss neu starten, um die Sprache zu wechseln."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek tiene que reiniciarse para cambiar el idioma."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek doit redémarrer pour changer de langue."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語を切り替えるにはBenekの再起動が必要です。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dilin değişmesi için Benek'in yeniden başlaması gerekiyor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要重启Benek才能切换语言。"
+          }
+        }
+      }
+    },
     "Benek quit unexpectedly": {
       "comment": "Alert title after the app crashed and was reopened automatically (one crash).",
       "localizations": {
@@ -9045,6 +9127,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benek意外退出了%lld次"
+          }
+        }
+      }
+    },
+    "Benek was updated": {
+      "comment": "Line under the closed notch, shown once after Benek installed an update; a What’s New button sits to its right. Single line, ~25 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek wurde aktualisiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek se ha actualizado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek a été mis à jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benekをアップデートしました"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek güncellendi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek已更新"
           }
         }
       }
@@ -11714,6 +11837,47 @@
         }
       }
     },
+    "Choose Benek’s language in Settings › General.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.4. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek'in dilini Ayarlar › Genel'den seçebilirsin."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Sprache von Benek in Einstellungen › Allgemein."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez la langue de Benek dans Réglages › Général."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el idioma de Benek en Ajustes › General."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benekの言語を「設定 › 一般」で選べます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以在“设置 › 通用”中选择Benek的语言。"
+          }
+        }
+      }
+    },
     "Choose Pet Drawings": {
       "comment": "Title of the file-open panel for picking images to make a custom pet.",
       "localizations": {
@@ -12038,6 +12202,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "未找到城市：%@"
+          }
+        }
+      }
+    },
+    "Claude Code no longer sends a “done” alert for background subagents; it arrives once everything has finished.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.1. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code meldet Hintergrund-Subagenten nicht mehr als „fertig“; die Meldung kommt erst, wenn alles abgeschlossen ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code ya no envía un aviso de “terminado” por los subagentes en segundo plano; llega cuando todo ha acabado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code n’envoie plus d’alerte « terminé » pour les sous-agents en arrière-plan ; elle arrive une fois que tout est fini."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Codeは、バックグラウンドのサブエージェントについて「完了」通知を送らなくなりました。すべてが終わったときに届きます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code artık arka plandaki alt ajanlar için “bitti” uyarısı göndermiyor; uyarı her şey bittiğinde geliyor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code不再为后台子智能体发送“完成”提醒，所有任务结束后才会提醒。"
           }
         }
       }
@@ -20153,6 +20358,47 @@
         }
       }
     },
+    "First public release.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.0. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erste öffentliche Version."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primera versión pública."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Première version publique."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最初の一般公開版です。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk herkese açık sürüm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首个公开版本。"
+          }
+        }
+      }
+    },
     "Flat": {
       "comment": "Equalizer preset name (no change). Menu item in the Equalizer section and a tiny tag next to the app name. System tab of the open notch › Sound detail (per-app volume mixer). Keep short.",
       "localizations": {
@@ -21379,6 +21625,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "全屏幕"
+          }
+        }
+      }
+    },
+    "Full changelog on GitHub": {
+      "comment": "Link at the bottom of the Version History sheet (Settings › About): opens the complete list of changes on GitHub. Single line, ~35 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Änderungen auf GitHub"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los cambios en GitHub"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique complet sur GitHub"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHubで変更履歴をすべて表示"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub'da tüm değişiklikler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub上的完整更新日志"
           }
         }
       }
@@ -23515,6 +23802,47 @@
         }
       }
     },
+    "If you quit Benek while an update is ready, it is installed on the way out.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.2. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du Benek beendest, während ein Update bereitsteht, wird es beim Beenden installiert."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si sales de Benek con una actualización lista, se instala al salir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous quittez Benek alors qu’une mise à jour est prête, elle est installée à la fermeture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートの準備ができた状態でBenekを終了すると、終了時にインストールされます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncelleme hazırken Benek'ten çıkarsan güncelleme çıkışta yüklenir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果在更新就绪时退出Benek，更新会在退出时安装。"
+          }
+        }
+      }
+    },
     "Image": {
       "comment": "Open notch Clipboard tab: row text for a copied image (no text preview). Also matched by search.",
       "localizations": {
@@ -23880,6 +24208,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "安装更新…"
+          }
+        }
+      }
+    },
+    "Installed": {
+      "comment": "Version History sheet (Settings › About): small badge next to the version that is installed now. One word.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール済み"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklü"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已安装"
           }
         }
       }
@@ -25561,6 +25930,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "也能停在网页里的方框上。需要“录屏”权限；每次识别时会显示紫色指示器。"
+          }
+        }
+      }
+    },
+    "Language": {
+      "comment": "Settings › General: label of the picker that chooses Benek’s display language; also the section name in settings search results.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
           }
         }
       }
@@ -27273,6 +27683,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "歌词（lrclib.net）"
+          }
+        }
+      }
+    },
+    "Lyrics keep showing while an AI agent works or another activity takes the notch.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.4. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yapay zekâ ajanı çalışırken ya da çentikte başka bir etkinlik varken de şarkı sözleri görünmeye devam ediyor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liedtexte bleiben sichtbar, während ein KI-Agent arbeitet oder eine andere Aktivität die Notch belegt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les paroles restent affichées pendant qu’un agent IA travaille ou qu’une autre activité occupe l’encoche."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La letra sigue a la vista mientras un agente de IA trabaja u otra actividad ocupa la muesca."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AIエージェントの作業中や、ほかのアクティビティがノッチに表示されているときも、歌詞が表示され続けます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI智能体工作时或刘海中显示其他活动时，歌词也会继续显示。"
           }
         }
       }
@@ -30143,6 +30594,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "网络"
+          }
+        }
+      }
+    },
+    "New AI Agents settings page. Agents can show progress and messages in the notch, ask short questions, start timers, add files to the Shelf, control music and read system status.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.1. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Einstellungsseite „KI-Agenten“. Agenten können Fortschritt und Nachrichten in der Notch anzeigen, kurze Fragen stellen, Timer starten, Dateien zur Dateiablage hinzufügen, Musik steuern und den Systemstatus lesen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva página de ajustes Agentes de IA. Los agentes pueden mostrar su progreso y mensajes en la muesca, hacer preguntas breves, iniciar temporizadores, añadir archivos al Estante, controlar la música y leer el estado del sistema."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle page de réglages Agents IA. Les agents peuvent afficher leur progression et des messages dans l’encoche, poser de courtes questions, lancer des minuteurs, ajouter des fichiers à l’Étagère, contrôler la musique et lire l’état du système."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい「AIエージェント」設定ページ。エージェントは、ノッチに進行状況やメッセージを表示したり、短い質問をしたり、タイマーを開始したり、シェルフにファイルを追加したり、音楽を操作したり、システムの状態を読み取ったりできます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Yapay Zekâ Ajanları ayar sayfası. Ajanlar çentikte ilerleme ve mesaj gösterebilir, kısa sorular sorabilir, zamanlayıcı başlatabilir, Raf'a dosya ekleyebilir, müziği yönetebilir ve sistem durumunu okuyabilir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新增“AI智能体”设置页面。智能体可以在刘海中显示进度和消息、提出简短问题、启动计时器、将文件添加到中转站、控制音乐以及读取系统状态。"
           }
         }
       }
@@ -33310,6 +33802,47 @@
         }
       }
     },
+    "One-click updates: Benek downloads new versions in the background, checks their signature and offers them in the notch. Update installs and restarts.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.2. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates mit einem Klick: Benek lädt neue Versionen im Hintergrund, prüft ihre Signatur und bietet sie in der Notch an. „Aktualisieren“ installiert sie und startet neu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizaciones con un clic: Benek descarga las nuevas versiones en segundo plano, comprueba su firma y las ofrece en la muesca. “Actualizar” las instala y reinicia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour en un clic : Benek télécharge les nouvelles versions en arrière-plan, vérifie leur signature et les propose dans l’encoche. « Mettre à jour » les installe et redémarre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ワンクリックアップデート：Benekは新しいバージョンをバックグラウンドでダウンロードし、署名を確認してノッチに表示します。「アップデート」でインストールして再起動します。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek tıkla güncelleme: Benek yeni sürümleri arka planda indirir, imzalarını denetler ve çentikte sunar. Güncelle'ye basınca yükler ve yeniden başlar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一键更新：Benek会在后台下载新版本、验证签名并在刘海中提示。点按“更新”即可安装并重启。"
+          }
+        }
+      }
+    },
     "Only %@ of free space left": {
       "comment": "Notch system alert detail under “Disk almost full”. %@ = free space with unit (e.g. 4,2 GB). Single line.",
       "localizations": {
@@ -34495,6 +35028,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "在“地图”中打开“%@”"
+          }
+        }
+      }
+    },
+    "OpenCode support: approvals in the notch, completion alerts and the MCP server.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.1. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode-Unterstützung: Berechtigungsanfragen in der Notch, Abschlussmeldungen und der MCP-Server."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibilidad con OpenCode: solicitudes de aprobación en la muesca, avisos al terminar y el servidor MCP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prise en charge d’OpenCode : demandes d’autorisation dans l’encoche, alertes de fin et serveur MCP."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCodeに対応：ノッチでの承認リクエスト、完了通知、MCPサーバ。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode desteği: çentikte onay istekleri, tamamlanma uyarıları ve MCP sunucusu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持OpenCode：刘海中的批准请求、完成提醒和MCP服务器。"
           }
         }
       }
@@ -40204,6 +40778,47 @@
         }
       }
     },
+    "Restart Now": {
+      "comment": "Settings › General › Language: button that quits and reopens Benek so the newly chosen language takes effect.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt neu starten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciar ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今すぐ再起動"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi Yeniden Başlat"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即重启"
+          }
+        }
+      }
+    },
     "Restore Defaults": {
       "comment": "Settings > Pet > Reactions section (a list of rules ‘when X happens → the pet does Y’; each row has a trigger pop-up, an arrow, and a reaction pop-up): button that replaces the list with the built-in reactions. Title Case in English.",
       "localizations": {
@@ -41840,6 +42455,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "识别屏幕上的线条"
+          }
+        }
+      }
+    },
+    "See what’s new in Settings › About; after an update, the notch tells you once.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.4. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilikleri Ayarlar › Hakkında'da görebilirsin; bir güncellemeden sonra çentik bunu bir kez haber veriyor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuheiten findest du in Einstellungen › Info; nach einem Update weist die Notch einmal darauf hin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Découvrez les nouveautés dans Réglages › À propos ; après une mise à jour, l’encoche vous le signale une fois."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta las novedades en Ajustes › Acerca de; tras una actualización, la muesca te avisa una vez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新機能は「設定 › 情報」で確認できます。アップデート後には、ノッチで一度お知らせします。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以在“设置 › 关于”中查看新功能；更新后，刘海会提示一次。"
           }
         }
       }
@@ -45001,6 +45657,47 @@
         }
       }
     },
+    "Smart buttons on notifications: join calls, open links, add dates to Calendar, open addresses in Maps and copy tracking numbers.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.1. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intelligente Tasten in Mitteilungen: Anrufen beitreten, Links öffnen, Termine zum Kalender hinzufügen, Adressen in Karten öffnen und Sendungsnummern kopieren."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Botones inteligentes en las notificaciones: unirse a llamadas, abrir enlaces, añadir fechas a Calendario, abrir direcciones en Mapas y copiar números de seguimiento."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boutons intelligents dans les notifications : rejoindre des appels, ouvrir des liens, ajouter des dates à Calendrier, ouvrir des adresses dans Plans et copier des numéros de suivi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知にスマートボタン：通話に参加、リンクを開く、日付をカレンダーに追加、住所をマップで開く、追跡番号をコピー。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlerde akıllı düğmeler: görüşmelere katılma, bağlantıları açma, tarihleri Takvim'e ekleme, adresleri Haritalar'da açma ve kargo takip numaralarını kopyalama."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知中的智能按钮：加入通话、打开链接、将日期添加到日历、在地图中打开地址以及拷贝快递单号。"
+          }
+        }
+      }
+    },
     "Snooze 5 min": {
       "comment": "Closed notch break reminder banner: small pill button that reminds again in 5 minutes. ~12 characters.",
       "localizations": {
@@ -47215,6 +47912,47 @@
         }
       }
     },
+    "System Language": {
+      "comment": "Settings › General › Language: picker option to follow the language set in macOS instead of choosing one for Benek.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemsprache"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idioma del sistema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue du système"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システムの言語"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Dili"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "系统语言"
+          }
+        }
+      }
+    },
     "System alerts": {
       "comment": "Settings window, search results (shown while typing in the settings search field): title of the result for a setting on the “Tools” page › “System”. Should match that setting’s label on the page (toggle/button/label text there). Highlighted where it matches the query. One line in result rows, up to two in the best-match card; keep it about the same length.",
       "localizations": {
@@ -47293,6 +48031,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "系统标签页"
+          }
+        }
+      }
+    },
+    "System › Apps shows each app’s energy and processor use for now, the last hour and today, with a timeline chart.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.1. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System › Apps zeigt den Energie- und Prozessorverbrauch jeder App für jetzt, die letzte Stunde und heute, mit einem Zeitverlaufsdiagramm."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema › Apps muestra el consumo de energía y de procesador de cada app ahora, en la última hora y hoy, con un gráfico temporal."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Système › Apps affiche l’énergie et l’utilisation du processeur de chaque app pour maintenant, la dernière heure et aujourd’hui, avec un graphique chronologique."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「システム › アプリ」に、各アプリのエネルギーとプロセッサの使用状況（現在、過去1時間、今日）がタイムライングラフとともに表示されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem › Uygulamalar, her uygulamanın şu anki, son bir saatlik ve bugünkü enerji ve işlemci kullanımını zaman çizelgesi grafiğiyle gösterir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“系统 › App”会显示每个App当前、过去一小时和今天的能耗与处理器占用，并附带时间线图表。"
           }
         }
       }
@@ -47810,6 +48589,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "“系统”标签页会显示CPU、GPU、内存、网络、磁盘和App，并可在那里退出App。提醒：当某个App持续一分钟占用超过一个CPU核心、内存压力过高或磁盘快满时，刘海会通知你。打开仪表或提醒后，后台会不时测量。"
+          }
+        }
+      }
+    },
+    "The Updates row shows the installed version and whether an update is downloading, ready or being installed.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.3. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zeile „Updates“ zeigt die installierte Version und ob ein Update geladen wird, bereitsteht oder installiert wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fila Actualizaciones muestra la versión instalada y si una actualización se está descargando, está lista o se está instalando."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ligne Mises à jour affiche la version installée et indique si une mise à jour est en cours de téléchargement, prête ou en cours d’installation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「アップデート」の行に、インストール済みのバージョンと、アップデートがダウンロード中か、準備完了か、インストール中かが表示されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeler satırı yüklü sürümü ve bir güncellemenin indiriliyor, hazır ya da yükleniyor olduğunu gösterir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“更新”一栏会显示已安装的版本，以及更新正在下载、已就绪还是正在安装。"
           }
         }
       }
@@ -48429,6 +49249,88 @@
         }
       }
     },
+    "The lyric line no longer covers your windows: when a window sits under it, it moves up next to the notch, and it folds away when the pointer comes near.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.4. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şarkı sözü satırı artık pencerelerini kapatmıyor: altında bir pencere varsa çentiğin yanına çıkıyor, fare yaklaşınca da toplanıyor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Liedtextzeile verdeckt keine Fenster mehr: Liegt ein Fenster darunter, wandert sie neben die Notch, und sie klappt ein, wenn der Zeiger näher kommt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ligne de paroles ne masque plus vos fenêtres : si une fenêtre se trouve dessous, elle remonte à côté de l’encoche, et elle se replie quand le pointeur approche."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La línea de la letra ya no tapa tus ventanas: si hay una ventana debajo, sube junto a la muesca, y se recoge cuando el puntero se acerca."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌詞の行がウインドウを覆わなくなりました。下にウインドウがあるとノッチの横に移動し、ポインタが近づくと折りたたまれます。"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歌词行不再遮挡窗口：下方有窗口时会移到刘海旁边，指针靠近时会自动收起。"
+          }
+        }
+      }
+    },
+    "The menu bar item for installing an update appears only once the update is ready.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.3. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Menüleisten-Eintrag zum Installieren eines Updates erscheint erst, wenn das Update bereitsteht."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ítem de la barra de menús para instalar una actualización solo aparece cuando está lista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’élément de la barre des menus permettant d’installer une mise à jour n’apparaît que lorsqu’elle est prête."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをインストールするメニューバーの項目は、準備ができてから表示されます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncellemeyi yükleyen menü çubuğu öğesi yalnızca güncelleme hazır olduğunda görünür."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于安装更新的菜单栏项目仅在更新就绪后出现。"
+          }
+        }
+      }
+    },
     "The notch at the top of your screen just got useful: music, notifications, timers, Clipboard, Shelf, and more. Let’s set it up together. It takes just a few minutes.": {
       "comment": "Onboarding (welcome tour), first step: intro text under the headline. 14 pt, centered, 2–3 lines. Clipboard and Shelf are module names.",
       "localizations": {
@@ -48589,6 +49491,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "选中的按钮会直接显示在展开的刘海的顶栏中。点按顶栏中的网格按钮会打开一个面板，其中包含全部按钮；点按按钮角落的图钉即可将其固定。"
+          }
+        }
+      }
+    },
+    "The open notch no longer shows the battery percentage in its header.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.1. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die geöffnete Notch zeigt in ihrer Kopfzeile keinen Akkustand mehr an."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La muesca abierta ya no muestra el porcentaje de batería en su cabecera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’encoche ouverte n’affiche plus le pourcentage de batterie dans son en-tête."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開いたノッチの上部にバッテリー残量が表示されなくなりました。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık çentik artık üst kısmında pil yüzdesini göstermiyor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展开的刘海顶部不再显示电池百分比。"
           }
         }
       }
@@ -52283,6 +53226,47 @@
         }
       }
     },
+    "Update in Settings › About now installs the new version and restarts Benek reliably.": {
+      "comment": "Settings › About › What’s New (and Version History): one change in Benek 1.0.3. Written for people who use Benek; one or two sentences, wraps freely.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Aktualisieren“ in Einstellungen › Info installiert die neue Version jetzt zuverlässig und startet Benek neu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Actualizar” en Ajustes › Acerca de ahora instala la nueva versión y reinicia Benek de forma fiable."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Mettre à jour » dans Réglages › À propos installe désormais la nouvelle version et redémarre Benek de façon fiable."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「設定 › 情報」の「アップデート」で、新しいバージョンが確実にインストールされ、Benekが再起動するようになりました。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar › Hakkında'daki Güncelle artık yeni sürümü sorunsuz yükleyip Benek'i yeniden başlatıyor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“设置 › 关于”中的“更新”现在可以可靠地安装新版本并重启Benek。"
+          }
+        }
+      }
+    },
     "Updates": {
       "comment": "Settings › About: row label. To its right: the update status and a ‘Check Now’ or ‘Download’ button.",
       "localizations": {
@@ -53058,6 +54042,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本%@已可安装"
+          }
+        }
+      }
+    },
+    "Version History…": {
+      "comment": "Settings › About, under What’s New: button that opens a sheet listing the changes in every Benek release.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versionsverlauf …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial de versiones…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique des versions…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン履歴…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm Geçmişi…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本历史记录…"
           }
         }
       }
@@ -54919,6 +55944,88 @@
         }
       }
     },
+    "What’s New": {
+      "comment": "Button in the line under the closed notch after an update (opens Settings › About), and the settings search entry for the release notes. Short: ~12 characters.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuheiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新機能"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilikler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新功能"
+          }
+        }
+      }
+    },
+    "What’s New in Benek %@": {
+      "comment": "Settings › About: header of the section that lists what changed in this version. %@ = version number, e.g. 1.0.4.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Funktionen in Benek %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novedades de Benek %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveautés de Benek %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@の新機能"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@ Yenilikleri"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benek %@ 新功能"
+          }
+        }
+      }
+    },
     "When Claude Code (CLI, VS Code, desktop), Codex, or OpenCode asks for permission — to run a command or edit a file, for example — “Allow / Deny” appears in the notch. When Claude Code asks you a question, the options are listed in the notch; click one to send your answer (multiple questions come one at a time). Turning this on adds a small hook to the agent’s settings file (after making a backup), or a small plugin file for OpenCode; your other settings aren’t touched. If you don’t answer within %lld seconds, or the app isn’t running, the agent asks in its own way as usual. Codex may ask you to trust the new hook once. While an agent is working, its badge and elapsed time appear in the notch; when a task that took longer than %lld seconds finishes, it says “Done” once, after any background agents it started have finished too.": {
       "comment": "Settings › AI Agents › “Coding agents”: section footer. First %lld = seconds the app waits for your answer (45); second %lld = minimum task length in seconds for the “Done” alert (20). “Allow”, “Deny” and “Done” must match the buttons/labels shown in the notch. Background agents = subagents the coding agent started that keep running in the background.",
       "localizations": {
@@ -56561,6 +57668,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "昨天"
+          }
+        }
+      }
+    },
+    "You can also set it in System Settings › General › Language & Region, under Applications.": {
+      "comment": "Settings › General › Language: footer under the language picker, pointing to the macOS per-app language setting.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst sie auch in Systemeinstellungen › Allgemein › Sprache & Region unter „Apps“ festlegen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También puedes elegirlo en Ajustes del Sistema › General › Idioma y región, en Aplicaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pouvez aussi la choisir dans Réglages Système › Général › Langue et région, sous Applications."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「システム設定」›「一般」›「言語と地域」の「アプリケーション」でも設定できます。"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu Sistem Ayarları › Genel › Dil ve Bölge'de, Uygulamalar altında da ayarlayabilirsin."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "也可以在“系统设置” › “通用” › “语言与地区”的“应用程序”中设置。"
           }
         }
       }
@@ -60198,6 +61346,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "空格"
+          }
+        }
+      }
+    },
+    "language languages translation translate english turkish locale region": {
+      "comment": "Settings search: hidden keywords for the Language setting, separated by spaces. Translate into words people would type in this language; keep a few English ones.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sprache sprachen übersetzung englisch deutsch türkisch region language"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "idioma idiomas lengua traducción inglés español turco región language"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "langue langues traduction anglais français turc région language"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "言語 げんご 翻訳 英語 日本語 トルコ語 地域 language"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dil diller çeviri tercüme ingilizce türkçe yerel bölge language"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言 翻译 英语 中文 土耳其语 地区 language"
           }
         }
       }
@@ -65564,6 +66753,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "今天"
+          }
+        }
+      }
+    },
+    "whats new changelog changes release notes version history updates": {
+      "comment": "Settings search: hidden keywords for the What’s New entry (release notes), separated by spaces. Translate into words people would type; keep a few English ones.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "neuheiten neu änderungen versionshinweise verlauf updates changelog"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "novedades cambios notas versión historial actualizaciones changelog"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nouveautés changements notes version historique mises à jour changelog"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新機能 変更 リリースノート バージョン 履歴 アップデート changelog"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yenilikler değişiklikler sürüm notları geçmiş güncelleme changelog"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新功能 更新日志 变更 版本 历史 发布说明 changelog"
           }
         }
       }
